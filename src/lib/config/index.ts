@@ -174,7 +174,45 @@ export const FOUNDER_PRIOR_EXPERIENCE = [
   "Gerdau",
 ] as const;
 
-export const FISAM_CLIENTS = ["SigaBR", "637 Tennis Club"] as const;
+/**
+ * Published FISAM TECH clients (home + cases).
+ * Logos: drop the file under `public/clients/` then set `logo` to that public path.
+ * Example: public/clients/salvador.webp → logo: "/clients/salvador.webp"
+ */
+export const FISAM_CLIENTS = [
+  {
+    id: "salvador",
+    name: "Prefeitura de Salvador",
+    logo: null as string | null,
+    caseKey: "salvador",
+  },
+  {
+    id: "marinha",
+    name: "Comando da Marinha",
+    logo: null as string | null,
+    caseKey: "marinha",
+  },
+  {
+    id: "divinopolis",
+    name: "Prefeitura Municipal de Divinópolis - MG",
+    logo: null as string | null,
+    caseKey: "divinopolis",
+  },
+  {
+    id: "saocarlos",
+    name: "Hospital Universitário de São Carlos",
+    logo: null as string | null,
+    caseKey: "saocarlos",
+  },
+  {
+    id: "tennis",
+    name: "637 Tennis Club",
+    logo: null as string | null,
+    caseKey: "tennis",
+  },
+] as const;
+
+export type FisamClient = (typeof FISAM_CLIENTS)[number];
 
 export const LOCALE_COOKIE = "NEXT_LOCALE";
 export const CURRENCY_COOKIE = "CURRENCY";

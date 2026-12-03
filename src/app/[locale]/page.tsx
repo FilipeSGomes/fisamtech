@@ -6,7 +6,6 @@ import { Link } from "@/i18n/routing";
 import {
   FOUNDER_PRIOR_EXPERIENCE,
   FISAM_CLIENTS,
-  PRODUCTS,
   WHATSAPP,
 } from "@/lib/config";
 import { pageMetadata } from "@/lib/seo";
@@ -176,26 +175,28 @@ export default async function HomePage({
               </article>
             ))}
           </div>
-          <div className="grid-2">
-            {FISAM_CLIENTS.map((c) => (
-              <article key={c} className="card">
-                <h3>{c}</h3>
-                <p className="muted" style={{ marginTop: 6 }}>
-                  {t("casesHome.clientLabel")}
-                </p>
-              </article>
-            ))}
-            {PRODUCTS.slice(0, 2).map((p) => (
-              <article key={p.name} className="card">
-                <h3>{p.name}</h3>
-                <p className="muted" style={{ marginTop: 6 }}>
-                  {t("casesHome.productLabel")}
-                </p>
-                <a href={p.url} target="_blank" rel="noreferrer">
-                  {p.url.replace("https://", "")}
-                </a>
-              </article>
-            ))}
+          <div className="home-clients">
+            <h3 className="home-clients-title">{t("casesHome.clientsTitle")}</h3>
+            <p className="muted home-clients-lede">{t("casesHome.clientsLede")}</p>
+            <div className="grid-3 home-clients-grid">
+              {FISAM_CLIENTS.map((client) => (
+                <article key={client.id} className="card home-client-card">
+                  <div
+                    className={
+                      client.logo
+                        ? "home-client-logo"
+                        : "home-client-logo home-client-logo--empty"
+                    }
+                  >
+                    {client.logo ? <img src={client.logo} alt="" /> : null}
+                  </div>
+                  <h3>{client.name}</h3>
+                  <p className="muted" style={{ marginTop: 6 }}>
+                    {t("casesHome.clientLabel")}
+                  </p>
+                </article>
+              ))}
+            </div>
           </div>
           <p style={{ marginTop: 20 }}>
             <Link href="/cases">{t("casesHome.link")}</Link>

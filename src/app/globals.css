@@ -1096,6 +1096,48 @@ h1,h2,h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: -
 .cases-practice-card h3,
 .cases-client-card h3 { margin-top: 8px; }
 .cases-client-card h3 { font-size: clamp(1.6rem, 2vw, 2rem); }
+
+.home-clients {
+  margin-top: 48px;
+  padding-top: 36px;
+  border-top: 1px solid rgba(15, 28, 46, 0.08);
+}
+.home-clients-title {
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  letter-spacing: -0.02em;
+  color: #0f1c2e;
+}
+.home-clients-lede {
+  margin-top: 8px;
+  max-width: 36rem;
+}
+.home-clients-grid { margin-top: 24px; }
+.home-client-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+.home-client-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 72px;
+  margin-bottom: 16px;
+  border-radius: 10px;
+  background: rgba(15, 28, 46, 0.03);
+}
+.home-client-logo img {
+  max-width: 160px;
+  max-height: 48px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+.home-client-logo--empty {
+  border: 1px dashed rgba(15, 28, 46, 0.14);
+  background: transparent;
+}
 .cases-product-card a {
   display: inline-block;
   margin-top: 12px;

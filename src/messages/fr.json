@@ -270,9 +270,10 @@
   "casesHome": {
     "eyebrow": "Pratique",
     "title": "Trois axes d'ingénierie",
-    "lede": "Marchés publics, preuve de concept et développement de systèmes. Chaque axe a sa page. Plus bas, les noms publiés comme clients et les produits de la maison.",
-    "clientLabel": "Nom publié comme client.",
-    "productLabel": "Produit de l'entreprise.",
+    "lede": "Marchés publics, preuve de concept et développement de systèmes. Chaque axe a sa page.",
+    "clientsTitle": "Clients",
+    "clientsLede": "Organisations accompagnées par FISAM TECH.",
+    "clientLabel": "Client",
     "link": "Voir la page des réalisations"
   },
   "howWeWork": {
@@ -451,7 +452,7 @@
     "eyebrow": "Pratique",
     "title": "Systèmes, preuves de concept et marchés publics.",
     "lead": "FISAM TECH développe des systèmes d'exploitation, des preuves de concept et des systèmes pour les marchés publics.",
-    "limit": "Les noms publiés comme clients sont SigaBR et 637 Tennis Club. Le texte de chaque carte enregistre la description déjà publiée.",
+    "limit": "Les clients publiés sont Prefeitura de Salvador, Comando da Marinha, Prefeitura Municipal de Divinópolis - MG, Hospital Universitário de São Carlos, SigaBR et 637 Tennis Club. Le texte de chaque carte enregistre ce qui est déjà publié ; Prefeitura de Salvador, Comando da Marinha, Prefeitura Municipal de Divinópolis - MG et Hospital Universitário de São Carlos figurent comme clients en cours d'accompagnement.",
     "practiceTitle": "Les trois axes",
     "practiceLead": "Marchés publics, preuve de concept et développement de systèmes. Chaque axe ouvre sa propre page.",
     "practices": {
@@ -468,7 +469,7 @@
         "body": "Architecture, backend, données et intégration pour un système que l'exploitation utilise. Cela comprend faire évoluer un MVP, y compris un MVP né dans un outil d'IA, jusqu'à un système client."
       }
     },
-    "clientsTitle": "Noms publiés comme clients",
+    "clientsTitle": "Clients",
     "productsTitle": "Produits de l'entreprise",
     "productsLead": "Les adresses ci-dessous sont des produits de l'entreprise, publiés avec un nom et un domaine.",
     "demosTitle": "Démonstrations publiques",
@@ -483,14 +484,38 @@
     "priorTitle": "Parcours professionnel de Filipe Godinho Gomes",
     "priorLead": "Ces noms forment le parcours professionnel de Filipe Godinho Gomes, fondateur de FISAM TECH.",
     "cta": "Planifier une conversation technique",
+    "salvador": {
+      "type": "Client",
+      "situation": "Client actuellement accompagné par FISAM TECH.",
+      "published": "Prefeitura de Salvador figure dans la liste des clients de l'entreprise.",
+      "missing": "Il n'y a pas encore de description publique du périmètre de cet accompagnement."
+    },
+    "marinha": {
+      "type": "Client",
+      "situation": "Client actuellement accompagné par FISAM TECH.",
+      "published": "Comando da Marinha figure dans la liste des clients de l'entreprise.",
+      "missing": "Il n'y a pas encore de description publique du périmètre de cet accompagnement."
+    },
+    "divinopolis": {
+      "type": "Client",
+      "situation": "Client actuellement accompagné par FISAM TECH.",
+      "published": "Prefeitura Municipal de Divinópolis - MG figure dans la liste des clients de l'entreprise.",
+      "missing": "Il n'y a pas encore de description publique du périmètre de cet accompagnement."
+    },
+    "saocarlos": {
+      "type": "Client",
+      "situation": "Client actuellement accompagné par FISAM TECH.",
+      "published": "Hospital Universitário de São Carlos figure dans la liste des clients de l'entreprise.",
+      "missing": "Il n'y a pas encore de description publique du périmètre de cet accompagnement."
+    },
     "sigabr": {
-      "type": "Nom publié comme client",
+      "type": "Client",
       "situation": "Le texte déjà versionné décrit une plateforme pour des agents d'immatriculation et de licences.",
       "published": "Il est aussi écrit qu'il y a eu une intégration avec le DETRAN via RENAVAM et avec Banco Rendimento.",
       "missing": "Le dossier publié de ce nom est la plateforme pour les agents d'immatriculation et de licences, avec intégration au DETRAN via RENAVAM et à Banco Rendimento."
     },
     "tennis": {
-      "type": "Nom publié comme client",
+      "type": "Client",
       "situation": "Le texte déjà versionné décrit un système de tennis et de beach tennis, avec réservations, administration et finance.",
       "published": "Le nom 637 Tennis Club est dans la liste des clients de l'entreprise.",
       "missing": "Le dossier publié de ce nom est le système de tennis et de beach tennis, avec réservations, administration et finance."

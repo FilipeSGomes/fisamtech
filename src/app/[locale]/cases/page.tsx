@@ -34,10 +34,11 @@ export default async function CasesPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("cases");
-  const clients = [
-    { name: FISAM_CLIENTS[0], key: "sigabr" },
-    { name: FISAM_CLIENTS[1], key: "tennis" },
-  ] as const;
+  const clients = FISAM_CLIENTS.map((client) => ({
+    name: client.name,
+    key: client.caseKey,
+    logo: client.logo,
+  }));
 
   return (
     <InstitutionalShell
@@ -77,6 +78,15 @@ export default async function CasesPage({
             <div className="grid-2 cases-client-grid">
               {clients.map((client) => (
                 <article key={client.key} className="card cases-client-card">
+                  <div
+                    className={
+                      client.logo
+                        ? "home-client-logo"
+                        : "home-client-logo home-client-logo--empty"
+                    }
+                  >
+                    {client.logo ? <img src={client.logo} alt="" /> : null}
+                  </div>
                   <p className="muted">{t(`${client.key}.type`)}</p>
                   <h3>{client.name}</h3>
                   <p>{t(`${client.key}.situation`)}</p>

@@ -270,9 +270,10 @@
   "casesHome": {
     "eyebrow": "Atuação",
     "title": "Três frentes de engenharia",
-    "lede": "Licitações públicas, prova de conceito e desenvolvimento de sistemas. Cada frente tem página própria. Abaixo, os nomes publicados como clientes e os produtos da casa.",
-    "clientLabel": "Nome publicado como cliente.",
-    "productLabel": "Produto da própria empresa.",
+    "lede": "Licitações públicas, prova de conceito e desenvolvimento de sistemas. Cada frente tem página própria.",
+    "clientsTitle": "Clientes",
+    "clientsLede": "Organizações atendidas pela FISAM TECH.",
+    "clientLabel": "Cliente",
     "link": "Ver a página de cases"
   },
   "howWeWork": {
@@ -451,7 +452,7 @@
     "eyebrow": "Atuação",
     "title": "Sistemas, provas de conceito e licitações públicas.",
     "lead": "A FISAM TECH desenvolve sistemas de operação, provas de conceito e sistemas para licitações públicas.",
-    "limit": "Os nomes publicados como clientes são SigaBR e 637 Tennis Club. O texto de cada cartão regista a descrição já publicada.",
+    "limit": "Os clientes publicados são Prefeitura de Salvador, Comando da Marinha, Prefeitura Municipal de Divinópolis - MG, Hospital Universitário de São Carlos, SigaBR e 637 Tennis Club. O texto de cada cartão regista o que já está publicado; Prefeitura de Salvador, Comando da Marinha, Prefeitura Municipal de Divinópolis - MG e Hospital Universitário de São Carlos entram como clientes em atendimento.",
     "practiceTitle": "As três frentes",
     "practiceLead": "Licitações públicas, prova de conceito e desenvolvimento de sistemas. Cada frente abre a própria página.",
     "practices": {
@@ -468,7 +469,7 @@
         "body": "Arquitetura, backend, dados e integração para um sistema que a operação usa. Inclui evoluir um MVP, inclusive um que nasceu numa ferramenta de IA, até um sistema de cliente."
       }
     },
-    "clientsTitle": "Nomes publicados como clientes",
+    "clientsTitle": "Clientes",
     "productsTitle": "Produtos da própria empresa",
     "productsLead": "Os endereços abaixo são produtos da própria empresa, publicados com nome e domínio.",
     "demosTitle": "Demonstrações públicas",
@@ -483,14 +484,38 @@
     "priorTitle": "Registo profissional de Filipe Godinho Gomes",
     "priorLead": "Estes nomes formam o registo profissional de Filipe Godinho Gomes, fundador da FISAM TECH.",
     "cta": "Marcar conversa técnica",
+    "salvador": {
+      "type": "Cliente",
+      "situation": "Cliente em atendimento pela FISAM TECH.",
+      "published": "A Prefeitura de Salvador está na lista de clientes da empresa.",
+      "missing": "Ainda não há descrição pública do âmbito deste atendimento."
+    },
+    "marinha": {
+      "type": "Cliente",
+      "situation": "Cliente em atendimento pela FISAM TECH.",
+      "published": "O Comando da Marinha está na lista de clientes da empresa.",
+      "missing": "Ainda não há descrição pública do âmbito deste atendimento."
+    },
+    "divinopolis": {
+      "type": "Cliente",
+      "situation": "Cliente em atendimento pela FISAM TECH.",
+      "published": "A Prefeitura Municipal de Divinópolis - MG está na lista de clientes da empresa.",
+      "missing": "Ainda não há descrição pública do âmbito deste atendimento."
+    },
+    "saocarlos": {
+      "type": "Cliente",
+      "situation": "Cliente em atendimento pela FISAM TECH.",
+      "published": "O Hospital Universitário de São Carlos está na lista de clientes da empresa.",
+      "missing": "Ainda não há descrição pública do âmbito deste atendimento."
+    },
     "sigabr": {
-      "type": "Nome publicado como cliente",
+      "type": "Cliente",
       "situation": "O texto já versionado descreve uma plataforma para despachantes e licenciamento.",
       "published": "Também está escrito que houve integração com o DETRAN via RENAVAM e com o Banco Rendimento.",
       "missing": "O registo publicado deste nome é a plataforma para despachantes e licenciamento, com integração ao DETRAN via RENAVAM e ao Banco Rendimento."
     },
     "tennis": {
-      "type": "Nome publicado como cliente",
+      "type": "Cliente",
       "situation": "O texto já versionado descreve um sistema de tênis e beach tennis, com reservas, administração e financeiro.",
       "published": "O nome 637 Tennis Club está na lista de clientes da empresa.",
       "missing": "O registo publicado deste nome é o sistema de ténis e beach tennis, com reservas, administração e financeiro."
