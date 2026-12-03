@@ -4,8 +4,6 @@ import { useEffect, useRef } from "react";
 
 type Glyph = {
   ch: string;
-  x: number;
-  y: number;
   baseX: number;
   baseY: number;
   phase: number;
@@ -13,38 +11,42 @@ type Glyph = {
 };
 
 /**
- * Meta Wonder–style interactive step-and-repeat typography.
- * Tiny gold/silver letters fill the hero edge; pointer creates a tactile ripple.
+ * Full-landing Wonder field: tiny FISAM/TECH letters stay invisible
+ * until the pointer is near — then they bloom with a soft tactile ripple.
  */
 export function BrandWonderMark() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    const hero = canvas?.closest<HTMLElement>(".hero");
-    if (!canvas || !hero) return;
+    const page = canvas?.closest<HTMLElement>(".home-page");
+    if (!canvas || !page) return;
 
     const ctx = canvas.getContext("2d", { alpha: true });
     if (!ctx) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const fine = window.matchMedia("(pointer: fine)").matches;
+    // Touch / reduced-motion: keep dormant (no static billboard).
+    if (reduce || !fine) {
+      canvas.style.display = "none";
+      return;
+    }
 
+    const WORDS = ["FISAM", "TECH"] as const;
     let glyphs: Glyph[] = [];
     let raf = 0;
     let width = 0;
     let height = 0;
+    let pageHeight = 0;
     let dpr = 1;
     let pointer = { x: -9999, y: -9999, active: false };
     let start = performance.now();
-    let assembled = 0;
-
-    const WORDS = ["FISAM", "TECH"] as const;
 
     function layout() {
-      const box = hero!.getBoundingClientRect();
-      width = Math.max(1, Math.round(box.width));
-      height = Math.max(1, Math.round(box.height));
+      width = Math.max(1, window.innerWidth);
+      height = Math.max(1, window.innerHeight);
+      pageHeight = Math.max(height, page!.scrollHeight);
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas!.width = Math.round(width * dpr);
       canvas!.height = Math.round(height * dpr);
@@ -52,33 +54,26 @@ export function BrandWonderMark() {
       canvas!.style.height = `${height}px`;
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      // Tiny mono-ish tracking — denser on the right third (Wonder edge energy)
-      const fontSize = Math.max(9, Math.min(12, width * 0.0088));
-      const colGap = fontSize * 5.6;
-      const rowGap = fontSize * 1.55;
-      const startX = width * 0.52;
-      const endX = width - fontSize * 1.2;
-      const startY = fontSize * 2.2;
-      const endY = height - fontSize * 2.2;
+      const fontSize = Math.max(9, Math.min(11, width * 0.0078));
+      const colGap = fontSize * 5.8;
+      const rowGap = fontSize * 1.65;
+      const padX = fontSize * 1.4;
+      const padY = fontSize * 2;
 
       const next: Glyph[] = [];
       let row = 0;
-      for (let y = startY; y <= endY; y += rowGap) {
+      for (let y = padY; y <= pageHeight - padY; y += rowGap) {
         const word = WORDS[row % 2];
-        const stagger = (row % 2) * (colGap * 0.42);
+        const stagger = (row % 2) * (colGap * 0.4);
         let col = 0;
-        for (let x = startX + stagger; x <= endX; x += colGap) {
-          // Draw each letter of the word as a micro vertical cluster? No —
-          // step-and-repeat the full word horizontally as tiny caps.
+        for (let x = padX + stagger; x <= width - padX; x += colGap) {
           const letters = word.split("");
           const wordWidth = letters.length * fontSize * 0.72;
           let lx = x;
-          if (lx + wordWidth > endX + fontSize) break;
+          if (lx + wordWidth > width - padX) break;
           letters.forEach((ch, i) => {
             next.push({
               ch,
-              x: lx,
-              y,
               baseX: lx,
               baseY: y,
               phase: (row * 0.37 + col * 0.19 + i * 0.11) % (Math.PI * 2),
@@ -91,114 +86,98 @@ export function BrandWonderMark() {
         row += 1;
       }
       glyphs = next;
-      ctx!.font = `500 ${fontSize}px "IBM Plex Sans", "Segoe UI", sans-serif`;
-      ctx!.textBaseline = "middle";
-      ctx!.textAlign = "left";
     }
 
     function draw(now: number) {
       const t = (now - start) / 1000;
-      assembled = Math.min(1, (now - start) / 1600);
+      const scrollY = window.scrollY || 0;
       ctx!.clearRect(0, 0, width, height);
 
-      const fontSize = Math.max(9, Math.min(12, width * 0.0088));
+      if (!pointer.active) return;
+
+      const fontSize = Math.max(9, Math.min(11, width * 0.0078));
       ctx!.font = `500 ${fontSize}px "IBM Plex Sans", "Segoe UI", sans-serif`;
+      ctx!.textBaseline = "middle";
+      ctx!.textAlign = "left";
+
+      const radius = 150;
+      const viewTop = scrollY - radius;
+      const viewBottom = scrollY + height + radius;
+      const pointerDocY = pointer.y + scrollY;
 
       for (let i = 0; i < glyphs.length; i++) {
         const g = glyphs[i];
-        const reveal = Math.min(
-          1,
-          Math.max(0, assembled * 1.35 - (i / glyphs.length) * 0.55)
-        );
+        if (g.baseY < viewTop || g.baseY > viewBottom) continue;
 
-        let dx = 0;
-        let dy = 0;
-        let glow = 0;
-        if (!reduce) {
-          const breatheX = Math.sin(t * 0.7 + g.phase) * 0.6;
-          const breatheY = Math.cos(t * 0.55 + g.phase) * 0.45;
-          dx += breatheX;
-          dy += breatheY;
+        const px = g.baseX - pointer.x;
+        const py = g.baseY - pointerDocY;
+        const dist = Math.hypot(px, py);
+        if (dist >= radius) continue;
 
-          if (pointer.active) {
-            const px = g.baseX - pointer.x;
-            const py = g.baseY - pointer.y;
-            const dist = Math.hypot(px, py);
-            const radius = 120;
-            if (dist < radius) {
-              const force = (1 - dist / radius) ** 1.6;
-              // Soft magnetic push — tactile, not explosive
-              dx += (px / Math.max(dist, 1)) * force * 14;
-              dy += (py / Math.max(dist, 1)) * force * 14;
-              glow = force;
-            }
-          }
-        }
+        const force = (1 - dist / radius) ** 1.85;
+        if (force < 0.02) continue;
 
-        const enterX = (1 - reveal) * 18;
-        const alphaBase = g.word === "FISAM" ? 0.38 : 0.22;
+        const breatheX = Math.sin(t * 0.8 + g.phase) * 0.35 * force;
+        const breatheY = Math.cos(t * 0.65 + g.phase) * 0.28 * force;
+        const push = 16 * force;
+        const dx = (px / Math.max(dist, 1)) * push + breatheX;
+        const dy = (py / Math.max(dist, 1)) * push + breatheY;
+
         const alpha =
-          (alphaBase + glow * 0.55) * (0.15 + reveal * 0.85);
+          (g.word === "FISAM" ? 0.72 : 0.48) * force + force * 0.2;
 
-        if (alpha < 0.02) continue;
-
-        if (glow > 0.05) {
-          ctx!.shadowColor = "rgba(229, 200, 144, 0.55)";
-          ctx!.shadowBlur = 10 * glow;
-        } else {
-          ctx!.shadowBlur = 0;
-        }
+        ctx!.shadowColor =
+          g.word === "FISAM"
+            ? "rgba(229, 200, 144, 0.65)"
+            : "rgba(186, 198, 214, 0.4)";
+        ctx!.shadowBlur = 12 * force;
 
         ctx!.fillStyle =
           g.word === "FISAM"
             ? `rgba(229, 200, 144, ${alpha})`
             : `rgba(186, 198, 214, ${alpha})`;
-        ctx!.fillText(g.ch, g.baseX + dx + enterX, g.baseY + dy);
+
+        ctx!.fillText(
+          g.ch,
+          g.baseX + dx,
+          g.baseY - scrollY + dy
+        );
       }
       ctx!.shadowBlur = 0;
     }
 
     const loop = (now: number) => {
       draw(now);
-      if (!reduce) raf = requestAnimationFrame(loop);
+      raf = requestAnimationFrame(loop);
     };
 
     layout();
-    if (reduce) {
-      draw(performance.now());
-    } else {
-      raf = requestAnimationFrame(loop);
-    }
+    raf = requestAnimationFrame(loop);
 
+    let resizeTimer = 0;
     const onResize = () => {
-      layout();
-      if (reduce) draw(performance.now());
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(layout, 80);
     };
 
     const onMove = (event: PointerEvent) => {
-      if (!fine) return;
-      const box = hero!.getBoundingClientRect();
-      pointer = {
-        x: event.clientX - box.left,
-        y: event.clientY - box.top,
-        active: true,
-      };
+      if (event.pointerType !== "mouse") return;
+      pointer = { x: event.clientX, y: event.clientY, active: true };
     };
     const onLeave = () => {
       pointer = { x: -9999, y: -9999, active: false };
     };
 
     window.addEventListener("resize", onResize);
-    if (fine) {
-      hero.addEventListener("pointermove", onMove);
-      hero.addEventListener("pointerleave", onLeave);
-    }
+    window.addEventListener("pointermove", onMove, { passive: true });
+    document.documentElement.addEventListener("mouseleave", onLeave);
 
     return () => {
       cancelAnimationFrame(raf);
+      window.clearTimeout(resizeTimer);
       window.removeEventListener("resize", onResize);
-      hero.removeEventListener("pointermove", onMove);
-      hero.removeEventListener("pointerleave", onLeave);
+      window.removeEventListener("pointermove", onMove);
+      document.documentElement.removeEventListener("mouseleave", onLeave);
     };
   }, []);
 

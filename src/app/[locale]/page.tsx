@@ -48,9 +48,9 @@ export default async function HomePage({
   return (
     <div className="home-page">
       <CinematicStage />
+      <BrandWonderMark />
       <section className="hero">
         <span className="hero-glow" aria-hidden="true" />
-        <BrandWonderMark />
         <div className="shell hero-grid">
           <div className="hero-copy">
             <p className="eyebrow">{t("hero.eyebrow")}</p>
