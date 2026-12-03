@@ -3,17 +3,23 @@
 import { useEffect, useRef } from "react";
 
 type Glyph = {
-  ch: string;
+  home: string;
   baseX: number;
   baseY: number;
   phase: number;
   word: "FISAM" | "TECH";
-  index: number;
+  col: number;
+  row: number;
+  tick: number;
 };
 
+/** Only letters that belong to FISAM / TECH */
+const POOL = "FISAMTECH";
+const COLUMNS = 12;
+
 /**
- * Side mark: only the letters of FISAM + TECH (no scramble field).
- * Slow drift; pointer lifts opacity so those letters read clearly.
+ * 12-column side rail: letters drift and form anagrams from FISAM·TECH.
+ * Home letters (spelling the brand) read clearer; scrambled ones stay a bit softer.
  */
 export function BrandWonderMark() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -33,6 +39,7 @@ export function BrandWonderMark() {
     let raf = 0;
     let width = 0;
     let height = 0;
+    let pageHeight = 0;
     let dpr = 1;
     let pointer = { x: -9999, y: -9999, active: false };
     let start = performance.now();
@@ -40,6 +47,7 @@ export function BrandWonderMark() {
     function layout() {
       width = Math.max(1, window.innerWidth);
       height = Math.max(1, window.innerHeight);
+      pageHeight = Math.max(height, page!.scrollHeight);
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas!.width = Math.round(width * dpr);
       canvas!.height = Math.round(height * dpr);
@@ -47,61 +55,72 @@ export function BrandWonderMark() {
       canvas!.style.height = `${height}px`;
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const fontSize = Math.max(11, Math.min(14, width * 0.009));
-      const letterGap = fontSize * 1.15;
-      const wordGap = fontSize * 2.4;
-      const right = width - fontSize * 1.6;
-      const colFisam = right - fontSize * 1.1;
-      const colTech = right;
-
-      const totalLetters = 5 + 4; // FISAM + TECH
-      const blockHeight = totalLetters * letterGap + wordGap;
-      const startY = height / 2 - blockHeight / 2;
+      const fontSize = Math.max(8, Math.min(10, width * 0.0068));
+      const colGap = fontSize * 1.35;
+      const rowGap = fontSize * 1.55;
+      const padY = fontSize * 2;
+      const railWidth = COLUMNS * colGap;
+      const startX = width - fontSize * 1.2 - railWidth;
+      const pattern = "FISAMTECH"; // cycling home letters down each column
 
       const next: Glyph[] = [];
-      let y = startY;
-      "FISAM".split("").forEach((ch, i) => {
-        next.push({
-          ch,
-          baseX: colFisam,
-          baseY: y,
-          phase: i * 0.37,
-          word: "FISAM",
-          index: i,
-        });
-        y += letterGap;
-      });
-      y += wordGap * 0.35;
-      "TECH".split("").forEach((ch, i) => {
-        next.push({
-          ch,
-          baseX: colTech,
-          baseY: y,
-          phase: 2 + i * 0.37,
-          word: "TECH",
-          index: i,
-        });
-        y += letterGap;
-      });
+      let row = 0;
+      for (let y = padY; y <= pageHeight - padY; y += rowGap) {
+        for (let col = 0; col < COLUMNS; col++) {
+          const idx = (row + col * 3) % pattern.length;
+          const ch = pattern[idx]!;
+          // Color tint: early cycle slots read as FISAM gold, later as TECH silver
+          const tintWord: "FISAM" | "TECH" = idx < 5 ? "FISAM" : "TECH";
+          next.push({
+            home: ch,
+            baseX: startX + col * colGap + (row % 2) * colGap * 0.15,
+            baseY: y,
+            phase: (row * 0.31 + col * 0.47) % (Math.PI * 2),
+            word: tintWord,
+            col,
+            row,
+            tick: (row * 5 + col * 2) % POOL.length,
+          });
+        }
+        row += 1;
+      }
       glyphs = next;
+    }
 
-      void fontSize;
+    /** Anagram cycle: settle on home, then shuffle through FISAMTECH letters. */
+    function displayChar(g: Glyph, t: number): string {
+      const speed = 0.32 + (g.phase % 1) * 0.28;
+      const local = t * speed + g.phase * 1.6;
+      const cycle = local % 1;
+      // Longer settle on the “real” letter, then anagram burst
+      if (cycle < 0.62) return g.home;
+      const scrambleIndex =
+        (g.tick + Math.floor(local * POOL.length * 1.15)) % POOL.length;
+      return POOL[scrambleIndex]!;
     }
 
     function draw(now: number) {
       const t = (now - start) / 1000;
+      const scrollY = window.scrollY || 0;
       ctx!.clearRect(0, 0, width, height);
 
-      const fontSize = Math.max(11, Math.min(14, width * 0.009));
+      const fontSize = Math.max(8, Math.min(10, width * 0.0068));
       ctx!.font = `500 ${fontSize}px "IBM Plex Sans", "Segoe UI", sans-serif`;
       ctx!.textBaseline = "middle";
       ctx!.textAlign = "center";
 
+      const margin = 50;
+      const viewTop = scrollY - margin;
+      const viewBottom = scrollY + height + margin;
+      const pointerDocY = pointer.y + scrollY;
       const radius = 130;
 
-      for (const g of glyphs) {
-        const driftX = Math.sin(t * 0.22 + g.phase) * 0.8;
-        const driftY = Math.cos(t * 0.18 + g.phase) * 0.7;
+      for (let i = 0; i < glyphs.length; i++) {
+        const g = glyphs[i];
+        if (g.baseY < viewTop || g.baseY > viewBottom) continue;
+
+        const driftX = Math.sin(t * 0.2 + g.phase) * 0.7;
+        const driftY = Math.cos(t * 0.16 + g.phase) * 0.6;
 
         let dx = driftX;
         let dy = driftY;
@@ -109,27 +128,32 @@ export function BrandWonderMark() {
 
         if (!reduce && pointer.active) {
           const px = g.baseX - pointer.x;
-          const py = g.baseY - pointer.y;
+          const py = g.baseY - pointerDocY;
           const dist = Math.hypot(px, py);
           if (dist < radius) {
             const force = (1 - dist / radius) ** 1.75;
             near = force;
-            dx += (px / Math.max(dist, 1)) * force * 6;
-            dy += (py / Math.max(dist, 1)) * force * 6;
+            dx += (px / Math.max(dist, 1)) * force * 7;
+            dy += (py / Math.max(dist, 1)) * force * 7;
           }
         }
 
-        // Soft by default; opacity lifts under pointer so letters become clear
-        const ambient = g.word === "FISAM" ? 0.16 : 0.12;
-        const alpha = Math.min(0.96, ambient + near * 0.82);
+        const ch = displayChar(g, t + near * 0.6);
+        const isHome = ch === g.home; // letter that “belongs” in the FISAM/TECH reading
+
+        // Home letters: less opaque (more solid). Scrambled anagram letters: a bit softer.
+        const ambientHome = g.word === "FISAM" ? 0.28 : 0.22;
+        const ambientScramble = g.word === "FISAM" ? 0.14 : 0.1;
+        const base = isHome ? ambientHome : ambientScramble;
+        const alpha = Math.min(0.95, base + near * 0.7);
         if (alpha < 0.02) continue;
 
         if (near > 0.05) {
           ctx!.shadowColor =
             g.word === "FISAM"
-              ? `rgba(229, 200, 144, ${0.2 + near * 0.5})`
+              ? `rgba(229, 200, 144, ${0.2 + near * 0.45})`
               : `rgba(186, 198, 214, ${0.15 + near * 0.35})`;
-          ctx!.shadowBlur = 5 + 12 * near;
+          ctx!.shadowBlur = 4 + 10 * near;
         } else {
           ctx!.shadowBlur = 0;
         }
@@ -139,8 +163,7 @@ export function BrandWonderMark() {
             ? `rgba(229, 200, 144, ${alpha})`
             : `rgba(186, 198, 214, ${alpha})`;
 
-        // Only the real letter of FISAM / TECH — never scrambled
-        ctx!.fillText(g.ch, g.baseX + dx, g.baseY + dy);
+        ctx!.fillText(ch, g.baseX + dx, g.baseY - scrollY + dy);
       }
       ctx!.shadowBlur = 0;
     }
@@ -152,7 +175,20 @@ export function BrandWonderMark() {
 
     layout();
     if (reduce) {
-      draw(performance.now());
+      const scrollY = window.scrollY || 0;
+      ctx.clearRect(0, 0, width, height);
+      const fontSize = Math.max(8, Math.min(10, width * 0.0068));
+      ctx.font = `500 ${fontSize}px "IBM Plex Sans", "Segoe UI", sans-serif`;
+      ctx.textBaseline = "middle";
+      ctx.textAlign = "center";
+      for (const g of glyphs) {
+        if (g.baseY < scrollY - 40 || g.baseY > scrollY + height + 40) continue;
+        ctx.fillStyle =
+          g.word === "FISAM"
+            ? "rgba(229, 200, 144, 0.2)"
+            : "rgba(186, 198, 214, 0.14)";
+        ctx.fillText(g.home, g.baseX, g.baseY - scrollY);
+      }
     } else {
       raf = requestAnimationFrame(loop);
     }
@@ -160,10 +196,7 @@ export function BrandWonderMark() {
     let resizeTimer = 0;
     const onResize = () => {
       window.clearTimeout(resizeTimer);
-      resizeTimer = window.setTimeout(() => {
-        layout();
-        if (reduce) draw(performance.now());
-      }, 80);
+      resizeTimer = window.setTimeout(layout, 80);
     };
     const onMove = (event: PointerEvent) => {
       if (!fine || event.pointerType !== "mouse") return;
