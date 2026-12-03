@@ -3,16 +3,22 @@
 import { useEffect, useRef } from "react";
 
 type Glyph = {
-  ch: string;
+  home: string;
   baseX: number;
   baseY: number;
   phase: number;
   word: "FISAM" | "TECH";
+  col: number;
+  row: number;
+  /** Index into the scramble pool — advances over time */
+  tick: number;
 };
 
+const POOL = "FISAMTECH";
+
 /**
- * Full-landing Wonder field: tiny FISAM/TECH letters stay invisible
- * until the pointer is near — then they bloom with a soft tactile ripple.
+ * Meta Wonder–style step-and-repeat: letters drift AND continuously
+ * scramble/swap through FISAM·TECH glyphs — a living exchanging field.
  */
 export function BrandWonderMark() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -27,11 +33,6 @@ export function BrandWonderMark() {
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const fine = window.matchMedia("(pointer: fine)").matches;
-    // Touch / reduced-motion: keep dormant (no static billboard).
-    if (reduce || !fine) {
-      canvas.style.display = "none";
-      return;
-    }
 
     const WORDS = ["FISAM", "TECH"] as const;
     let glyphs: Glyph[] = [];
@@ -73,11 +74,14 @@ export function BrandWonderMark() {
           if (lx + wordWidth > width - padX) break;
           letters.forEach((ch, i) => {
             next.push({
-              ch,
+              home: ch,
               baseX: lx,
               baseY: y,
-              phase: (row * 0.37 + col * 0.19 + i * 0.11) % (Math.PI * 2),
+              phase: (row * 0.41 + col * 0.23 + i * 0.17) % (Math.PI * 2),
               word,
+              col,
+              row,
+              tick: (row * 3 + col + i * 2) % POOL.length,
             });
             lx += fontSize * 0.72;
           });
@@ -88,80 +92,133 @@ export function BrandWonderMark() {
       glyphs = next;
     }
 
+    /** Which character to show — home most of the time, scramble bursts in between. */
+    function displayChar(g: Glyph, t: number): string {
+      // Personal scramble clock — different speed per glyph
+      const speed = 1.6 + (g.phase % 1) * 2.4;
+      const local = t * speed + g.phase * 3.2;
+      const cycle = local % 1; // 0..1 within this glyph's beat
+
+      // ~55% of the beat: settle on home letter
+      // ~45%: flicker through the pool (the “fica trocando”)
+      if (cycle < 0.55) return g.home;
+
+      const scrambleIndex =
+        (g.tick + Math.floor(local * POOL.length * 1.7)) % POOL.length;
+      return POOL[scrambleIndex]!;
+    }
+
     function draw(now: number) {
       const t = (now - start) / 1000;
       const scrollY = window.scrollY || 0;
       ctx!.clearRect(0, 0, width, height);
-
-      if (!pointer.active) return;
 
       const fontSize = Math.max(9, Math.min(11, width * 0.0078));
       ctx!.font = `500 ${fontSize}px "IBM Plex Sans", "Segoe UI", sans-serif`;
       ctx!.textBaseline = "middle";
       ctx!.textAlign = "left";
 
-      const radius = 150;
-      const viewTop = scrollY - radius;
-      const viewBottom = scrollY + height + radius;
+      const flowX = Math.sin(t * 0.22) * 10;
+      const flowY = Math.cos(t * 0.17) * 7;
+
+      const margin = 80;
+      const viewTop = scrollY - margin;
+      const viewBottom = scrollY + height + margin;
       const pointerDocY = pointer.y + scrollY;
+      const radius = 160;
 
       for (let i = 0; i < glyphs.length; i++) {
         const g = glyphs[i];
         if (g.baseY < viewTop || g.baseY > viewBottom) continue;
 
-        const px = g.baseX - pointer.x;
-        const py = g.baseY - pointerDocY;
-        const dist = Math.hypot(px, py);
-        if (dist >= radius) continue;
+        const wave =
+          Math.sin(t * 1.15 + g.baseX * 0.012 + g.phase) * 3.2 +
+          Math.cos(t * 0.85 + g.baseY * 0.01 + g.phase) * 2.4;
+        const driftX =
+          flowX * 0.35 +
+          Math.sin(t * 0.55 + g.phase) * 2.8 +
+          Math.sin(t * 1.4 + g.row * 0.15) * 1.2;
+        const driftY =
+          flowY * 0.35 +
+          Math.cos(t * 0.48 + g.phase) * 2.2 +
+          Math.cos(t * 1.25 + g.col * 0.12) * 1.1;
 
-        const force = (1 - dist / radius) ** 1.85;
-        if (force < 0.02) continue;
+        let dx = driftX + wave * 0.25;
+        let dy = driftY + wave * 0.4;
+        let near = 0;
 
-        const breatheX = Math.sin(t * 0.8 + g.phase) * 0.35 * force;
-        const breatheY = Math.cos(t * 0.65 + g.phase) * 0.28 * force;
-        const push = 16 * force;
-        const dx = (px / Math.max(dist, 1)) * push + breatheX;
-        const dy = (py / Math.max(dist, 1)) * push + breatheY;
+        if (!reduce && pointer.active) {
+          const px = g.baseX - pointer.x;
+          const py = g.baseY - pointerDocY;
+          const dist = Math.hypot(px, py);
+          if (dist < radius) {
+            const force = (1 - dist / radius) ** 1.7;
+            near = force;
+            dx += (px / Math.max(dist, 1)) * force * 18;
+            dy += (py / Math.max(dist, 1)) * force * 18;
+          }
+        }
 
-        const alpha =
-          (g.word === "FISAM" ? 0.72 : 0.48) * force + force * 0.2;
+        // Near cursor: scramble faster / more often (felt as denser exchanging)
+        const ch = displayChar(g, t + near * 2.5);
+        const scrambling = ch !== g.home;
 
-        ctx!.shadowColor =
-          g.word === "FISAM"
-            ? "rgba(229, 200, 144, 0.65)"
-            : "rgba(186, 198, 214, 0.4)";
-        ctx!.shadowBlur = 12 * force;
+        const ambient = g.word === "FISAM" ? 0.2 : 0.12;
+        const scrambleBoost = scrambling ? 0.08 : 0;
+        const alpha = Math.min(0.95, ambient + scrambleBoost + near * 0.7);
+        if (alpha < 0.03) continue;
+
+        if (near > 0.04 || scrambling) {
+          ctx!.shadowColor =
+            g.word === "FISAM"
+              ? "rgba(229, 200, 144, 0.55)"
+              : "rgba(186, 198, 214, 0.35)";
+          ctx!.shadowBlur = scrambling ? 6 + near * 10 : 14 * near;
+        } else {
+          ctx!.shadowBlur = 0;
+        }
 
         ctx!.fillStyle =
           g.word === "FISAM"
             ? `rgba(229, 200, 144, ${alpha})`
             : `rgba(186, 198, 214, ${alpha})`;
 
-        ctx!.fillText(
-          g.ch,
-          g.baseX + dx,
-          g.baseY - scrollY + dy
-        );
+        ctx!.fillText(ch, g.baseX + dx, g.baseY - scrollY + dy);
       }
       ctx!.shadowBlur = 0;
     }
 
     const loop = (now: number) => {
       draw(now);
-      raf = requestAnimationFrame(loop);
+      if (!reduce) raf = requestAnimationFrame(loop);
     };
 
     layout();
-    raf = requestAnimationFrame(loop);
+    if (reduce) {
+      const scrollY = window.scrollY || 0;
+      ctx.clearRect(0, 0, width, height);
+      const fontSize = Math.max(9, Math.min(11, width * 0.0078));
+      ctx.font = `500 ${fontSize}px "IBM Plex Sans", "Segoe UI", sans-serif`;
+      ctx.textBaseline = "middle";
+      for (const g of glyphs) {
+        if (g.baseY < scrollY - 40 || g.baseY > scrollY + height + 40) continue;
+        ctx.fillStyle =
+          g.word === "FISAM"
+            ? "rgba(229, 200, 144, 0.16)"
+            : "rgba(186, 198, 214, 0.1)";
+        ctx.fillText(g.home, g.baseX, g.baseY - scrollY);
+      }
+    } else {
+      raf = requestAnimationFrame(loop);
+    }
 
     let resizeTimer = 0;
     const onResize = () => {
       window.clearTimeout(resizeTimer);
       resizeTimer = window.setTimeout(layout, 80);
     };
-
     const onMove = (event: PointerEvent) => {
-      if (event.pointerType !== "mouse") return;
+      if (!fine || event.pointerType !== "mouse") return;
       pointer = { x: event.clientX, y: event.clientY, active: true };
     };
     const onLeave = () => {
@@ -169,8 +226,10 @@ export function BrandWonderMark() {
     };
 
     window.addEventListener("resize", onResize);
-    window.addEventListener("pointermove", onMove, { passive: true });
-    document.documentElement.addEventListener("mouseleave", onLeave);
+    if (fine) {
+      window.addEventListener("pointermove", onMove, { passive: true });
+      document.documentElement.addEventListener("mouseleave", onLeave);
+    }
 
     return () => {
       cancelAnimationFrame(raf);
