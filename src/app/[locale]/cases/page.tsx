@@ -89,9 +89,6 @@ export default async function CasesPage({
                   </div>
                   <p className="muted">{t(`${client.key}.type`)}</p>
                   <h3>{client.name}</h3>
-                  <p>{t(`${client.key}.situation`)}</p>
-                  <p>{t(`${client.key}.published`)}</p>
-                  <p className="muted">{t(`${client.key}.missing`)}</p>
                 </article>
               ))}
             </div>

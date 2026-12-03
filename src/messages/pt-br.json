@@ -452,7 +452,7 @@
     "eyebrow": "Atuação",
     "title": "Sistemas, provas de conceito e licitações públicas.",
     "lead": "A FISAM TECH desenvolve sistemas de operação, provas de conceito e sistemas para licitações públicas.",
-    "limit": "Os clientes publicados são Prefeitura de Salvador, Comando da Marinha, Prefeitura Municipal de Divinópolis - MG, Hospital Universitário de São Carlos, SigaBR e 637 Tennis Club. O texto de cada card registra o que já está publicado; Prefeitura de Salvador, Comando da Marinha, Prefeitura Municipal de Divinópolis - MG e Hospital Universitário de São Carlos entram como clientes em atendimento.",
+    "limit": "Os clientes publicados são Prefeitura de Salvador, Comando da Marinha, Prefeitura Municipal de Divinópolis - MG, Hospital Universitário de São Carlos e 637 Tennis Club.",
     "practiceTitle": "As três frentes",
     "practiceLead": "Licitações públicas, prova de conceito e desenvolvimento de sistemas. Cada frente abre a própria página.",
     "practices": {
@@ -476,37 +476,37 @@
     "demosLead": "Projetos com demonstrações online. Cada página informa o que a versão publicada permite testar.",
     "openDemo": "Abrir demonstração",
     "demos": {
-      "honorarios": { "label": "Licitações · projeto publicado", "description": "Frontend público do sistema de controle de honorários e benefícios da PGDF. A versão publicada é um bootstrap e não representa uma operação com dados reais." },
-      "time": { "label": "Licitações · demonstração", "description": "Jornada, marcações de ponto e trilha de evidências para equipes. Demo com dados sintéticos, sem backend ou sincronização." },
-      "library": { "label": "Licitações · demonstração", "description": "Catálogo, acervo e circulação de biblioteca. A demonstração usa dados sintéticos e armazenamento local no navegador." },
-      "realEstatePlaybook": { "label": "Projeto · demonstração", "description": "Playbook digital para jornada de vendas imobiliárias. Demo estática instalável, sem CRM ou integração." }
+      "honorarios": {
+        "label": "Licitações · projeto publicado",
+        "description": "Frontend público do sistema de controle de honorários e benefícios da PGDF. A versão publicada é um bootstrap e não representa uma operação com dados reais."
+      },
+      "time": {
+        "label": "Licitações · demonstração",
+        "description": "Jornada, marcações de ponto e trilha de evidências para equipes. Demo com dados sintéticos, sem backend ou sincronização."
+      },
+      "library": {
+        "label": "Licitações · demonstração",
+        "description": "Catálogo, acervo e circulação de biblioteca. A demonstração usa dados sintéticos e armazenamento local no navegador."
+      },
+      "realEstatePlaybook": {
+        "label": "Projeto · demonstração",
+        "description": "Playbook digital para jornada de vendas imobiliárias. Demo estática instalável, sem CRM ou integração."
+      }
     },
     "priorTitle": "Registro profissional de Filipe Godinho Gomes",
     "priorLead": "Estes nomes formam o registro profissional de Filipe Godinho Gomes, fundador da FISAM TECH.",
     "cta": "Agendar conversa técnica",
     "salvador": {
-      "type": "Cliente",
-      "situation": "Cliente em atendimento pela FISAM TECH.",
-      "published": "A Prefeitura de Salvador está na lista de clientes da empresa.",
-      "missing": "Ainda não há descrição pública do escopo deste atendimento."
+      "type": "Cliente"
     },
     "marinha": {
-      "type": "Cliente",
-      "situation": "Cliente em atendimento pela FISAM TECH.",
-      "published": "O Comando da Marinha está na lista de clientes da empresa.",
-      "missing": "Ainda não há descrição pública do escopo deste atendimento."
+      "type": "Cliente"
     },
     "divinopolis": {
-      "type": "Cliente",
-      "situation": "Cliente em atendimento pela FISAM TECH.",
-      "published": "A Prefeitura Municipal de Divinópolis - MG está na lista de clientes da empresa.",
-      "missing": "Ainda não há descrição pública do escopo deste atendimento."
+      "type": "Cliente"
     },
     "saocarlos": {
-      "type": "Cliente",
-      "situation": "Cliente em atendimento pela FISAM TECH.",
-      "published": "O Hospital Universitário de São Carlos está na lista de clientes da empresa.",
-      "missing": "Ainda não há descrição pública do escopo deste atendimento."
+      "type": "Cliente"
     },
     "sigabr": {
       "type": "Cliente",
@@ -515,10 +515,7 @@
       "missing": "O registro publicado deste nome é a plataforma para despachantes e licenciamento, com integração ao DETRAN via RENAVAM e ao Banco Rendimento."
     },
     "tennis": {
-      "type": "Cliente",
-      "situation": "O texto já versionado descreve um sistema de tênis e beach tennis, com reservas, administração e financeiro.",
-      "published": "O nome 637 Tennis Club está na lista de clientes da empresa.",
-      "missing": "O registro publicado deste nome é o sistema de tênis e beach tennis, com reservas, administração e financeiro."
+      "type": "Cliente"
     },
     "quote": {
       "type": "Produto próprio",
