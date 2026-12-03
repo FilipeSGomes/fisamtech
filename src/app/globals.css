@@ -1570,6 +1570,87 @@ h1,h2,h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: -
   text-decoration: underline;
 }
 
+/* Wonder-style side mark: FISAM + TECH assemble along the hero edge. */
+.brand-wonder {
+  position: absolute;
+  top: 50%;
+  right: clamp(8px, 2.4vw, 28px);
+  z-index: 2;
+  display: flex;
+  gap: clamp(10px, 1.4vw, 22px);
+  transform: translateY(-50%);
+  pointer-events: none;
+  user-select: none;
+}
+.brand-wonder-word {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.08em;
+}
+.brand-wonder-letter {
+  display: block;
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+  font-weight: 500;
+  font-size: clamp(1.55rem, 2.35vw, 2.55rem);
+  line-height: 0.92;
+  letter-spacing: 0.02em;
+  color: #e5c890;
+  text-shadow: 0 0 28px rgba(218, 187, 118, 0.28);
+  opacity: 0;
+  transform: translate3d(28px, 12px, 0) rotate(8deg);
+}
+.brand-wonder-word[data-word="tech"] .brand-wonder-letter {
+  color: rgba(201, 211, 224, 0.72);
+  text-shadow: none;
+}
+.brand-wonder.is-ready .brand-wonder-letter {
+  animation: brand-wonder-assemble 920ms cubic-bezier(0.22, 0.8, 0.24, 1) both;
+  animation-delay: calc(
+    (var(--word-i, 0) * 220ms) + (var(--letter-i, 0) * 70ms) + 180ms
+  );
+}
+.brand-wonder.is-static .brand-wonder-letter {
+  opacity: 0.88;
+  transform: none;
+}
+@keyframes brand-wonder-assemble {
+  from {
+    opacity: 0;
+    transform: translate3d(36px, 18px, 0) rotate(10deg);
+  }
+  62% {
+    opacity: 1;
+    transform: translate3d(-2px, -1px, 0) rotate(-1deg);
+  }
+  to {
+    opacity: 0.92;
+    transform: none;
+  }
+}
+@media (max-width: 900px) {
+  .brand-wonder {
+    right: 6px;
+    gap: 8px;
+    opacity: 0.7;
+  }
+  .brand-wonder-letter {
+    font-size: clamp(1.15rem, 4.2vw, 1.55rem);
+  }
+}
+@media (max-width: 560px) {
+  .brand-wonder {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-wonder.is-ready .brand-wonder-letter {
+    animation: none;
+    opacity: 0.88;
+    transform: none;
+  }
+}
+
 /* Founder-first homepage: human presence, restrained motion, editorial light. */
 .home-page .hero {
   padding-top: clamp(56px, 7vw, 96px);
@@ -1589,7 +1670,13 @@ h1,h2,h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: -
   gap: 0;
   padding-bottom: clamp(48px, 7vw, 84px);
 }
-.home-page .hero-copy { max-width: 860px; }
+.home-page .hero-copy {
+  max-width: 860px;
+  padding-right: clamp(0px, 8vw, 96px);
+}
+@media (max-width: 560px) {
+  .home-page .hero-copy { padding-right: 0; }
+}
 .home-page .hero h1 {
   max-width: 20ch;
   font-family: "IBM Plex Sans", "Segoe UI", sans-serif;

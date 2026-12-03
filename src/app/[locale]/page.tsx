@@ -1,5 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Metadata } from "next";
+import { BrandWonderMark } from "@/components/layout/BrandWonderMark";
 import { CinematicStage } from "@/components/layout/CinematicStage";
 import { Link } from "@/i18n/routing";
 import {
@@ -49,6 +50,7 @@ export default async function HomePage({
       <CinematicStage />
       <section className="hero">
         <span className="hero-glow" aria-hidden="true" />
+        <BrandWonderMark />
         <div className="shell hero-grid">
           <div className="hero-copy">
             <p className="eyebrow">{t("hero.eyebrow")}</p>
