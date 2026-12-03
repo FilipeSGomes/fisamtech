@@ -1552,6 +1552,41 @@ h1,h2,h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: -
   text-decoration: none;
 }
 .home-page .practice-card a::after { content: " ↗"; }
+.home-page .services-disciplines {
+  margin-top: 28px;
+}
+
+.service-page .service-detail-grid {
+  margin-top: 0;
+}
+.service-page .service-detail-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 240px;
+}
+.service-page .service-detail-card h2 {
+  margin-top: 0;
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+.service-page .service-detail-card p {
+  margin-top: 12px;
+  color: #3a4a5e;
+  line-height: 1.65;
+}
+.service-page .service-compliance {
+  margin-top: 28px;
+}
+.service-page .service-compliance a {
+  color: #795a2e;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+.service-page .service-compliance a:hover,
+.service-page .service-compliance a:focus-visible {
+  color: #644820;
+  text-decoration: underline;
+}
 
 .cases-practice-card .practice-links {
   display: flex;

@@ -63,39 +63,48 @@ export default async function ServicePage({
 
   return (
     <InstitutionalShell
-      prose
+      bleed
       eyebrow={t("eyebrow")}
       title={t(`${key}.title`)}
       lead={t(`${key}.body`)}
       cta={{ href: "/qualify", label: t(`${key}.page.cta`) }}
     >
-      {PAGE_PARTS.map((part) => (
-        <div key={part}>
-          <h2>{t(`pageLabels.${part}`)}</h2>
-          <p>{t(`${key}.page.${part}`)}</p>
-        </div>
-      ))}
-      {slug === "public-procurement" ? (
-        <p>
-          <Link href="/compliance">{t("procurement.complianceLink")}</Link>
-        </p>
-      ) : null}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Service",
-            name: t(`${key}.title`),
-            description: t(`${key}.page.problem`),
-            provider: {
-              "@type": "Organization",
-              name: "FISAM TECH TECNOLOGIA LTDA",
-              url: "https://www.fisamtech.com",
-            },
-          }),
-        }}
-      />
+      <div className="service-page">
+        <section className="section">
+          <div className="shell">
+            <div className="grid-3 service-detail-grid">
+              {PAGE_PARTS.map((part, index) => (
+                <article key={part} className="card service-detail-card">
+                  <span className="card-index">0{index + 1}</span>
+                  <h2>{t(`pageLabels.${part}`)}</h2>
+                  <p>{t(`${key}.page.${part}`)}</p>
+                </article>
+              ))}
+            </div>
+            {slug === "public-procurement" ? (
+              <p className="service-compliance">
+                <Link href="/compliance">{t("procurement.complianceLink")}</Link>
+              </p>
+            ) : null}
+          </div>
+        </section>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Service",
+              name: t(`${key}.title`),
+              description: t(`${key}.page.problem`),
+              provider: {
+                "@type": "Organization",
+                name: "FISAM TECH TECNOLOGIA LTDA",
+                url: "https://www.fisamtech.com",
+              },
+            }),
+          }}
+        />
+      </div>
     </InstitutionalShell>
   );
 }

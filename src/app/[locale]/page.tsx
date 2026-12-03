@@ -11,6 +11,8 @@ import {
 } from "@/lib/config";
 import { pageMetadata } from "@/lib/seo";
 
+const PRACTICE_KEYS = ["procurement", "poc", "systems"] as const;
+
 const SERVICE_KEYS = [
   "architecture",
   "backend",
@@ -133,6 +135,18 @@ export default async function HomePage({
           <h2>{t("services.title")}</h2>
           <p className="lead">{t("services.lead")}</p>
           <div className="grid-3">
+            {PRACTICE_KEYS.map((k, index) => (
+              <article key={k} className="card practice-card">
+                <span className="card-index">0{index + 1}</span>
+                <h3>{t(`services.${k}.title`)}</h3>
+                <p style={{ marginTop: 8 }}>{t(`services.${k}.body`)}</p>
+                <Link href={`/services/${t(`services.${k}.slug`)}`}>
+                  {t("common.learnMore")}
+                </Link>
+              </article>
+            ))}
+          </div>
+          <div className="grid-3 services-disciplines">
             {SERVICE_KEYS.map((k, index) => (
               <article key={k} className={`card service-card service-card--${k}`}>
                 <span className="card-index">0{index + 1}</span>
