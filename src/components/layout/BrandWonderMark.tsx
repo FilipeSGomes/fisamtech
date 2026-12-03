@@ -3,22 +3,17 @@
 import { useEffect, useRef } from "react";
 
 type Glyph = {
-  home: string;
+  ch: string;
   baseX: number;
   baseY: number;
   phase: number;
   word: "FISAM" | "TECH";
-  col: number;
-  row: number;
-  /** Index into the scramble pool — advances over time */
-  tick: number;
+  index: number;
 };
 
-const POOL = "FISAMTECH";
-
 /**
- * Meta Wonder–style step-and-repeat: letters drift AND continuously
- * scramble/swap through FISAM·TECH glyphs — a living exchanging field.
+ * Side mark: only the letters of FISAM + TECH (no scramble field).
+ * Slow drift; pointer lifts opacity so those letters read clearly.
  */
 export function BrandWonderMark() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -34,12 +29,10 @@ export function BrandWonderMark() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const fine = window.matchMedia("(pointer: fine)").matches;
 
-    const WORDS = ["FISAM", "TECH"] as const;
     let glyphs: Glyph[] = [];
     let raf = 0;
     let width = 0;
     let height = 0;
-    let pageHeight = 0;
     let dpr = 1;
     let pointer = { x: -9999, y: -9999, active: false };
     let start = performance.now();
@@ -47,7 +40,6 @@ export function BrandWonderMark() {
     function layout() {
       width = Math.max(1, window.innerWidth);
       height = Math.max(1, window.innerHeight);
-      pageHeight = Math.max(height, page!.scrollHeight);
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas!.width = Math.round(width * dpr);
       canvas!.height = Math.round(height * dpr);
@@ -55,125 +47,89 @@ export function BrandWonderMark() {
       canvas!.style.height = `${height}px`;
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const fontSize = Math.max(9, Math.min(11, width * 0.0078));
-      const colGap = fontSize * 5.8;
-      const rowGap = fontSize * 1.65;
-      const padX = fontSize * 1.4;
-      const padY = fontSize * 2;
+      const fontSize = Math.max(11, Math.min(14, width * 0.009));
+      const letterGap = fontSize * 1.15;
+      const wordGap = fontSize * 2.4;
+      const right = width - fontSize * 1.6;
+      const colFisam = right - fontSize * 1.1;
+      const colTech = right;
+
+      const totalLetters = 5 + 4; // FISAM + TECH
+      const blockHeight = totalLetters * letterGap + wordGap;
+      const startY = height / 2 - blockHeight / 2;
 
       const next: Glyph[] = [];
-      let row = 0;
-      for (let y = padY; y <= pageHeight - padY; y += rowGap) {
-        const word = WORDS[row % 2];
-        const stagger = (row % 2) * (colGap * 0.4);
-        let col = 0;
-        for (let x = padX + stagger; x <= width - padX; x += colGap) {
-          const letters = word.split("");
-          const wordWidth = letters.length * fontSize * 0.72;
-          let lx = x;
-          if (lx + wordWidth > width - padX) break;
-          letters.forEach((ch, i) => {
-            next.push({
-              home: ch,
-              baseX: lx,
-              baseY: y,
-              phase: (row * 0.41 + col * 0.23 + i * 0.17) % (Math.PI * 2),
-              word,
-              col,
-              row,
-              tick: (row * 3 + col + i * 2) % POOL.length,
-            });
-            lx += fontSize * 0.72;
-          });
-          col += 1;
-        }
-        row += 1;
-      }
+      let y = startY;
+      "FISAM".split("").forEach((ch, i) => {
+        next.push({
+          ch,
+          baseX: colFisam,
+          baseY: y,
+          phase: i * 0.37,
+          word: "FISAM",
+          index: i,
+        });
+        y += letterGap;
+      });
+      y += wordGap * 0.35;
+      "TECH".split("").forEach((ch, i) => {
+        next.push({
+          ch,
+          baseX: colTech,
+          baseY: y,
+          phase: 2 + i * 0.37,
+          word: "TECH",
+          index: i,
+        });
+        y += letterGap;
+      });
       glyphs = next;
-    }
 
-    /** Which character to show — home most of the time, scramble bursts in between. */
-    function displayChar(g: Glyph, t: number): string {
-      // Personal scramble clock — different speed per glyph
-      const speed = 1.6 + (g.phase % 1) * 2.4;
-      const local = t * speed + g.phase * 3.2;
-      const cycle = local % 1; // 0..1 within this glyph's beat
-
-      // ~55% of the beat: settle on home letter
-      // ~45%: flicker through the pool (the “fica trocando”)
-      if (cycle < 0.55) return g.home;
-
-      const scrambleIndex =
-        (g.tick + Math.floor(local * POOL.length * 1.7)) % POOL.length;
-      return POOL[scrambleIndex]!;
+      void fontSize;
     }
 
     function draw(now: number) {
       const t = (now - start) / 1000;
-      const scrollY = window.scrollY || 0;
       ctx!.clearRect(0, 0, width, height);
 
-      const fontSize = Math.max(9, Math.min(11, width * 0.0078));
+      const fontSize = Math.max(11, Math.min(14, width * 0.009));
       ctx!.font = `500 ${fontSize}px "IBM Plex Sans", "Segoe UI", sans-serif`;
       ctx!.textBaseline = "middle";
-      ctx!.textAlign = "left";
+      ctx!.textAlign = "center";
 
-      const flowX = Math.sin(t * 0.22) * 10;
-      const flowY = Math.cos(t * 0.17) * 7;
+      const radius = 130;
 
-      const margin = 80;
-      const viewTop = scrollY - margin;
-      const viewBottom = scrollY + height + margin;
-      const pointerDocY = pointer.y + scrollY;
-      const radius = 160;
+      for (const g of glyphs) {
+        const driftX = Math.sin(t * 0.22 + g.phase) * 0.8;
+        const driftY = Math.cos(t * 0.18 + g.phase) * 0.7;
 
-      for (let i = 0; i < glyphs.length; i++) {
-        const g = glyphs[i];
-        if (g.baseY < viewTop || g.baseY > viewBottom) continue;
-
-        const wave =
-          Math.sin(t * 1.15 + g.baseX * 0.012 + g.phase) * 3.2 +
-          Math.cos(t * 0.85 + g.baseY * 0.01 + g.phase) * 2.4;
-        const driftX =
-          flowX * 0.35 +
-          Math.sin(t * 0.55 + g.phase) * 2.8 +
-          Math.sin(t * 1.4 + g.row * 0.15) * 1.2;
-        const driftY =
-          flowY * 0.35 +
-          Math.cos(t * 0.48 + g.phase) * 2.2 +
-          Math.cos(t * 1.25 + g.col * 0.12) * 1.1;
-
-        let dx = driftX + wave * 0.25;
-        let dy = driftY + wave * 0.4;
+        let dx = driftX;
+        let dy = driftY;
         let near = 0;
 
         if (!reduce && pointer.active) {
           const px = g.baseX - pointer.x;
-          const py = g.baseY - pointerDocY;
+          const py = g.baseY - pointer.y;
           const dist = Math.hypot(px, py);
           if (dist < radius) {
-            const force = (1 - dist / radius) ** 1.7;
+            const force = (1 - dist / radius) ** 1.75;
             near = force;
-            dx += (px / Math.max(dist, 1)) * force * 18;
-            dy += (py / Math.max(dist, 1)) * force * 18;
+            dx += (px / Math.max(dist, 1)) * force * 6;
+            dy += (py / Math.max(dist, 1)) * force * 6;
           }
         }
 
-        // Near cursor: scramble faster / more often (felt as denser exchanging)
-        const ch = displayChar(g, t + near * 2.5);
-        const scrambling = ch !== g.home;
+        // Soft by default; opacity lifts under pointer so letters become clear
+        const ambient = g.word === "FISAM" ? 0.16 : 0.12;
+        const alpha = Math.min(0.96, ambient + near * 0.82);
+        if (alpha < 0.02) continue;
 
-        const ambient = g.word === "FISAM" ? 0.2 : 0.12;
-        const scrambleBoost = scrambling ? 0.08 : 0;
-        const alpha = Math.min(0.95, ambient + scrambleBoost + near * 0.7);
-        if (alpha < 0.03) continue;
-
-        if (near > 0.04 || scrambling) {
+        if (near > 0.05) {
           ctx!.shadowColor =
             g.word === "FISAM"
-              ? "rgba(229, 200, 144, 0.55)"
-              : "rgba(186, 198, 214, 0.35)";
-          ctx!.shadowBlur = scrambling ? 6 + near * 10 : 14 * near;
+              ? `rgba(229, 200, 144, ${0.2 + near * 0.5})`
+              : `rgba(186, 198, 214, ${0.15 + near * 0.35})`;
+          ctx!.shadowBlur = 5 + 12 * near;
         } else {
           ctx!.shadowBlur = 0;
         }
@@ -183,7 +139,8 @@ export function BrandWonderMark() {
             ? `rgba(229, 200, 144, ${alpha})`
             : `rgba(186, 198, 214, ${alpha})`;
 
-        ctx!.fillText(ch, g.baseX + dx, g.baseY - scrollY + dy);
+        // Only the real letter of FISAM / TECH — never scrambled
+        ctx!.fillText(g.ch, g.baseX + dx, g.baseY + dy);
       }
       ctx!.shadowBlur = 0;
     }
@@ -195,19 +152,7 @@ export function BrandWonderMark() {
 
     layout();
     if (reduce) {
-      const scrollY = window.scrollY || 0;
-      ctx.clearRect(0, 0, width, height);
-      const fontSize = Math.max(9, Math.min(11, width * 0.0078));
-      ctx.font = `500 ${fontSize}px "IBM Plex Sans", "Segoe UI", sans-serif`;
-      ctx.textBaseline = "middle";
-      for (const g of glyphs) {
-        if (g.baseY < scrollY - 40 || g.baseY > scrollY + height + 40) continue;
-        ctx.fillStyle =
-          g.word === "FISAM"
-            ? "rgba(229, 200, 144, 0.16)"
-            : "rgba(186, 198, 214, 0.1)";
-        ctx.fillText(g.home, g.baseX, g.baseY - scrollY);
-      }
+      draw(performance.now());
     } else {
       raf = requestAnimationFrame(loop);
     }
@@ -215,7 +160,10 @@ export function BrandWonderMark() {
     let resizeTimer = 0;
     const onResize = () => {
       window.clearTimeout(resizeTimer);
-      resizeTimer = window.setTimeout(layout, 80);
+      resizeTimer = window.setTimeout(() => {
+        layout();
+        if (reduce) draw(performance.now());
+      }, 80);
     };
     const onMove = (event: PointerEvent) => {
       if (!fine || event.pointerType !== "mouse") return;
