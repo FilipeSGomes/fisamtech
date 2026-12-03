@@ -1581,38 +1581,54 @@ h1,h2,h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: -
   height: 100%;
   pointer-events: none;
   z-index: 20;
-  /* Soft fade so only the right rail reads clearly */
+  /* Bilateral mask: opaque left + right strips, clear center for content */
   -webkit-mask-image: linear-gradient(
     90deg,
-    transparent 0%,
-    transparent 72%,
-    rgba(0, 0, 0, 0.45) 82%,
-    #000 92%
+    #000 0%,
+    #000 14%,
+    rgba(0, 0, 0, 0.45) 20%,
+    transparent 30%,
+    transparent 70%,
+    rgba(0, 0, 0, 0.45) 80%,
+    #000 86%,
+    #000 100%
   );
   mask-image: linear-gradient(
     90deg,
-    transparent 0%,
-    transparent 72%,
-    rgba(0, 0, 0, 0.45) 82%,
-    #000 92%
+    #000 0%,
+    #000 14%,
+    rgba(0, 0, 0, 0.45) 20%,
+    transparent 30%,
+    transparent 70%,
+    rgba(0, 0, 0, 0.45) 80%,
+    #000 86%,
+    #000 100%
   );
 }
 @media (max-width: 800px) {
   .brand-wonder-canvas {
-    opacity: 0.55;
+    /* Narrower side strips on small screens; JS still hides on coarse pointer */
     -webkit-mask-image: linear-gradient(
       90deg,
-      transparent 0%,
-      transparent 78%,
-      rgba(0, 0, 0, 0.5) 88%,
-      #000 96%
+      #000 0%,
+      #000 10%,
+      rgba(0, 0, 0, 0.35) 16%,
+      transparent 28%,
+      transparent 72%,
+      rgba(0, 0, 0, 0.35) 84%,
+      #000 90%,
+      #000 100%
     );
     mask-image: linear-gradient(
       90deg,
-      transparent 0%,
-      transparent 78%,
-      rgba(0, 0, 0, 0.5) 88%,
-      #000 96%
+      #000 0%,
+      #000 10%,
+      rgba(0, 0, 0, 0.35) 16%,
+      transparent 28%,
+      transparent 72%,
+      rgba(0, 0, 0, 0.35) 84%,
+      #000 90%,
+      #000 100%
     );
   }
 }

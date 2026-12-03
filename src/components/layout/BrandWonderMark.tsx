@@ -15,11 +15,13 @@ type Glyph = {
 
 /** Only letters that belong to FISAM / TECH */
 const POOL = "FISAMTECH";
-const COLUMNS = 12;
+const COLUMNS_DESKTOP = 24;
+const COLUMNS_MOBILE = 5;
 
 /**
- * 12-column side rail: letters drift and form anagrams from FISAM·TECH.
- * Home letters (spelling the brand) read clearer; scrambled ones stay a bit softer.
+ * Twin side rails (left + right): letters drift and form anagrams from FISAM·TECH.
+ * Idle paint is nearly invisible; letters only read under mouse proximity.
+ * Touch / coarse pointer: canvas stays hidden (no hover reveal).
  */
 export function BrandWonderMark() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -35,52 +37,78 @@ export function BrandWonderMark() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const fine = window.matchMedia("(pointer: fine)").matches;
 
+    // Mouse-only easter egg: without fine pointer, keep the rail fully hidden.
+    if (!fine) {
+      canvas.style.visibility = "hidden";
+      return;
+    }
+    canvas.style.visibility = "";
+
     let glyphs: Glyph[] = [];
     let raf = 0;
     let width = 0;
     let height = 0;
     let pageHeight = 0;
     let dpr = 1;
+    let columns = COLUMNS_DESKTOP;
+    let narrow = false;
     let pointer = { x: -9999, y: -9999, active: false };
     let start = performance.now();
+
+    function glyphFontSize() {
+      return narrow
+        ? Math.max(11, Math.min(14, width * 0.034))
+        : Math.max(11, Math.min(14, width * 0.009));
+    }
 
     function layout() {
       width = Math.max(1, window.innerWidth);
       height = Math.max(1, window.innerHeight);
       pageHeight = Math.max(height, page!.scrollHeight);
       dpr = Math.min(window.devicePixelRatio || 1, 2);
+      narrow = width <= 800;
+      columns = narrow ? COLUMNS_MOBILE : COLUMNS_DESKTOP;
       canvas!.width = Math.round(width * dpr);
       canvas!.height = Math.round(height * dpr);
       canvas!.style.width = `${width}px`;
       canvas!.style.height = `${height}px`;
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const fontSize = Math.max(8, Math.min(10, width * 0.0068));
-      const colGap = fontSize * 1.35;
-      const rowGap = fontSize * 1.55;
+      const fontSize = glyphFontSize();
+      const colGap = fontSize * (narrow ? 1.45 : 1.35);
+      const rowGap = fontSize * (narrow ? 1.7 : 1.55);
       const padY = fontSize * 2;
-      const railWidth = COLUMNS * colGap;
-      const startX = width - fontSize * 1.2 - railWidth;
+      const railWidth = columns * colGap;
+      const edgePad = narrow ? fontSize * 0.6 : fontSize * 1.2;
+      const leftStartX = edgePad;
+      const rightStartX = width - edgePad - railWidth;
       const pattern = "FISAMTECH"; // cycling home letters down each column
+      // Slight phase offset between sides for variety
+      const sidePhase = { left: 0.85, right: 0 };
 
       const next: Glyph[] = [];
       let row = 0;
       for (let y = padY; y <= pageHeight - padY; y += rowGap) {
-        for (let col = 0; col < COLUMNS; col++) {
-          const idx = (row + col * 3) % pattern.length;
-          const ch = pattern[idx]!;
-          // Color tint: early cycle slots read as FISAM gold, later as TECH silver
-          const tintWord: "FISAM" | "TECH" = idx < 5 ? "FISAM" : "TECH";
-          next.push({
-            home: ch,
-            baseX: startX + col * colGap + (row % 2) * colGap * 0.15,
-            baseY: y,
-            phase: (row * 0.31 + col * 0.47) % (Math.PI * 2),
-            word: tintWord,
-            col,
-            row,
-            tick: (row * 5 + col * 2) % POOL.length,
-          });
+        for (const side of ["left", "right"] as const) {
+          const startX = side === "left" ? leftStartX : rightStartX;
+          const phaseOff = sidePhase[side];
+          for (let col = 0; col < columns; col++) {
+            const idx = (row + col * 3) % pattern.length;
+            const ch = pattern[idx]!;
+            // Color tint: early cycle slots read as FISAM gold, later as TECH silver
+            const tintWord: "FISAM" | "TECH" = idx < 5 ? "FISAM" : "TECH";
+            const stagger = (row % 2) * colGap * 0.15;
+            next.push({
+              home: ch,
+              baseX: startX + col * colGap + stagger,
+              baseY: y,
+              phase: (row * 0.31 + col * 0.47 + phaseOff) % (Math.PI * 2),
+              word: tintWord,
+              col,
+              row,
+              tick: (row * 5 + col * 2 + (side === "left" ? 3 : 0)) % POOL.length,
+            });
+          }
         }
         row += 1;
       }
@@ -104,7 +132,7 @@ export function BrandWonderMark() {
       const scrollY = window.scrollY || 0;
       ctx!.clearRect(0, 0, width, height);
 
-      const fontSize = Math.max(8, Math.min(10, width * 0.0068));
+      const fontSize = glyphFontSize();
       ctx!.font = `500 ${fontSize}px "IBM Plex Sans", "Segoe UI", sans-serif`;
       ctx!.textBaseline = "middle";
       ctx!.textAlign = "center";
@@ -113,7 +141,7 @@ export function BrandWonderMark() {
       const viewTop = scrollY - margin;
       const viewBottom = scrollY + height + margin;
       const pointerDocY = pointer.y + scrollY;
-      const radius = 130;
+      const radius = narrow ? 90 : 130;
 
       for (let i = 0; i < glyphs.length; i++) {
         const g = glyphs[i];
@@ -139,13 +167,10 @@ export function BrandWonderMark() {
         }
 
         const ch = displayChar(g, t + near * 0.6);
-        const isHome = ch === g.home; // letter that “belongs” in the FISAM/TECH reading
 
-        // Home letters: less opaque (more solid). Scrambled anagram letters: a bit softer.
-        const ambientHome = g.word === "FISAM" ? 0.28 : 0.22;
-        const ambientScramble = g.word === "FISAM" ? 0.14 : 0.1;
-        const base = isHome ? ambientHome : ambientScramble;
-        const alpha = Math.min(0.95, base + near * 0.7);
+        // Idle ≈ invisible; only mouse proximity brings letters into view.
+        const ambient = 0.012;
+        const alpha = Math.min(0.95, ambient + near * 0.88);
         if (alpha < 0.02) continue;
 
         if (near > 0.05) {
@@ -175,20 +200,8 @@ export function BrandWonderMark() {
 
     layout();
     if (reduce) {
-      const scrollY = window.scrollY || 0;
+      // No static rail — effect is mouse-reveal only.
       ctx.clearRect(0, 0, width, height);
-      const fontSize = Math.max(8, Math.min(10, width * 0.0068));
-      ctx.font = `500 ${fontSize}px "IBM Plex Sans", "Segoe UI", sans-serif`;
-      ctx.textBaseline = "middle";
-      ctx.textAlign = "center";
-      for (const g of glyphs) {
-        if (g.baseY < scrollY - 40 || g.baseY > scrollY + height + 40) continue;
-        ctx.fillStyle =
-          g.word === "FISAM"
-            ? "rgba(229, 200, 144, 0.2)"
-            : "rgba(186, 198, 214, 0.14)";
-        ctx.fillText(g.home, g.baseX, g.baseY - scrollY);
-      }
     } else {
       raf = requestAnimationFrame(loop);
     }
@@ -199,7 +212,7 @@ export function BrandWonderMark() {
       resizeTimer = window.setTimeout(layout, 80);
     };
     const onMove = (event: PointerEvent) => {
-      if (!fine || event.pointerType !== "mouse") return;
+      if (event.pointerType !== "mouse") return;
       pointer = { x: event.clientX, y: event.clientY, active: true };
     };
     const onLeave = () => {
@@ -207,10 +220,8 @@ export function BrandWonderMark() {
     };
 
     window.addEventListener("resize", onResize);
-    if (fine) {
-      window.addEventListener("pointermove", onMove, { passive: true });
-      document.documentElement.addEventListener("mouseleave", onLeave);
-    }
+    window.addEventListener("pointermove", onMove, { passive: true });
+    document.documentElement.addEventListener("mouseleave", onLeave);
 
     return () => {
       cancelAnimationFrame(raf);
