@@ -5,6 +5,7 @@ import { InstitutionalShell } from "@/components/layout/InstitutionalShell";
 import { Link } from "@/i18n/routing";
 import { pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { LegalSources } from "@/components/legal/LegalSources";
 import { serviceLd } from "@/lib/structured-data";
 
 const SLUGS = [
@@ -88,6 +89,9 @@ export default async function ServicePage({
               <p className="service-compliance">
                 <Link href="/compliance">{t("procurement.complianceLink")}</Link>
               </p>
+            ) : null}
+            {slug === "public-procurement" ? (
+              <LegalSources keys={["procurement"]} />
             ) : null}
           </div>
         </section>

@@ -1,4 +1,5 @@
 import { setRequestLocale, getTranslations } from "next-intl/server";
+import { LegalSources } from "@/components/legal/LegalSources";
 import type { Metadata } from "next";
 import { InstitutionalShell } from "@/components/layout/InstitutionalShell";
 import { pageMetadata } from "@/lib/seo";
@@ -63,6 +64,7 @@ export default async function CookiesPage({
             ))}
           </div>
         ))}
+        <LegalSources keys={["anpdCookies", "lgpd"]} />
     </InstitutionalShell>
   );
 }

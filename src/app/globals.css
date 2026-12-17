@@ -1794,3 +1794,9 @@ h1,h2,h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: -
   .qualify-layout { grid-template-columns: 1fr; gap: 32px; }
   .institutional-steps > li { grid-template-columns: 2.4rem minmax(0, 1fr); }
 }
+
+/* Official sources block (laws cited on the page). */
+.legal-sources { margin-top: 32px; }
+.legal-sources h2 { font-size: 1.1rem; line-height: 1.3; margin: 0 0 8px; }
+.legal-sources ul { margin: 0; padding-left: 1.2em; }
+.legal-sources li + li { margin-top: 6px; }

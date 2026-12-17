@@ -1,4 +1,5 @@
 import { setRequestLocale, getTranslations } from "next-intl/server";
+import { LegalSources } from "@/components/legal/LegalSources";
 import type { Metadata } from "next";
 import { Link } from "@/i18n/routing";
 import { InstitutionalShell } from "@/components/layout/InstitutionalShell";
@@ -86,6 +87,7 @@ export default async function CompliancePage({
           </li>
         ))}
       </ol>
+      <LegalSources keys={["anticorruption", "procurement", "lgpd", "marcoCivil"]} />
     </InstitutionalShell>
   );
 }

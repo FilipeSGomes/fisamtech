@@ -1,4 +1,5 @@
 import { setRequestLocale, getTranslations } from "next-intl/server";
+import { LegalSources } from "@/components/legal/LegalSources";
 import type { Metadata } from "next";
 import { InstitutionalShell } from "@/components/layout/InstitutionalShell";
 import { CONTACT } from "@/lib/config";
@@ -45,6 +46,7 @@ export default async function PrivacyPage({
           ))}
         </div>
       ))}
+      <LegalSources keys={["lgpd", "anpdSmallAgents"]} />
     </InstitutionalShell>
   );
 }

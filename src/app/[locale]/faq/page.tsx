@@ -1,4 +1,5 @@
 import { setRequestLocale, getTranslations } from "next-intl/server";
+import { LegalSources } from "@/components/legal/LegalSources";
 import type { Metadata } from "next";
 import { InstitutionalShell } from "@/components/layout/InstitutionalShell";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -46,6 +47,7 @@ export default async function FaqPage({
               <p style={{ marginTop: 8 }}>{item.a}</p>
             </details>
           ))}
+          <LegalSources keys={["procurement"]} />
           <p style={{ marginTop: 24 }}>
             <Link href="/cases">{tNav("cases")}</Link>
           </p>

@@ -1021,5 +1021,8 @@
         "a": "Pela Central de Atendimento do site, disponível 24 horas por dia, 7 dias por semana, inclusive feriados. Cada chamado recebe um número único no formato FT-ANO-XXXXXX, que, junto com o e-mail usado na abertura, permite consultar o status a qualquer momento. Também é possível usar o telefone +55 61 3199-9567 ou o e-mail contato@fisamtech.com."
       }
     ]
+  },
+  "legalSources": {
+    "title": "Fontes oficiais citadas"
   }
 }
