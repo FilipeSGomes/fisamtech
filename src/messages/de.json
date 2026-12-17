@@ -1027,5 +1027,12 @@
   },
   "legalSources": {
     "title": "Zitierte offizielle Quellen"
+  },
+  "notFound": {
+    "metaTitle": "Seite nicht gefunden | FISAM TECH",
+    "eyebrow": "Fehler 404",
+    "title": "Diese Seite gibt es nicht oder sie ist umgezogen.",
+    "lead": "Der Link ist möglicherweise falsch oder die Seite wurde entfernt. Die Links unten führen zurück zur Website.",
+    "linksTitle": "Weitere Seiten"
   }
 }

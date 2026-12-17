@@ -2,15 +2,16 @@ import type { MetadataRoute } from "next";
 import { SITE } from "@/lib/seo";
 
 /**
- * Private or transactional areas: admin, APIs, payment and booking funnel.
+ * Private areas crawlers must not fetch: admin and APIs.
  * `/*` covers every locale prefix (/pt-br/…, /en/…).
+ *
+ * /book and /checkout are deliberately NOT here: they carry
+ * `<meta name="robots" content="noindex, follow">`, and a crawler only sees
+ * that tag if robots.txt lets it fetch the page. Blocking them here made
+ * Search Console report them as "blocked by robots.txt" / "indexed, though
+ * blocked" instead of dropping them.
  */
-const PRIVATE_PATHS = [
-  "/api/",
-  "/*/super-admin",
-  "/*/checkout",
-  "/*/book",
-];
+const PRIVATE_PATHS = ["/api/", "/*/super-admin"];
 
 /**
  * Search engines and AI crawlers explicitly allowed to index the public site.

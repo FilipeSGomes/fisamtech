@@ -1,23 +1,23 @@
 {
   "meta": {
     "siteName": "FISAM TECH",
-    "title": "FISAM TECH | Engenharia de software para sistemas em operação",
-    "description": "Arquitetura, backend, integração e modernização para empresas com sistema em uso. Conversa técnica sem pagamento para marcar a agenda."
+    "title": "FISAM TECH | Engenharia de software para sistemas em produção",
+    "description": "Arquitetura, backend, integração e modernização para empresas com sistemas em utilização. Conversa técnica sem custo para fazer a marcação."
   },
   "nav": {
-    "process": "Processo",
+    "process": "Método",
     "services": "Serviços",
-    "cases": "Cases",
+    "cases": "Casos",
     "partners": "Ideias em conjunto",
     "contact": "Contacto",
     "discovery": "Marcar conversa",
     "whatsapp": "WhatsApp",
-    "whatsappPrefill": "Olá. Quero conversar sobre um sistema que já está em uso.",
-    "skip": "Pular para o conteúdo",
+    "whatsappPrefill": "Olá. Gostaria de falar sobre um sistema que já está em utilização.",
+    "skip": "Saltar para o conteúdo",
     "openMenu": "Abrir menu",
     "closeMenu": "Fechar menu",
     "main": "Principal",
-    "support": "Central de atendimento"
+    "support": "Apoio ao cliente"
   },
   "locale": {
     "label": "Idioma",
@@ -26,10 +26,10 @@
     "continue": "Continuar",
     "chooseRegion": "Idioma e moeda",
     "latamGroup": "América Latina",
-    "advancedCurrency": "Alterar só a moeda",
-    "advancedHint": "A maioria pode ignorar isto. Uma linha acima já define idioma e moeda juntos.",
+    "advancedCurrency": "Mudar apenas a moeda",
+    "advancedHint": "A maioria pode ignorar esta opção. A linha acima já define o idioma e a moeda em conjunto.",
     "confirm": "Confirmar",
-    "change": "Alterar",
+    "change": "Mudar",
     "suggestPrompt": "Continuar com {region}?",
     "regions": {
       "br": {
@@ -88,16 +88,16 @@
   },
   "hero": {
     "eyebrow": "São Paulo · engenharia de software",
-    "title": "Engenharia próxima para sistemas que não podem parar.",
+    "title": "Engenharia de proximidade para sistemas que não podem parar.",
     "lead": "Sou Filipe, fundador e responsável técnico da FISAM TECH. Trabalho lado a lado com empresas que precisam de integrar, modernizar ou evoluir sistemas em funcionamento, com decisões claras, responsabilidade técnica e diálogo direto.",
     "signature": "Filipe Godinho Gomes",
     "role": "Fundador e responsável técnico",
     "ctaPrimary": "Marcar conversa técnica",
-    "ctaSecondary": "Conversar pelo WhatsApp",
+    "ctaSecondary": "Falar pelo WhatsApp",
     "ctaWork": "Ver o que publicamos",
     "footnote": "Fala diretamente com quem conduz a engenharia.",
-    "whatsappPrefill": "Olá. Quero conversar sobre um sistema que já está em uso.",
-    "scroll": "Como o trabalho começa",
+    "whatsappPrefill": "Olá. Gostaria de falar sobre um sistema que já está em utilização.",
+    "scroll": "Como começa o trabalho",
     "visual": {
       "title": "Arquitetura de sistemas",
       "applications": "Aplicações",
@@ -105,48 +105,48 @@
       "data": "Dados",
       "operations": "Operação",
       "caption": "Do processo de negócio à arquitetura técnica.",
-      "hint": "Explore a arquitetura: passe o mouse, use o teclado ou toque em um dos blocos.",
+      "hint": "Explore a arquitetura: passe o rato, use o teclado ou toque num dos blocos.",
       "descriptions": {
         "applications": "Sistemas que a equipa usa para executar a regra do negócio, com o fluxo visível para quem opera.",
-        "apis": "Ligação entre sistemas, com tratamento de falha e um jeito de ver onde a informação parou.",
+        "apis": "Ligação entre sistemas, com tratamento de falhas e uma forma de ver onde a informação ficou parada.",
         "data": "Caminho do dado, quem acessa e o que fica registado para a operação conferir.",
-        "operations": "Rotinas que saem do trabalho manual quando o processo já está entendido."
+        "operations": "Rotinas que deixam de ser manuais quando o processo já está compreendido."
       }
     }
   },
   "credentials": {
-    "eyebrow": "Quem executa",
+    "eyebrow": "Quem faz o trabalho",
     "title": "Quem conduz o trabalho",
     "lead": "A FISAM TECH trabalha arquitetura, backend, integração e modernização de sistemas que já estão em utilização. Filipe Godinho Gomes, fundador e responsável técnico, declara mais de 10 anos nesse tipo de sistema.",
-    "exp": "Tempo declarado do fundador",
+    "exp": "Experiência declarada do fundador",
     "expValue": "Mais de 10 anos",
     "market": "Experiência profissional do responsável",
     "marketValue": "Bradesco · B3 · Next",
-    "focus": "Contrato da empresa",
-    "focusValue": "Sistemas em operação",
+    "focus": "Âmbito dos contratos",
+    "focusValue": "Sistemas em produção",
     "method": "Contacto inicial",
     "methodValue": "Conversa técnica"
   },
   "problems": {
     "eyebrow": "Situação",
-    "title": "Quando uma empresa procura este tipo de engenharia",
+    "title": "Quando é que uma empresa procura este tipo de engenharia",
     "lead": "O centro do trabalho é um sistema que já opera. Evoluir um MVP, inclusive um que nasceu numa ferramenta de IA, entra no desenvolvimento de sistemas.",
     "items": {
       "scale": {
-        "title": "O sistema não acompanha a operação",
-        "body": "O primeiro release passou a ser o sistema de verdade. Falha, fila e retrabalho aparecem quando entra mais cliente ou mais dado."
+        "title": "O sistema não acompanha o ritmo da operação",
+        "body": "A primeira versão passou a ser o sistema a sério. Falhas, filas e trabalho refeito surgem quando entram mais clientes ou mais dados."
       },
       "integrations": {
-        "title": "A integração perde ou repete informação",
-        "body": "ERP, banco, API antiga ou planilha. O dado chega tarde, chega duas vezes, ou o passo em que parou fica invisível para a equipa."
+        "title": "A integração perde ou duplica informação",
+        "body": "ERP, banco, API antiga ou folha de cálculo. Os dados chegam tarde, chegam em duplicado, ou o passo em que pararam fica invisível para a equipa."
       },
       "legacy": {
-        "title": "O sistema antigo trava a mudança",
-        "body": "A operação depende de um sistema difícil de alterar. A troca precisa conviver com o que já funciona."
+        "title": "O sistema antigo bloqueia a mudança",
+        "body": "A operação depende de um sistema difícil de alterar. A substituição tem de conviver com o que já funciona."
       },
       "genai": {
-        "title": "O MVP precisa aguentar uso real",
-        "body": "O produto já abre, inclusive quando foi criado com ferramenta de IA. Agora precisa de cliente, dado real e uma operação que não pode parar."
+        "title": "O MVP tem de aguentar utilização real",
+        "body": "O produto já abre, mesmo quando foi criado com uma ferramenta de IA. Agora tem de suportar clientes, dados reais e uma operação que não pode parar."
       }
     }
   },
@@ -156,31 +156,31 @@
     "lead": "Três frentes abrem o trabalho: licitações públicas, prova de conceito e desenvolvimento de sistemas. As disciplinas que sustentam esse trabalho vêm a seguir.",
     "pageLabels": {
       "problem": "O problema que resolve",
-      "audience": "Para quem é",
+      "audience": "A quem se destina",
       "deliver": "O que está incluído",
-      "method": "Como o trabalho acontece",
-      "evidence": "O que dá para mostrar hoje"
+      "method": "Como decorre o trabalho",
+      "evidence": "O que é possível mostrar hoje"
     },
     "architecture": {
       "title": "Arquitetura e engenharia de software",
       "body": "Decisão de estrutura para um sistema que já tem utilizador, dado e rotina. O trabalho define o que muda, o que permanece e a próxima decisão de engenharia.",
       "slug": "systems-architecture",
       "page": {
-        "problem": "A estrutura do sistema deixou de caber na operação. Cada mudança nova aumenta o risco de falha, e a equipa discute sintoma em vez da decisão que precisa ser tomada.",
-        "audience": "Empresas com sistema em uso, em que a próxima mudança atravessa times, dados ou um processo que não pode parar.",
-        "deliver": "Leitura da estrutura atual, dos riscos, do que se preserva e de uma sequência de próximos passos. O trabalho começa na conversa técnica. Quando há projeto, as decisões ficam registadas e a construção segue em partes que a operação acompanha. A página de cases publica os nomes SigaBR e 637 Tennis Club.",
+        "problem": "A estrutura do sistema deixou de caber na operação. Cada mudança nova aumenta o risco de falha, e a equipa discute sintomas em vez da decisão que tem de ser tomada.",
+        "audience": "Empresas com sistemas em utilização, em que a próxima mudança atravessa equipas, dados ou um processo que não pode parar.",
+        "deliver": "Leitura da estrutura atual, dos riscos, do que se preserva e de uma sequência de próximos passos. O trabalho começa na conversa técnica. Quando há projeto, as decisões ficam registadas e a construção segue em partes que a operação acompanha. A página de casos publica os nomes SigaBR e 637 Tennis Club.",
         "method": "O trabalho começa na conversa técnica. Quando há projeto, as decisões ficam registadas e a construção segue em partes que a operação acompanha.",
-        "evidence": "A página de cases publica os nomes SigaBR e 637 Tennis Club.",
+        "evidence": "A página de casos publica os nomes SigaBR e 637 Tennis Club.",
         "cta": "Marcar conversa técnica"
       }
     },
     "backend": {
       "title": "Desenvolvimento backend",
-      "body": "Serviços e APIs que a operação usa no dia a dia. O foco é a falha aparecer cedo, o dado chegar inteiro e o fluxo poder ser acompanhado.",
+      "body": "Serviços e APIs que a operação utiliza no dia a dia. O objetivo é que as falhas apareçam cedo, que os dados cheguem completos e que o fluxo possa ser acompanhado.",
       "slug": "backend-engineering",
       "page": {
-        "problem": "A regra do negócio está em código que falha sem deixar rastro, ou que ninguém consegue alterar sem medo de parar a rotina.",
-        "audience": "Empresas que precisam de backend para um sistema que já tem cliente, integração ou rotina interna.",
+        "problem": "A regra de negócio está em código que falha sem deixar rasto, ou que ninguém consegue alterar sem receio de parar a rotina.",
+        "audience": "Empresas que precisam de backend para um sistema que já tem clientes, integrações ou rotinas internas.",
         "deliver": "Serviços, APIs e o tratamento de erro combinados no âmbito. Depois da conversa técnica, o âmbito é dividido e a construção segue o que foi registado, com uma forma de ver o que mudou.",
         "method": "Depois da conversa técnica, o âmbito é dividido e a construção segue o que foi registado, com uma forma de ver o que mudou.",
         "evidence": "O serviço publicado é o conjunto de serviços, APIs e tratamento de erro combinados no âmbito.",
@@ -189,45 +189,45 @@
     },
     "integrations": {
       "title": "Integração de sistemas",
-      "body": "Ligar o que a empresa já usa, com tratamento de erro e um ponto em que se vê onde o fluxo parou.",
+      "body": "Ligar o que a empresa já utiliza, com tratamento de erros e um ponto onde se vê em que passo o fluxo parou.",
       "slug": "critical-integrations",
       "page": {
-        "problem": "Dois sistemas contam histórias diferentes. Pedido, pagamento, estoque ou cadastro se perde, se repete ou fica preso num passo invisível.",
-        "audience": "Empresas que já operam com ERP, banco, API ou planilha e precisam que a informação atravesse esses sistemas.",
+        "problem": "Dois sistemas contam histórias diferentes. Encomendas, pagamentos, stock ou registos perdem-se, repetem-se ou ficam presos num passo invisível.",
+        "audience": "Empresas que já trabalham com ERP, banco, API ou folha de cálculo e precisam que a informação atravesse esses sistemas.",
         "deliver": "Mapa do fluxo, dos pontos de falha e do que será ligado. A conversa técnica olha o fluxo real antes de escrever a integração e regista o parecer com os próximos passos. O texto publicado do SigaBR descreve integração com o DETRAN via RENAVAM e com o Banco Rendimento.",
         "method": "A conversa técnica olha o fluxo real antes de escrever a integração e regista o parecer com os próximos passos.",
-        "evidence": "O nome SigaBR está publicado como cliente, com integração ao DETRAN via RENAVAM e ao Banco Rendimento.",
+        "evidence": "O nome SigaBR está publicado como cliente, com integração com o DETRAN através do RENAVAM e com o Banco Rendimento.",
         "cta": "Marcar conversa técnica"
       }
     },
     "legacy": {
       "title": "Modernização de aplicações",
-      "body": "Mudar um sistema antigo enquanto a operação continua. O plano diz o que permanece no ar e o que muda em cada etapa.",
+      "body": "Mudar um sistema antigo enquanto a operação continua. O plano indica o que se mantém em funcionamento e o que muda em cada fase.",
       "slug": "legacy-modernization",
       "page": {
         "problem": "O sistema que sustenta a rotina é difícil de alterar. A mudança acontece com a operação em funcionamento.",
-        "audience": "Empresas cujo sistema atual ainda executa o negócio e precisa mudar sem tratar a parada como detalhe.",
-        "deliver": "Leitura do que o sistema faz hoje, do que muda em etapas e do que permanece no ar em cada etapa. A conversa técnica separa o que a operação precisa manter do que pode ser reescrito, e um projeto segue essa ordem.",
-        "method": "A conversa técnica separa o que a operação precisa manter do que pode ser reescrito, e um projeto segue essa ordem.",
-        "evidence": "O plano publicado descreve o que permanece no ar e o que muda em cada etapa.",
+        "audience": "Empresas cujo sistema atual ainda suporta o negócio e tem de mudar sem tratar uma paragem como pormenor.",
+        "deliver": "Análise do que o sistema faz hoje, do que muda por fases e do que se mantém em funcionamento em cada fase. A conversa técnica separa o que a operação tem de manter do que pode ser reescrito, e o projeto segue essa ordem.",
+        "method": "A conversa técnica separa o que a operação tem de manter do que pode ser reescrito, e o projeto segue essa ordem.",
+        "evidence": "O plano publicado descreve o que se mantém em funcionamento e o que muda em cada fase.",
         "cta": "Marcar conversa técnica"
       }
     },
     "genai": {
       "title": "Evolução de MVPs e produtos criados com IA",
-      "body": "Quando a primeira versão precisa virar sistema de cliente. Revisão do que existe, do que se preserva e do que precisa ser refeito.",
+      "body": "Quando a primeira versão tem de se tornar um sistema para clientes. Revisão do que existe, do que se preserva e do que tem de ser refeito.",
       "slug": "genai-governance",
       "page": {
-        "problem": "O MVP funciona na demonstração, ou foi gerado com ferramenta de IA, e agora precisa aguentar cliente, dado real e uma operação que não pode parar.",
+        "problem": "O MVP funciona na demonstração, ou foi gerado com uma ferramenta de IA, e agora tem de suportar clientes, dados reais e uma operação que não pode parar.",
         "audience": "Empresas cujo MVP precisa de se tornar um sistema de cliente, inclusive quando a primeira versão nasceu numa ferramenta de IA.",
-        "deliver": "Leitura do que o sistema já faz, dos riscos de dado, acesso, integração e operação, e do que se preserva ou se refaz até um sistema de cliente. A conversa técnica vem antes da reescrita. A página de cases publica os nomes já registados.",
+        "deliver": "Leitura do que o sistema já faz, dos riscos de dado, acesso, integração e operação, e do que se preserva ou se refaz até um sistema de cliente. A conversa técnica vem antes da reescrita. A página de casos publica os nomes já registados.",
         "method": "A conversa técnica vem antes da reescrita e regista o que se preserva e o que se refaz.",
-        "evidence": "A página de cases publica os nomes já registados.",
+        "evidence": "A página de casos publica os nomes já registados.",
         "cta": "Marcar conversa técnica"
       }
     },
     "procurement": {
-      "title": "Sistemas para licitações públicas",
+      "title": "Sistemas para contratação pública",
       "body": "Sistemas para o ciclo de uma licitação: registo, fluxo, documento e integração com o que o organismo ou a empresa já usa.",
       "slug": "public-procurement",
       "page": {
@@ -242,11 +242,11 @@
     },
     "poc": {
       "title": "Desenvolvimento de POC",
-      "body": "Prova de conceito curta para testar uma decisão técnica antes do sistema completo.",
+      "body": "Prova de conceito curta para testar uma decisão técnica antes de avançar para o sistema completo.",
       "slug": "proof-of-concept",
       "page": {
         "problem": "Uma decisão técnica precisa de ser vista em uso antes do sistema completo. A equipa precisa de um ensaio com começo, fim e critério de leitura.",
-        "audience": "Empresas que querem validar uma decisão de arquitetura, integração ou produto antes de abrir o sistema completo.",
+        "audience": "Empresas que querem validar uma decisão de arquitetura, integração ou produto antes de avançar para o sistema completo.",
         "deliver": "Um ensaio de âmbito curto, com o que a prova demonstra e o caminho para o sistema completo quando a prova se sustenta. Arquitetura, backend e integração entram na medida do ensaio.",
         "method": "Um ensaio de âmbito curto, com o que a prova demonstra e o caminho para o sistema completo quando a prova se sustenta. Arquitetura, backend e integração entram na medida do ensaio.",
         "evidence": "Um ensaio de âmbito curto, com o que a prova demonstra e o caminho para o sistema completo quando a prova se sustenta. Arquitetura, backend e integração entram na medida do ensaio.",
@@ -255,41 +255,41 @@
     },
     "systems": {
       "title": "Desenvolvimento de sistemas",
-      "body": "Arquitetura, backend, dados e integração para um sistema que a operação usa, inclusive a partir de um MVP.",
+      "body": "Arquitetura, backend, dados e integração para um sistema que a operação utiliza, incluindo a partir de um MVP.",
       "slug": "systems-development",
       "page": {
         "problem": "A operação precisa de um sistema que execute a regra do negócio, com dado, acesso e integração que a equipa consegue acompanhar.",
         "audience": "Empresas que vão colocar um sistema em uso, inclusive a partir de um MVP e inclusive quando a primeira versão nasceu numa ferramenta de IA.",
-        "deliver": "Arquitetura, backend, dados e integração do sistema de operação. Quando a partida é um MVP, o trabalho lê o que já existe e leva isso a um sistema de cliente.",
-        "method": "Arquitetura, backend, dados e integração do sistema de operação. Quando a partida é um MVP, o trabalho lê o que já existe e leva isso a um sistema de cliente.",
-        "evidence": "Arquitetura, backend, dados e integração do sistema de operação. Quando a partida é um MVP, o trabalho lê o que já existe e leva isso a um sistema de cliente.",
+        "deliver": "Arquitetura, backend, dados e integração do sistema de operação. Quando o ponto de partida é um MVP, o trabalho analisa o que já existe e transforma-o num sistema para clientes.",
+        "method": "Arquitetura, backend, dados e integração do sistema de operação. Quando o ponto de partida é um MVP, o trabalho analisa o que já existe e transforma-o num sistema para clientes.",
+        "evidence": "Arquitetura, backend, dados e integração do sistema de operação. Quando o ponto de partida é um MVP, o trabalho analisa o que já existe e transforma-o num sistema para clientes.",
         "cta": "Marcar conversa técnica"
       }
     },
     "relatedTitle": "Outros serviços da FISAM TECH",
-    "disciplinesTitle": "Disciplinas que sustentam o trabalho"
+    "disciplinesTitle": "Disciplinas em que o trabalho assenta"
   },
   "casesHome": {
-    "eyebrow": "Atuação",
-    "title": "Três frentes de engenharia",
-    "lede": "Licitações públicas, prova de conceito e desenvolvimento de sistemas. Cada frente tem página própria.",
+    "eyebrow": "Áreas de atuação",
+    "title": "Três áreas de engenharia",
+    "lede": "Contratação pública, prova de conceito e desenvolvimento de sistemas. Cada área tem página própria.",
     "clientsTitle": "Clientes",
     "clientsLede": "Organizações atendidas pela FISAM TECH.",
     "clientLabel": "Cliente",
-    "link": "Ver a página de cases"
+    "link": "Ver a página de casos"
   },
   "howWeWork": {
-    "eyebrow": "Processo",
-    "title": "Como um trabalho começa",
-    "lead": "A ordem abaixo vai da conversa técnica a um eventual projeto.",
+    "eyebrow": "Método",
+    "title": "Como começa um trabalho",
+    "lead": "A sequência abaixo vai da conversa técnica até um eventual projeto.",
     "steps": {
       "1": {
-        "title": "Entender",
-        "body": "Ler o sistema, o que a operação não pode parar e onde o dado se perde."
+        "title": "Compreender",
+        "body": "Analisar o sistema, o que a operação não pode parar e onde os dados se perdem."
       },
       "2": {
-        "title": "Registrar",
-        "body": "Escrever a decisão e o que fica de fora do escopo."
+        "title": "Registar",
+        "body": "Escrever a decisão e o que fica fora do âmbito."
       },
       "3": {
         "title": "Dividir",
@@ -297,7 +297,7 @@
       },
       "4": {
         "title": "Construir",
-        "body": "Implementar o que foi combinado, com um jeito de ver o que mudou."
+        "body": "Implementar o que foi acordado, com uma forma de ver o que mudou."
       }
     }
   },
@@ -305,7 +305,7 @@
     "eyebrow": "Contratação",
     "title": "O que esta página responde antes de uma conversa",
     "items": {
-      "a": "O primeiro passo é uma conversa técnica, sem pagamento para marcar a agenda, com entregável descrito e responsável nomeado.",
+      "a": "O primeiro passo é uma conversa técnica, sem custo para fazer a marcação, com um resultado descrito e um responsável identificado.",
       "b": "A sessão é conduzida por Filipe Godinho Gomes, fundador e responsável técnico.",
       "c": "Trabalho de engenharia, depois da sessão, depende de proposta escrita."
     }
@@ -313,7 +313,7 @@
   "founder": {
     "title": "Fundador",
     "body1": "Filipe Godinho Gomes é o fundador e o responsável técnico da FISAM TECH. O site regista mais de 10 anos em backend e sistemas distribuídos.",
-    "body2": "Na FISAM TECH, o trabalho é sistema em uso: integração, modernização e evolução de produto que já tem cliente. Ele conduz o diagnóstico técnico.",
+    "body2": "Na FISAM TECH, o trabalho são sistemas em utilização: integração, modernização e evolução de produtos que já têm clientes. É ele quem conduz o diagnóstico técnico.",
     "prior": "Experiência profissional do responsável.",
     "alt": "Filipe Gomes, fundador da FISAM TECH"
   },
@@ -322,12 +322,12 @@
     "title": "Conversa técnica",
     "lead": "Sessão para ler um sistema que já existe, sem cobrança para marcar a agenda. Filipe Godinho Gomes conduz a conversa. Antes, a empresa envia o contexto no formulário.",
     "includes": {
-      "1": "Entrega: leitura do cenário, riscos observados e próximos passos.",
+      "1": "Resultado: análise do contexto, riscos observados e próximos passos.",
       "2": "A conversa regista o parecer e os próximos passos.",
       "3": "O calendário abre depois do formulário, sem pagamento.",
       "4": "O link de agendamento aparece a seguir ao formulário e no e-mail, quando o envio está configurado."
     },
-    "priceLabel": "Agendamento",
+    "priceLabel": "Marcação",
     "priceNote": "Marcar a conversa é gratuito. O formulário pede o contexto da empresa e liberta a agenda. Um projeto, se existir, é combinado depois.",
     "cta": "Marcar conversa técnica"
   },
@@ -339,7 +339,7 @@
     "title": "O próximo passo é a conversa técnica",
     "lead": "A qualificação pede o contexto da empresa e liberta a agenda, sem pagamento.",
     "primary": "Marcar conversa técnica",
-    "secondary": "Conversar pelo WhatsApp"
+    "secondary": "Falar pelo WhatsApp"
   },
   "footer": {
     "company": "Empresa",
@@ -350,50 +350,50 @@
     "cookies": "Cookies",
     "partners": "Ideias em conjunto",
     "rights": "Todos os direitos reservados.",
-    "note": "Engenharia de software para sistemas em operação.",
+    "note": "Engenharia de software para sistemas em produção.",
     "work": "O que publicamos",
     "discovery": "Marcar conversa",
     "compliance": "Compliance e integridade",
     "whistleblowing": "Canal de denúncias",
-    "procurement": "Licitações públicas",
+    "procurement": "Contratação pública",
     "poc": "Desenvolvimento de POC",
     "systems": "Desenvolvimento de sistemas",
-    "supportTickets": "Portal de chamados",
+    "supportTickets": "Portal de pedidos de suporte",
     "validateSignature": "Validar assinatura",
     "faq": "Perguntas frequentes"
   },
   "cookies": {
-    "title": "Cookies deste site",
-    "body": "O site grava três cookies por 12 meses para lembrar idioma, moeda e país: NEXT_LOCALE, CURRENCY e COUNTRY. Eles são necessários para mostrar o site nessa escolha.",
-    "accept": "Entendi",
-    "reject": "Somente necessários",
+    "title": "Cookies deste website",
+    "body": "O website guarda três cookies durante 12 meses para memorizar o idioma, a moeda e o país: NEXT_LOCALE, CURRENCY e COUNTRY. São necessários para apresentar o website de acordo com essa escolha.",
+    "accept": "Compreendi",
+    "reject": "Apenas os necessários",
     "link": "Política de cookies"
   },
   "qualification": {
     "eyebrow": "Conversa técnica",
     "metaTitle": "Marcar conversa técnica",
-    "metaDescription": "Formulário para marcar uma conversa técnica com a FISAM TECH. A agenda abre depois do envio.",
+    "metaDescription": "Formulário para marcar uma conversa técnica com a FISAM TECH. O calendário abre depois do envio.",
     "title": "Marcar a conversa técnica",
-    "lead": "Conte o sistema e o problema. Em seguida a agenda abre. Quem conduz a conversa é Filipe Godinho Gomes.",
+    "lead": "Descreva o sistema e o problema. A seguir, o calendário abre. A conversa é conduzida por Filipe Godinho Gomes.",
     "name": "Nome completo",
     "email": "E-mail profissional",
     "company": "Empresa",
     "country": "País",
     "role": "Cargo",
     "challenge": "Descreva o sistema e o problema",
-    "budget": "Faixa de orçamento do projeto",
-    "budgetPlaceholder": "Selecione uma faixa",
+    "budget": "Intervalo de orçamento do projeto",
+    "budgetPlaceholder": "Selecione um intervalo",
     "currency": "Moeda da sessão",
-    "submit": "Abrir a agenda",
+    "submit": "Abrir o calendário",
     "priceNote": "Marcar a conversa é gratuito. A faixa de orçamento ajuda a preparar a conversa.",
-    "privacyBefore": "Ao enviar, os dados vão para a preparação da conversa e do agendamento, conforme a",
+    "privacyBefore": "Ao enviar, os dados são usados para preparar a conversa e a marcação, nos termos da",
     "privacyLink": "política de privacidade",
     "privacyAfter": ".",
     "deliversTitle": "O que a conversa entrega",
     "delivers": {
-      "1": "Leitura do sistema, dos riscos observados e dos próximos passos.",
+      "1": "Análise do sistema, dos riscos observados e dos próximos passos.",
       "2": "Condução por Filipe Godinho Gomes, fundador e responsável técnico.",
-      "3": "Agenda aberta depois do formulário. A conversa é gratuita.",
+      "3": "Calendário disponível depois do formulário. A conversa é gratuita.",
       "4": "Ligação de agendamento na sequência do envio e no e-mail, quando o envio de e-mail está ativo."
     }
   },
@@ -406,18 +406,18 @@
     "successTitlePending": "Pagamento em confirmação",
     "successLead": "O pagamento está confirmado. Escolha um horário no calendário.",
     "successPending": "O retorno do pagamento chegou, mas a confirmação ainda não está registada. Atualize esta página em alguns instantes. O link também segue no e-mail quando o envio está configurado.",
-    "successWaiting": "Aguardando a confirmação do pagamento para liberar o calendário.",
+    "successWaiting": "A aguardar a confirmação do pagamento para disponibilizar o calendário.",
     "book": "Abrir o calendário",
-    "error": "Não foi possível seguir com o pagamento",
-    "configError": "As chaves do provedor de pagamento ainda não estão configuradas.",
-    "missingLead": "Falta o identificador da qualificação. Volte ao formulário e envie de novo.",
+    "error": "Não foi possível prosseguir com o pagamento",
+    "configError": "As chaves do fornecedor de pagamentos ainda não estão configuradas.",
+    "missingLead": "Falta o identificador da qualificação. Volte ao formulário e envie novamente.",
     "backToQualify": "Voltar à qualificação",
     "unpublished": "Não há preço comercial publicado nesta moeda. A sessão publicada custa R$ 4.990,00, em reais.",
     "serviceLabel": "Diagnóstico técnico",
     "secure": "O pagamento acontece nesta página. Pode desistir antes de confirmar.",
     "termsLink": "Termos",
     "privacyLink": "Privacidade",
-    "cancelLink": "O que a sessão cobre",
+    "cancelLink": "O que a sessão abrange",
     "paidContinue": "Já concluí o pagamento",
     "loading": "A abrir o pagamento.",
     "errorMissing": "A chave pública ou a preferência de pagamento não está disponível nesta página.",
@@ -425,25 +425,25 @@
   },
   "book": {
     "title": "Marcar a conversa técnica",
-    "lead": "O link é válido. Escolha um horário no calendário. Não é necessário pagamento.",
-    "invalid": "Este link de agendamento é inválido ou expirou.",
-    "open": "Abrir a agenda"
+    "lead": "A ligação é válida. Escolha um horário no calendário. Não é necessário pagamento.",
+    "invalid": "Esta ligação de marcação é inválida ou expirou.",
+    "open": "Abrir o calendário"
   },
   "cases": {
-    "eyebrow": "Atuação",
-    "title": "Sistemas, provas de conceito e licitações públicas.",
-    "lead": "A FISAM TECH desenvolve sistemas de operação, provas de conceito e sistemas para licitações públicas.",
-    "limit": "Os clientes publicados são Prefeitura de Salvador, Comando da Marinha, Prefeitura Municipal de Divinópolis - MG, Hospital Universitário de São Carlos, Conselho de Arquitetura e Urbanismo do Brasil (CAU/BR), Ideal Farma Manipulação e 637 Tennis Club.",
-    "practiceTitle": "As três frentes",
-    "practiceLead": "Licitações públicas, prova de conceito e desenvolvimento de sistemas. Cada frente abre a própria página.",
+    "eyebrow": "Áreas de atuação",
+    "title": "Sistemas, provas de conceito e contratação pública.",
+    "lead": "A FISAM TECH desenvolve sistemas de operação, provas de conceito e sistemas para contratação pública.",
+    "limit": "Os clientes publicados são a Prefeitura de Salvador, o Comando da Marinha, a Prefeitura Municipal de Divinópolis - MG, o Hospital Universitário de São Carlos, o Conselho de Arquitetura e Urbanismo do Brasil (CAU/BR), a Ideal Farma Manipulação e o 637 Tennis Club.",
+    "practiceTitle": "As três áreas",
+    "practiceLead": "Contratação pública, prova de conceito e desenvolvimento de sistemas. Cada área tem a sua própria página.",
     "practices": {
       "bids": {
-        "title": "Sistemas para licitações públicas",
+        "title": "Sistemas para contratação pública",
         "body": "Sistemas para o ciclo de uma licitação: registo, fluxo, documento e integração com o que o organismo ou a empresa já usa."
       },
       "poc": {
         "title": "Desenvolvimento de POC",
-        "body": "Prova de conceito curta para testar uma decisão técnica antes do sistema completo, com o caminho para o sistema quando a prova se sustenta."
+        "body": "Prova de conceito curta para testar uma decisão técnica antes do sistema completo, com o caminho para o sistema quando a prova se confirma."
       },
       "systems": {
         "title": "Desenvolvimento de sistemas",
@@ -451,19 +451,19 @@
       }
     },
     "clientsTitle": "Clientes",
-    "productsTitle": "Produtos da própria empresa",
+    "productsTitle": "Produtos próprios",
     "productsLead": "Os endereços abaixo são produtos da própria empresa, publicados com nome e domínio.",
     "demosTitle": "Demonstrações públicas",
     "demosLead": "Projetos com demonstrações online. Cada página indica o que a versão publicada permite testar.",
     "openDemo": "Abrir demonstração",
     "demos": {
       "honorarios": {
-        "label": "Licitações · projeto publicado",
+        "label": "Contratação pública · projeto publicado",
         "description": "Frontend público do sistema de controlo de honorários e benefícios da PGDF. A versão publicada é um bootstrap e não representa uma operação com dados reais."
       },
       "library": {
-        "label": "Licitações · demonstração",
-        "description": "Catálogo, acervo e circulação de biblioteca. A demonstração usa dados sintéticos e armazenamento local no navegador."
+        "label": "Contratação pública · demonstração",
+        "description": "Catálogo, acervo e empréstimos de biblioteca. A demonstração usa dados fictícios e armazenamento local no navegador."
       },
       "realEstatePlaybook": {
         "label": "Projeto · demonstração",
@@ -487,8 +487,8 @@
     },
     "sigabr": {
       "type": "Cliente",
-      "situation": "O texto já versionado descreve uma plataforma para despachantes e licenciamento.",
-      "published": "Também está escrito que houve integração com o DETRAN via RENAVAM e com o Banco Rendimento.",
+      "situation": "O texto já versionado descreve uma plataforma para despachantes e licenciamento de veículos.",
+      "published": "Também consta que houve integração com o DETRAN através do RENAVAM e com o Banco Rendimento.",
       "missing": "O registo publicado deste nome é a plataforma para despachantes e licenciamento, com integração ao DETRAN via RENAVAM e ao Banco Rendimento."
     },
     "tennis": {
@@ -511,20 +511,20 @@
     "metaTitle": "Enviar uma ideia para avaliação",
     "metaDescription": "Página para enviar uma ideia para avaliação. O formulário grava o registo e abre o WhatsApp. Sistema, integração e modernização seguem pela conversa técnica.",
     "title": "Enviar uma ideia para avaliação",
-    "notTheService": "Esta página recebe uma ideia para avaliação, e sistema, integração ou modernização seguem pela conversa técnica.",
+    "notTheService": "Esta página recebe ideias para avaliação; sistemas, integração ou modernização seguem pela conversa técnica.",
     "hireCta": "Marcar conversa técnica",
-    "lead": "O formulário grava os dados e abre o WhatsApp com o mesmo conteúdo.",
+    "lead": "O formulário guarda os dados e abre o WhatsApp com o mesmo conteúdo.",
     "step1": {
-      "title": "Você envia",
+      "title": "Envia a ideia",
       "body": "Nome, e-mail, telefone, ideia, problema e estágio entram no registo de leads e na mensagem de WhatsApp."
     },
     "step2": {
-      "title": "A empresa lê",
+      "title": "A empresa analisa",
       "body": "A FISAM TECH lê o registo enviado e responde pelo canal que o envio abriu."
     },
     "step3": {
       "title": "Instrumento próprio",
-      "body": "O envio grava a ideia e abre a mensagem. Sociedade, investimento e contrato ficam em instrumento próprio, quando as partes o firmam."
+      "body": "O envio guarda a ideia e abre a mensagem. Sociedade, investimento e contrato ficam num instrumento próprio, quando as partes o celebram."
     },
     "cta": "Enviar e abrir o WhatsApp",
     "name": "Nome",
@@ -535,16 +535,16 @@
     "stage": "Estágio",
     "submit": "Enviar e abrir o WhatsApp",
     "disclaimer": "Os dados ficam no registo de contactos e na mensagem que se abre. A engenharia segue pela conversa técnica.",
-    "sent": "Os dados foram enviados e o WhatsApp deve ter aberto com eles.",
+    "sent": "Os dados foram enviados e o WhatsApp deverá ter aberto com eles.",
     "stepsTitle": "Como funciona o envio de uma ideia"
   },
   "legal": {
     "privacyTitle": "Privacidade",
     "termsTitle": "Termos de utilização",
     "cookiesTitle": "Cookies",
-    "privacyLead": "Política de privacidade da FISAM TECH TECNOLOGIA LTDA, vigente a partir de 10 de novembro de 2026.",
+    "privacyLead": "Política de privacidade da FISAM TECH TECNOLOGIA LTDA, em vigor a partir de 10 de novembro de 2026.",
     "termsLead": "Termos de utilização do site e condições do diagnóstico técnico, vigentes a partir de 10 de novembro de 2026.",
-    "cookiesLead": "Política de cookies da FISAM TECH TECNOLOGIA LTDA, vigente a partir de 10 de novembro de 2026.",
+    "cookiesLead": "Política de cookies da FISAM TECH TECNOLOGIA LTDA, em vigor a partir de 10 de novembro de 2026.",
     "cookieName": "Cookie",
     "cookieDuration": "Duração",
     "cookieKind": "Classificação",
@@ -554,31 +554,31 @@
         "name": "NEXT_LOCALE",
         "duration": "12 meses, renovados com a utilização",
         "kind": "Necessário",
-        "purpose": "Lembrar o idioma da interface."
+        "purpose": "Memorizar o idioma da interface."
       },
       {
         "name": "CURRENCY",
         "duration": "12 meses, renovados com a utilização",
         "kind": "Necessário",
-        "purpose": "Lembrar a moeda da condição comercial e do pagamento."
+        "purpose": "Memorizar a moeda da condição comercial e do pagamento."
       },
       {
         "name": "COUNTRY",
         "duration": "12 meses, renovados com a utilização",
         "kind": "Necessário",
-        "purpose": "Lembrar o país usado para sugerir idioma e moeda."
+        "purpose": "Memorizar o país usado para sugerir idioma e moeda."
       }
     ],
     "cookieBlocks": [
       {
         "title": "Classificação",
         "paragraphs": [
-          "Os três cookies são estritamente necessários para apresentar o site no idioma e na condição comercial escolhidos ou sugeridos. Pelo Guia Orientativo da ANPD sobre cookies, o cookie necessário ao serviço que a pessoa pediu dispensa consentimento.",
+          "Os três cookies são estritamente necessários para apresentar o website no idioma e na condição comercial escolhidos ou sugeridos. Segundo o Guia Orientativo da ANPD (autoridade brasileira de proteção de dados) sobre cookies, o cookie necessário ao serviço pedido pela pessoa dispensa consentimento.",
           "Eles são gravados na entrada do site, antes do aviso, porque não há cookie de medição de audiência para o qual o aviso pediria autorização. O aviso apenas regista, neste navegador, que a pessoa viu a informação. Essa marca fica em armazenamento local, na chave fisam_cookie_consent, e não é cookie."
         ]
       },
       {
-        "title": "Recusa e limpeza",
+        "title": "Recusa e eliminação",
         "paragraphs": [
           "Não há cookie opcional deste site para recusar, e, para apagar NEXT_LOCALE, CURRENCY e COUNTRY, a pessoa limpa os cookies deste domínio nas definições do navegador."
         ]
@@ -586,7 +586,7 @@
       {
         "title": "Outros registos do navegador",
         "paragraphs": [
-          "A confirmação da região também fica em armazenamento local e não é cookie. A área administrativa, fora da navegação do visitante, usa o cookie fisam_admin_session, limitado à sessão autorizada, por até 12 horas.",
+          "A confirmação da região também fica guardada em armazenamento local e não é um cookie. A área administrativa, fora da navegação do visitante, usa o cookie fisam_admin_session, limitado à sessão autorizada, durante até 12 horas.",
           "Na página de pagamento e na página de agenda, o navegador pode carregar recurso do operador desse serviço. Cookie gravado por esse recurso é do operador. A pessoa pode pedir informação sobre a partilha em contato@fisamtech.com."
         ]
       }
@@ -624,7 +624,7 @@
           "O pagamento e os registos fiscais apoiam-se no art. 7.º, V, execução de contrato, e no art. 7.º, II, cumprimento de obrigação legal tributária e contabilística.",
           "A página de ideias e a abertura da mensagem apoiam-se no art. 7.º, V, como procedimentos preliminares. O envio não é contratação de engenharia nem cessão de participação.",
           "A denúncia apoia-se no art. 7.º, IX, interesse legítimo de apurar conduta que possa afetar a empresa e as pessoas com quem ela se relaciona, e no art. 7.º, VI, exercício regular de direitos. A identificação é voluntária. Nome, e-mail e telefone só entram se a pessoa os indica e autoriza o registo. Se ela não se identifica, o relato segue sem esses dados.",
-          "Os cookies NEXT_LOCALE, CURRENCY e COUNTRY são estritamente necessários à funcionalidade pedida e dispensam consentimento, na lógica do Guia Orientativo da ANPD sobre cookies.",
+          "Os cookies NEXT_LOCALE, CURRENCY e COUNTRY são estritamente necessários à funcionalidade pedida e dispensam consentimento, segundo a lógica do Guia Orientativo da ANPD sobre cookies.",
           "Registos técnicos de segurança e de alojamento, na medida em que o ambiente de alojamento e a base de dados os geram, e o registo de acesso da área administrativa apoiam-se no art. 7.º, IX, interesse legítimo de segurança da aplicação, e no art. 7.º, II, quando a conservação decorrer de obrigação legal."
         ]
       },
@@ -638,14 +638,14 @@
       {
         "title": "Segurança",
         "paragraphs": [
-          "A comunicação do site usa HTTPS. O acesso à área administrativa é restrito a pessoas autorizadas pela empresa. Segredos de integração não ficam no repositório público. O site público não carrega etiqueta de publicidade.",
+          "A comunicação do website usa HTTPS. O acesso à área administrativa está restrito a pessoas autorizadas pela empresa. Os segredos de integração não ficam no repositório público. O website público não carrega etiquetas de publicidade.",
           "O ficheiro de contactos e o registo de denúncia não incluem, na aplicação, endereço IP nem identificador do navegador. O ambiente de alojamento e a base de dados podem gerar registo técnico próprio de segurança."
         ]
       },
       {
         "title": "Experiência profissional e nomes publicados",
         "paragraphs": [
-          "Menções a Bradesco, B3, Itaú, Banco Next, Capgemini Engineering e Gerdau referem-se a emprego e à trajetória profissional anterior de Filipe Godinho Gomes. Não são contratos, clientes nem casos da FISAM TECH.",
+          "As menções a Bradesco, B3, Itaú, Banco Next, Capgemini Engineering e Gerdau referem-se a emprego e ao percurso profissional anterior de Filipe Godinho Gomes. Não são contratos, clientes nem casos da FISAM TECH.",
           "Os nomes publicados como clientes são SigaBR e 637 Tennis Club, no limite do texto já publicado no site. SigaBR aparece como plataforma para despachantes e licenciamento, com integração ao DETRAN via RENAVAM e ao Banco Rendimento. 637 Tennis Club aparece como sistema de ténis e beach tennis, com reservas, administração e financeiro. Esta política não acrescenta métrica, data nem resultado medido."
         ]
       },
@@ -686,12 +686,12 @@
         "paragraphs": [
           "Antes da confirmação do pagamento, não há cobrança.",
           "Depois do pagamento, se a análise ainda não tiver começado e o pedido de cancelamento chegar em até 7 dias, há reembolso integral pelo mesmo meio, em até 10 dias úteis após a confirmação do cancelamento. O prazo de 7 dias observa o art. 49.º do Código de Defesa do Consumidor quando o contratante for destinatário final. A empresa estende o mesmo prazo à pessoa coletiva, se o trabalho não começou.",
-          "Depois que a sessão ocorreu ou a leitura foi entregue, o serviço está prestado e o valor não é reembolsável.",
-          "Trabalho de engenharia posterior não é produto de prateleira e depende de proposta escrita. Estes termos não prometem reembolso desse trabalho."
+          "Depois de a sessão ter decorrido ou de a análise ter sido entregue, o serviço considera-se prestado e o valor não é reembolsável.",
+          "O trabalho de engenharia posterior não é um produto pronto e depende de proposta escrita. Estes termos não preveem reembolso desse trabalho."
         ]
       },
       {
-        "title": "Pagamento e agenda",
+        "title": "Pagamento e marcação",
         "paragraphs": [
           "A cobrança ocorre no checkout do site. A agenda abre quando o pagamento fica confirmado. A ligação de agendamento usa token assinado, válido por 14 dias. Sem token válido, a agenda não abre. O e-mail com a ligação é enviado quando o envio de e-mail está ativo."
         ]
@@ -705,7 +705,7 @@
       {
         "title": "Propriedade intelectual",
         "paragraphs": [
-          "O conteúdo do site e a marca FISAM TECH pertencem à empresa ou a quem de direito. O material do diagnóstico destina-se ao uso interno de quem contratou a sessão. Quem envia ideia ou relato conserva a titularidade do que enviou e autoriza a empresa a ler o material para avaliar a resposta."
+          "O conteúdo do website e a marca FISAM TECH pertencem à empresa ou a quem de direito. O material do diagnóstico destina-se ao uso interno de quem contratou a sessão. Quem envia uma ideia ou um relato mantém a titularidade do que enviou e autoriza a empresa a ler o material para avaliar a resposta."
         ]
       },
       {
@@ -723,7 +723,7 @@
       {
         "title": "Lei e foro",
         "paragraphs": [
-          "A lei aplicável é a brasileira. Fica eleito o foro de Embu-Guaçu, Estado de São Paulo, município da sede da FISAM TECH TECNOLOGIA LTDA. A eleição não afasta o foro do domicílio do consumidor quando a lei o impuser."
+          "A lei aplicável é a brasileira. É competente o foro de Embu-Guaçu, Estado de São Paulo, município da sede da FISAM TECH TECNOLOGIA LTDA. Esta escolha não afasta o foro do domicílio do consumidor quando a lei o impuser."
         ]
       }
     ],
@@ -731,24 +731,24 @@
   },
   "common": {
     "learnMore": "Ver o serviço",
-    "backHome": "Voltar ao início",
-    "loading": "Carregando…"
+    "backHome": "Voltar à página inicial",
+    "loading": "A carregar…"
   },
   "compliance": {
     "title": "Programa de compliance e integridade",
-    "lead": "Programa de compliance e integridade da FISAM TECH TECNOLOGIA LTDA. Ética, anticorrupção, privacidade e canal de denúncias. Vigente a partir de 10 de novembro de 2026.",
-    "effective": "Vigência: 10 de novembro de 2026.",
+    "lead": "Programa de compliance e integridade da FISAM TECH TECNOLOGIA LTDA. Ética, anticorrupção, privacidade e canal de denúncias. Em vigor a partir de 10 de novembro de 2026.",
+    "effective": "Em vigor desde 10 de novembro de 2026.",
     "companyLine": "{company}. CNPJ {cnpj}.",
     "privacyLink": "Privacidade",
     "channelLink": "Abrir o canal de denúncias",
     "securityTitle": "Segurança e dados",
     "securityBody": "A comunicação do site usa HTTPS. O acesso à área administrativa é restrito a pessoas autorizadas e pode ficar registado. Segredos de integração ficam fora do repositório público. Pedido do titular e relato de denúncia são recebidos em contato@fisamtech.com. No que a FISAM TECH atua como prestadora de aplicação de internet, observa a Lei n.º 12.965/2014 na medida do serviço que o site presta. O site não é prestador de ligação à internet. Os registos que a aplicação grava estão descritos na política de privacidade.",
     "responsibleTitle": "Quem responde pelo programa",
-    "responsibleBody": "Filipe Godinho Gomes, sócio-administrador, responde pelo programa no e-mail {email}.",
+    "responsibleBody": "Filipe Godinho Gomes, sócio-gerente, responde pelo programa através do e-mail {email}.",
     "sections": {
       "code": {
         "title": "Código de ética e conduta",
-        "body": "A FISAM TECH afirma ética, integridade, transparência, respeito, responsabilidade, igualdade de oportunidades e compromisso com a legalidade. O texto pede honestidade no relacionamento com clientes, fornecedores e parceiros, cumprimento da legislação aplicável, preservação de informações confidenciais e ambiente sem discriminação, assédio, intimidação, favorecimento indevido, corrupção ou fraude. O descumprimento pode gerar medida administrativa e, quando couber, comunicação às autoridades."
+        "body": "A FISAM TECH assume a ética, a integridade, a transparência, o respeito, a responsabilidade, a igualdade de oportunidades e o compromisso com a legalidade. O texto pede honestidade na relação com clientes, fornecedores e parceiros, cumprimento da legislação aplicável, proteção de informação confidencial e um ambiente sem discriminação, assédio, intimidação, favorecimento indevido, corrupção ou fraude. O incumprimento pode dar origem a medidas administrativas e, quando aplicável, a comunicação às autoridades."
       },
       "anticorruption": {
         "title": "Anticorrupção e antissuborno",
@@ -756,15 +756,15 @@
       },
       "conflict": {
         "title": "Conflito de interesses",
-        "body": "O programa pede que situação em que interesse pessoal, familiar ou de terceiro possa influenciar decisão da empresa seja declarada ao compliance officer antes da decisão."
+        "body": "O programa pede que qualquer situação em que um interesse pessoal, familiar ou de terceiros possa influenciar uma decisão da empresa seja declarada ao compliance officer antes da decisão."
       },
       "publicSector": {
-        "title": "Setor público e licitações",
-        "body": "O programa diz que licitação e contrato com a Administração Pública observam a Lei nº 14.133/2021, e veda conluio, fraude, vantagem a agente público e uso indevido de informação privilegiada."
+        "title": "Setor público e contratação pública",
+        "body": "O programa determina que os procedimentos de contratação e os contratos com a Administração Pública brasileira observam a Lei n.º 14.133/2021, e proíbe conluio, fraude, vantagens a agentes públicos e uso indevido de informação privilegiada."
       },
       "gifts": {
-        "title": "Brindes, viagens e hospitalidade",
-        "body": "O programa só admite brinde, hospitalidade e viagem modestos, ocasionais e sem expectativa de contraprestação. Veda dinheiro e benefício a agente público para influenciar decisão."
+        "title": "Ofertas, viagens e hospitalidade",
+        "body": "O programa só admite ofertas, hospitalidade e viagens modestas, ocasionais e sem expectativa de contrapartida. Proíbe dinheiro e benefícios a agentes públicos para influenciar decisões."
       },
       "privacy": {
         "title": "Privacidade",
@@ -776,7 +776,7 @@
       },
       "governance": {
         "title": "Revisão",
-        "body": "O programa é revisto quando mudarem a operação, a lei ou a estrutura da empresa."
+        "body": "O programa é revisto sempre que mudarem a operação, a lei ou a estrutura da empresa."
       }
     },
     "eyebrow": "Integridade"
@@ -784,15 +784,15 @@
   "whistleblowing": {
     "title": "Canal de denúncias",
     "lead": "Canal para registar relato sobre conduta relacionada com a FISAM TECH. A identificação é facultativa. Vigente a partir de 10 de novembro de 2026.",
-    "scopeTitle": "O que dá para registrar",
+    "scopeTitle": "O que é possível registar",
     "scopeBody": "Categoria, relato, data aproximada e relação com a empresa. As categorias do formulário são corrupção ou suborno, fraude, assédio, conflito de interesses, outra irregularidade e outro.",
     "guaranteesTitle": "Identificação",
     "guaranteesBody": "A identificação é facultativa. A opção de não indicar nome, e-mail e telefone vem marcada. Nesse caso, o relato segue sem esses dados. Se a pessoa se identifica, o formulário grava nome, e-mail e telefone e exige a autorização correspondente. O texto do relato pode identificar alguém. A passagem pelo alojamento e pelo e-mail não equivale a anonimato absoluto. A empresa não retalia, na relação comercial que ela própria conduz, quem faz relato de boa-fé.",
-    "howTitle": "O que o envio faz",
+    "howTitle": "O que acontece ao enviar",
     "howBody": "O formulário grava categoria, relato, data aproximada, relação com a empresa e, se a pessoa preencher, nome, e-mail e telefone. Quando o registo é gravado, a página mostra um protocolo no formato FT-WB, com a data e um sufixo. Se o registo não é gravado, a página não mostra protocolo. A empresa tenta enviar aviso a contato@fisamtech.com com o protocolo e um trecho de até 280 caracteres, quando o envio de e-mail está ativo. O destinatário interno é Filipe Godinho Gomes, representante da responsável pelo tratamento. Se o relato o envolver, o registo permanece armazenado para tratamento por quem responder pela empresa.",
     "complianceLink": "Programa de compliance",
     "privacyLink": "Privacidade",
-    "formTitle": "Registrar relato",
+    "formTitle": "Registar relato",
     "category": "Categoria",
     "categoryPlaceholder": "Selecione",
     "categories": {
@@ -814,20 +814,20 @@
       "client": "Cliente",
       "other": "Outro"
     },
-    "anonymous": "Não quero informar nome, e-mail nem telefone",
+    "anonymous": "Não quero indicar nome, e-mail nem telefone",
     "name": "Nome",
     "email": "E-mail",
     "phone": "Telefone",
     "consent": "Autorizo o registo do meu nome, e-mail e telefone junto com este relato.",
-    "disclaimer": "Não inclua dado de terceiro sem necessidade. Se você se identifica, o consentimento é obrigatório para o envio.",
+    "disclaimer": "Não inclua dados de terceiros sem necessidade. Se se identificar, o consentimento é obrigatório para o envio.",
     "submit": "Enviar relato",
-    "sending": "Enviando…",
+    "sending": "A enviar…",
     "error": "Não foi possível enviar.",
-    "degraded": "O relato não foi gravado. Não há protocolo. Tente de novo ou escreva para contato@fisamtech.com.",
-    "successTitle": "Relato gravado",
+    "degraded": "O relato não foi registado. Não há protocolo. Tente novamente ou escreva para contato@fisamtech.com.",
+    "successTitle": "Relato registado",
     "successBody": "Guarde o protocolo. Ele confirma o registo. Havendo e-mail, a receção é acusada em até 5 dias úteis.",
     "protocolLabel": "Protocolo",
-    "another": "Registrar outro relato",
+    "another": "Registar outro relato",
     "receiptTitle": "Receção",
     "receiptBody": "Quando o relato traz e-mail, a empresa acusa a receção em até 5 dias úteis.",
     "analysisTitle": "Análise preliminar",
@@ -837,66 +837,66 @@
     "eyebrow": "Canal"
   },
   "supportTickets": {
-    "title": "Central de atendimento",
+    "title": "Apoio ao cliente",
     "lead": "Abertura e acompanhamento de chamados de suporte, disponível 24 horas por dia, 7 dias por semana, incluindo feriados.",
-    "eyebrow": "Support",
-    "availability": "FISAM TECH runs this center for contractual clients and technical support. Use the portal below or the contacts listed.",
+    "eyebrow": "Suporte",
+    "availability": "A FISAM TECH mantém este centro de apoio para clientes com contrato e pedidos de suporte técnico. Utilize o portal abaixo ou os contactos indicados.",
     "channelWeb": "Portal",
-    "channelPhone": "Phone",
-    "channelEmail": "Email",
-    "statusOverviewTitle": "Ticket status",
-    "closurePolicy": "Closing a ticket requires express authorization from the requester. Status changes are recorded and, when email is configured, sent to the contact provided.",
-    "portalTitle": "Ticket portal",
-    "tabsLabel": "Open or track",
-    "tabOpen": "Open ticket",
-    "tabTrack": "Track status",
-    "name": "Full name",
-    "email": "Email",
-    "phone": "Phone",
-    "companyName": "Company (optional)",
-    "companyCnpj": "Tax ID / CNPJ (optional)",
-    "priority": "Priority",
+    "channelPhone": "Telefone",
+    "channelEmail": "E-mail",
+    "statusOverviewTitle": "Estado do pedido",
+    "closurePolicy": "O encerramento de um pedido depende de autorização expressa do requerente. As mudanças de estado ficam registadas e, quando o e-mail está configurado, são comunicadas ao contacto indicado.",
+    "portalTitle": "Portal de pedidos de suporte",
+    "tabsLabel": "Abrir ou consultar",
+    "tabOpen": "Abrir pedido",
+    "tabTrack": "Consultar estado",
+    "name": "Nome completo",
+    "email": "E-mail",
+    "phone": "Telefone",
+    "companyName": "Empresa (opcional)",
+    "companyCnpj": "NIF / CNPJ (opcional)",
+    "priority": "Prioridade / criticidade",
     "priorities": {
-      "low": "Low",
-      "medium": "Medium",
-      "high": "High",
-      "critical": "Critical"
+      "low": "Baixa",
+      "medium": "Média",
+      "high": "Alta",
+      "critical": "Crítica"
     },
-    "subject": "Subject",
-    "description": "Issue description",
-    "consent": "I authorize processing of the data provided to register and track this ticket, as described in the privacy policy.",
-    "submit": "Open ticket",
-    "sending": "Submitting…",
-    "error": "Could not register the ticket.",
-    "degraded": "The ticket was stored locally but primary persistence failed. Keep the number and contact contato@fisamtech.com if needed.",
-    "successTitle": "Ticket registered",
-    "successBody": "Keep your ticket number. Use it with the same email to check status at any time.",
-    "ticketLabel": "Ticket number",
-    "trackHint": "On «Track status», enter the number and the email used when opening the ticket.",
-    "goTrack": "Track this ticket",
-    "trackLead": "Enter the ticket number and the requester's email.",
-    "ticketNumber": "Ticket number",
-    "ticketFormat": "Format: FT-2026-XXXXXX",
-    "lookupSubmit": "Look up",
-    "looking": "Looking up…",
-    "notFound": "Ticket not found. Check the number and email.",
-    "statusLabel": "Current status",
-    "updatedAt": "Last update",
-    "historyTitle": "Status history",
-    "anotherLookup": "Look up another ticket",
+    "subject": "Assunto",
+    "description": "Descrição do problema",
+    "consent": "Autorizo o tratamento dos dados indicados para registo e acompanhamento deste pedido, nos termos da política de privacidade.",
+    "submit": "Abrir pedido",
+    "sending": "A registar…",
+    "error": "Não foi possível registar o pedido.",
+    "degraded": "O pedido foi registado localmente, mas o armazenamento principal falhou. Guarde o número e, se necessário, confirme através de contato@fisamtech.com.",
+    "successTitle": "Pedido registado",
+    "successBody": "Guarde o número do pedido. Utilize-o com o mesmo e-mail para consultar o estado a qualquer momento.",
+    "ticketLabel": "Número do pedido",
+    "trackHint": "No separador «Consultar estado», indique o número e o e-mail usados na abertura.",
+    "goTrack": "Consultar este pedido",
+    "trackLead": "Indique o número do pedido e o e-mail do requerente.",
+    "ticketNumber": "Número do pedido",
+    "ticketFormat": "Formato: FT-2026-XXXXXX",
+    "lookupSubmit": "Consultar",
+    "looking": "A consultar…",
+    "notFound": "Pedido não encontrado. Verifique o número e o e-mail.",
+    "statusLabel": "Estado atual",
+    "updatedAt": "Última atualização",
+    "historyTitle": "Histórico de estados",
+    "anotherLookup": "Consultar outro pedido",
     "statuses": {
-      "open": "Open",
-      "in_progress": "In progress",
-      "awaiting_client": "Awaiting client",
-      "resolved": "Resolved",
-      "closed": "Closed"
+      "open": "Aberto",
+      "in_progress": "Em curso",
+      "awaiting_client": "A aguardar o cliente",
+      "resolved": "Resolvido",
+      "closed": "Encerrado"
     },
     "statusHelp": {
-      "open": "received and queued",
-      "in_progress": "FISAM team working on it",
-      "awaiting_client": "waiting for requester input",
-      "resolved": "solution delivered; closure pending authorization",
-      "closed": "closed only after requester authorization"
+      "open": "pedido recebido e em fila de atendimento",
+      "in_progress": "a equipa FISAM está a tratar do pedido",
+      "awaiting_client": "a aguardar resposta ou validação do requerente",
+      "resolved": "solução entregue; encerramento pendente de confirmação",
+      "closed": "encerrado apenas após autorização do requerente"
     }
   },
   "seo": {
@@ -975,7 +975,7 @@
       }
     },
     "book": {
-      "title": "Agenda da conversa técnica | FISAM TECH"
+      "title": "Marcação da conversa técnica | FISAM TECH"
     },
     "faq": {
       "title": "FAQ: conversa técnica, serviços e clientes | FISAM TECH",
@@ -1027,5 +1027,12 @@
   },
   "legalSources": {
     "title": "Fontes oficiais citadas"
+  },
+  "notFound": {
+    "metaTitle": "Página não encontrada | FISAM TECH",
+    "eyebrow": "Erro 404",
+    "title": "Esta página não existe ou mudou de endereço.",
+    "lead": "A ligação pode estar errada ou a página foi removida. Os caminhos abaixo levam de volta ao website.",
+    "linksTitle": "Outros caminhos"
   }
 }

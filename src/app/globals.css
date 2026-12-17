@@ -2177,3 +2177,22 @@ h1,h2,h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: -
   .notice-stack .cookie-banner,
   .notice-stack .geo-banner { animation: none; }
 }
+
+/* ── 404 ─────────────────────────────────────────────────────────── */
+.notfound-page { min-height: min(78vh, 760px); display: flex; align-items: center; padding: 96px 0; }
+.notfound-inner { position: relative; max-width: 760px; }
+.notfound-page--root { min-height: 100vh; min-height: 100dvh; }
+.notfound-page h1 { font-size: clamp(2.2rem, 4.2vw, 3.6rem); }
+.notfound-links { margin-top: 56px; padding-top: 28px; border-top: 1px solid #26364d; }
+.notfound-links h2 {
+  font-family: var(--font-mono, "IBM Plex Mono", monospace);
+  font-size: 0.72rem; font-weight: 500; letter-spacing: 0.17em; text-transform: uppercase;
+  color: #dabb76; margin: 0 0 16px;
+}
+.notfound-links ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 28px; }
+.notfound-links a { color: #e4e8ef; text-decoration: none; font-size: 0.95rem; }
+.notfound-links a:hover, .notfound-links a:focus-visible { color: #dabb76; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 560px) {
+  .notfound-page { padding: 64px 0; min-height: 0; }
+  .notfound-links ul { flex-direction: column; }
+}
