@@ -493,10 +493,6 @@
     "tennis": {
       "type": "Client"
     },
-    "quote": {
-      "type": "Own product",
-      "body": "FISAM Quote is a product of the company for field quotations. The address is in the list above."
-    },
     "openPractice": "Open the page",
     "complianceLink": "Integrity program",
     "caubr": {

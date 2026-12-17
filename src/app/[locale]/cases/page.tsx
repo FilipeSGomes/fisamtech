@@ -116,7 +116,6 @@ export default async function CasesPage({
                 </article>
               ))}
             </div>
-            <p className="cases-note">{t("quote.body")}</p>
           </div>
         </section>
 

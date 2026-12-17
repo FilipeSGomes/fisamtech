@@ -493,10 +493,6 @@
     "tennis": {
       "type": "Client"
     },
-    "quote": {
-      "type": "Produit propre",
-      "body": "FISAM Quote est un produit de l'entreprise pour des devis sur le terrain. L'adresse est dans la liste ci-dessus."
-    },
     "openPractice": "Ouvrir la page",
     "complianceLink": "Programme d'intégrité",
     "caubr": {

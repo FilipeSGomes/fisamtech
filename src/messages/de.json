@@ -493,10 +493,6 @@
     "tennis": {
       "type": "Kunde"
     },
-    "quote": {
-      "type": "Eigenes Produkt",
-      "body": "FISAM Quote ist ein Produkt des Unternehmens für Angebote im Außendienst. Die Adresse steht in der Liste oben."
-    },
     "openPractice": "Seite öffnen",
     "complianceLink": "Integritätsprogramm",
     "caubr": {
