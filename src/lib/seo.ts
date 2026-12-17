@@ -32,11 +32,17 @@ export function languageAlternates(
   return languages;
 }
 
+/**
+ * Per-page metadata. The canonical is always absolute, on the production host
+ * (www + https), without query string or trailing slash, so `?token=`,
+ * `?code=` or `?leadId=` variants never compete with the clean URL.
+ */
 export function pageMetadata(
   locale: string,
   title: string,
   description: string,
-  path: string
+  path: string,
+  options: { noindex?: boolean } = {}
 ): Metadata {
   const canonical = `${SITE}/${locale}${normalizedSuffix(path)}`;
   const languages = languageAlternates(path);
@@ -44,12 +50,19 @@ export function pageMetadata(
     title,
     description,
     alternates: { canonical, languages },
+    ...(options.noindex ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
+      type: "website",
       title,
       description,
       url: canonical,
       siteName: "FISAM TECH",
       locale: HREFLANG[locale] ?? locale,
+    },
+    twitter: {
+      card: "summary",
+      title,
+      description,
     },
   };
 }
