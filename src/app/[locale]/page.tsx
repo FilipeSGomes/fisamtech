@@ -22,12 +22,6 @@ const SERVICE_KEYS = [
   "genai",
 ] as const;
 
-const PRACTICE_LINKS = [
-  { key: "bids", href: "/services/public-procurement" },
-  { key: "poc", href: "/services/proof-of-concept" },
-  { key: "systems", href: "/services/systems-development" },
-] as const;
-
 export async function generateMetadata({
   params,
 }: {
@@ -78,8 +72,8 @@ export default async function HomePage({
                   {t("hero.ctaSecondary")}
                 </a>
               )}
-              <Link className="btn btn-ghost" href="/cases">
-                {t("hero.ctaWork")}
+              <Link className="hero-link" href="/cases">
+                {t("hero.ctaWork")} <span aria-hidden="true">→</span>
               </Link>
             </div>
             <div className="hero-footnote"><span className="hero-line" /> {t("hero.footnote")}</div>
@@ -88,135 +82,106 @@ export default async function HomePage({
         <div className="shell hero-bottom"><span>{t("credentials.focusValue")}</span><a href="#process">{t("hero.scroll")} <span aria-hidden="true">↓</span></a></div>
       </section>
 
-      <section id="credentials" className="section section--dark credentials-section" data-cine="rise">
-        <div className="shell">
-          <p className="eyebrow">{t("credentials.eyebrow")}</p>
-          <h2>{t("credentials.title")}</h2>
-          <p className="lead">{t("credentials.lead")}</p>
-          <div className="grid-2 credential-grid">
-            <div>
-              <span className="muted">{t("credentials.exp")}</span>
-              <span className="stat-value">{t("credentials.expValue")}</span>
-            </div>
-            <div>
-              <span className="muted">{t("credentials.market")}</span>
-              <span className="stat-value">{t("credentials.marketValue")}</span>
-            </div>
-            <div>
-              <span className="muted">{t("credentials.focus")}</span>
-              <span className="stat-value">{t("credentials.focusValue")}</span>
-            </div>
-            <div>
-              <span className="muted">{t("credentials.method")}</span>
-              <span className="stat-value">{t("credentials.methodValue")}</span>
-            </div>
+      <section className="home-proof" aria-labelledby="home-proof-title" data-cine="rise">
+        <div className="shell home-proof-inner">
+          <div className="home-proof-head">
+            <p className="eyebrow">{t("casesHome.clientsLede")}</p>
+            <h2 id="home-proof-title" className="visually-hidden">
+              {t("casesHome.clientsTitle")}
+            </h2>
+            <Link className="home-proof-link" href="/cases">
+              {t("casesHome.link")} <span aria-hidden="true">→</span>
+            </Link>
           </div>
+          <ul className="logo-wall">
+            {FISAM_CLIENTS.map((client) => (
+              <li key={client.id} className="logo-wall-item">
+                <span className="logo-wall-mark">
+                  {client.logo ? (
+                    <img src={client.logo} alt="" loading="lazy" decoding="async" />
+                  ) : null}
+                </span>
+                <span className="logo-wall-name">{client.name}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      <section className="section section--light problems-section" data-cine="rise">
+      <section className="section section--light problems-section home-situation" data-cine="rise">
         <div className="shell">
-          <p className="eyebrow">{t("problems.eyebrow")}</p>
-          <h2>{t("problems.title")}</h2>
-          <p className="lead">{t("problems.lead")}</p>
-          <div className="grid-2">
+          <header className="section-head">
+            <div>
+              <p className="eyebrow">{t("problems.eyebrow")}</p>
+              <h2>{t("problems.title")}</h2>
+            </div>
+            <p className="lead">{t("problems.lead")}</p>
+          </header>
+          <ol className="editorial-list editorial-list--2">
             {(["scale", "integrations", "legacy", "genai"] as const).map((k, index) => (
-              <article key={k} className="card problem-card">
-                <span className="card-index">0{index + 1}</span>
+              <li key={k} className="editorial-item">
+                <span className="editorial-index">0{index + 1}</span>
                 <h3>{t(`problems.items.${k}.title`)}</h3>
-                <p style={{ marginTop: 8 }}>{t(`problems.items.${k}.body`)}</p>
-              </article>
+                <p>{t(`problems.items.${k}.body`)}</p>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
-      <section id="services" className="section" data-cine="rise">
+      <section id="services" className="section home-services" data-cine="rise">
         <div className="shell">
-          <p className="eyebrow">{t("services.eyebrow")}</p>
-          <h2>{t("services.title")}</h2>
-          <p className="lead">{t("services.lead")}</p>
-          <div className="grid-3">
-            {PRACTICE_KEYS.map((k, index) => (
-              <article key={k} className="card practice-card">
-                <span className="card-index">0{index + 1}</span>
-                <h3>{t(`services.${k}.title`)}</h3>
-                <p style={{ marginTop: 8 }}>{t(`services.${k}.body`)}</p>
-                <Link href={`/services/${t(`services.${k}.slug`)}`}>
-                  {t("common.learnMore")}
-                  <span className="visually-hidden">: {t(`services.${k}.title`)}</span>
-                </Link>
-              </article>
-            ))}
-          </div>
-          <div className="grid-3 services-disciplines">
-            {SERVICE_KEYS.map((k, index) => (
-              <article key={k} className={`card service-card service-card--${k}`}>
-                <span className="card-index">0{index + 1}</span>
-                <h3>{t(`services.${k}.title`)}</h3>
-                <p style={{ marginTop: 8 }}>{t(`services.${k}.body`)}</p>
-                <Link href={`/services/${t(`services.${k}.slug`)}`}>
-                  {t("common.learnMore")}
-                  <span className="visually-hidden">: {t(`services.${k}.title`)}</span>
-                </Link>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section section--light cases-section" data-cine="rise">
-        <div className="shell">
-          <p className="eyebrow">{t("casesHome.eyebrow")}</p>
-          <h2>{t("casesHome.title")}</h2>
-          <p className="lead">{t("casesHome.lede")}</p>
-          <div className="grid-3">
-            {PRACTICE_LINKS.map((item, index) => (
-              <article key={item.key} className="card practice-card">
-                <span className="card-index">0{index + 1}</span>
-                <h3>{t(`cases.practices.${item.key}.title`)}</h3>
-                <p style={{ marginTop: 8 }}>{t(`cases.practices.${item.key}.body`)}</p>
-                <Link href={item.href}>
-                  {t("common.learnMore")}
-                  <span className="visually-hidden">: {t(`cases.practices.${item.key}.title`)}</span>
-                </Link>
-              </article>
-            ))}
-          </div>
-          <div className="home-clients">
-            <h3 className="home-clients-title">{t("casesHome.clientsTitle")}</h3>
-            <p className="muted home-clients-lede">{t("casesHome.clientsLede")}</p>
-            <div className="grid-3 home-clients-grid">
-              {FISAM_CLIENTS.map((client) => (
-                <article key={client.id} className="card home-client-card">
-                  <div
-                    className={
-                      client.logo
-                        ? "home-client-logo"
-                        : "home-client-logo home-client-logo--empty"
-                    }
-                  >
-                    {client.logo ? <img src={client.logo} alt={client.name} /> : null}
-                  </div>
-                  <h3>{client.name}</h3>
-                  <p className="muted" style={{ marginTop: 6 }}>
-                    {t("casesHome.clientLabel")}
-                  </p>
-                </article>
-              ))}
+          <header className="section-head">
+            <div>
+              <p className="eyebrow">{t("services.eyebrow")}</p>
+              <h2>{t("services.title")}</h2>
             </div>
+            <p className="lead">{t("services.lead")}</p>
+          </header>
+          <ol className="front-list">
+            {PRACTICE_KEYS.map((k, index) => (
+              <li key={k}>
+                <Link className="front-row" href={`/services/${t(`services.${k}.slug`)}`}>
+                  <span className="front-index">0{index + 1}</span>
+                  <div className="front-copy">
+                    <h3>{t(`services.${k}.title`)}</h3>
+                    <p>{t(`services.${k}.body`)}</p>
+                  </div>
+                  <span className="front-cta">
+                    {t("common.learnMore")}
+                    <span className="visually-hidden">: {t(`services.${k}.title`)}</span>
+                    <span className="front-arrow" aria-hidden="true">→</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+          <div className="disciplines">
+            <h3 className="disciplines-title">{t("services.disciplinesTitle")}</h3>
+            <ul className="discipline-list">
+              {SERVICE_KEYS.map((k) => (
+                <li key={k}>
+                  <Link className="discipline-link" href={`/services/${t(`services.${k}.slug`)}`}>
+                    <span className="discipline-name">{t(`services.${k}.title`)}</span>
+                    <span className="discipline-body">{t(`services.${k}.body`)}</span>
+                    <span className="front-arrow" aria-hidden="true">→</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
-          <p style={{ marginTop: 20 }}>
-            <Link href="/cases">{t("casesHome.link")}</Link>
-          </p>
         </div>
       </section>
 
-      <section id="process" className="section process-section" data-cine="rise">
+      <section id="process" className="section section--dark process-section home-process" data-cine="rise">
         <div className="shell">
-          <p className="eyebrow">{t("howWeWork.eyebrow")}</p>
-          <h2>{t("howWeWork.title")}</h2>
-          <p className="lead">{t("howWeWork.lead")}</p>
+          <header className="section-head">
+            <div>
+              <p className="eyebrow">{t("howWeWork.eyebrow")}</p>
+              <h2>{t("howWeWork.title")}</h2>
+            </div>
+            <p className="lead">{t("howWeWork.lead")}</p>
+          </header>
           <div className="grid-2">
             {(["1", "2", "3", "4"] as const).map((n) => (
               <article key={n} className="card process-card">
@@ -229,38 +194,41 @@ export default async function HomePage({
         </div>
       </section>
 
-      <section className="section section--light principles-section" data-cine="rise">
-        <div className="shell">
-          <p className="eyebrow">{t("why.eyebrow")}</p>
-          <h2>{t("why.title")}</h2>
-          <ul>
-            {(["a", "b", "c"] as const).map((k) => (
-              <li key={k} style={{ marginTop: 10 }}>
-                {t(`why.items.${k}`)}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="section founder-section" data-cine="rise">
-        <div className="shell founder founder--editorial">
-          <aside className="founder-signature">
-            <span>FISAM TECH</span>
-            <strong>{t("hero.signature")}</strong>
-            <span>{t("hero.role")}</span>
-          </aside>
-          <div>
+      <section id="credentials" className="section home-founder" data-cine="rise">
+        <div className="shell home-founder-grid">
+          <div className="home-founder-copy">
             <p className="eyebrow">{t("credentials.eyebrow")}</p>
-            <h2>{t("founder.title")}</h2>
-            <p style={{ marginTop: 14 }}>{t("founder.body1")}</p>
-            <p style={{ marginTop: 14 }}>{t("founder.body2")}</p>
-            <p className="muted" style={{ marginTop: 16 }}>
-              {t("founder.prior")}
-            </p>
-            <p className="muted" style={{ marginTop: 8, fontSize: "0.9rem" }}>
-              {FOUNDER_PRIOR_EXPERIENCE.join(" · ")}
-            </p>
+            <h2>{t("credentials.title")}</h2>
+            <p className="lead">{t("founder.body1")}</p>
+            <p>{t("founder.body2")}</p>
+            <div className="home-founder-signature">
+              <strong>{t("hero.signature")}</strong>
+              <span>{t("hero.role")}</span>
+            </div>
+          </div>
+          <div className="home-founder-facts">
+            <dl className="fact-grid">
+              <div>
+                <dt>{t("credentials.exp")}</dt>
+                <dd>{t("credentials.expValue")}</dd>
+              </div>
+              <div>
+                <dt>{t("credentials.focus")}</dt>
+                <dd>{t("credentials.focusValue")}</dd>
+              </div>
+              <div>
+                <dt>{t("credentials.method")}</dt>
+                <dd>{t("credentials.methodValue")}</dd>
+              </div>
+            </dl>
+            <div className="prior-experience">
+              <p>{t("founder.prior")}</p>
+              <ul>
+                {FOUNDER_PRIOR_EXPERIENCE.map((name) => (
+                  <li key={name}>{name}</li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </section>

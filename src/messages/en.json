@@ -266,7 +266,8 @@
         "cta": "Book a technical conversation"
       }
     },
-    "relatedTitle": "Other FISAM TECH services"
+    "relatedTitle": "Other FISAM TECH services",
+    "disciplinesTitle": "Disciplines behind the work"
   },
   "casesHome": {
     "eyebrow": "Practice",
