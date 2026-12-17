@@ -331,29 +331,7 @@
   },
   "faq": {
     "eyebrow": "Perguntas",
-    "title": "Perguntas frequentes",
-    "items": {
-      "1": {
-        "q": "A conversa é gratuita?",
-        "a": "Sim. Preenche o formulário e marca a conversa sem pagamento. Um eventual projeto é combinado depois, se fizer sentido."
-      },
-      "2": {
-        "q": "Quem conduz a conversa?",
-        "a": "Filipe Godinho Gomes, fundador e responsável técnico da FISAM TECH."
-      },
-      "3": {
-        "q": "Preciso pagar para abrir a agenda?",
-        "a": "A agenda abre após o formulário. Marcar a conversa é gratuito."
-      },
-      "4": {
-        "q": "E se a conversa indicar outro caminho?",
-        "a": "A conversa entrega a leitura do cenário. Um projeto, quando fizer sentido, é combinado depois, em proposta escrita."
-      },
-      "5": {
-        "q": "O idioma é imposto?",
-        "a": "O site sugere idioma, moeda e país pela região e grava três cookies por um ano. Dá para trocar a escolha no cabeçalho."
-      }
-    }
+    "title": "Perguntas frequentes"
   },
   "cta": {
     "title": "O próximo passo é a conversa técnica",
@@ -379,7 +357,8 @@
     "poc": "Desenvolvimento de POC",
     "systems": "Desenvolvimento de sistemas",
     "supportTickets": "Portal de chamados",
-    "validateSignature": "Validar assinatura"
+    "validateSignature": "Validar assinatura",
+    "faq": "Perguntas frequentes"
   },
   "cookies": {
     "title": "Cookies deste site",
@@ -994,6 +973,53 @@
     },
     "book": {
       "title": "Agenda da conversa técnica | FISAM TECH"
+    },
+    "faq": {
+      "title": "Perguntas frequentes: conversa e serviços | FISAM TECH",
+      "description": "Respostas sobre a conversa técnica gratuita, quem a conduz, serviços, clientes publicados, MVP criados com IA, concursos públicos e apoio da FISAM TECH."
     }
+  },
+  "faqPage": {
+    "eyebrow": "Perguntas frequentes",
+    "title": "Perguntas frequentes sobre a FISAM TECH",
+    "lead": "Respostas diretas sobre a conversa técnica, os serviços, os clientes publicados e o apoio técnico da FISAM TECH.",
+    "items": [
+      {
+        "q": "A conversa técnica com a FISAM TECH é gratuita?",
+        "a": "Sim. Marcar e realizar a conversa técnica não tem custo. Preenche o formulário com o contexto da empresa e do sistema, e a agenda abre de seguida. Um eventual projeto de engenharia só é acordado depois, numa proposta escrita, se a conversa mostrar que faz sentido."
+      },
+      {
+        "q": "Quem conduz a conversa técnica?",
+        "a": "Filipe Godinho Gomes, fundador e responsável técnico da FISAM TECH, conduz a conversa. Declara mais de 10 anos em backend e sistemas distribuídos, com experiência profissional anterior no Bradesco, B3, Itaú, Banco Next, Capgemini Engineering e Gerdau. Essas empresas fazem parte do percurso dele, não da carteira de clientes da FISAM TECH."
+      },
+      {
+        "q": "O que a conversa técnica entrega?",
+        "a": "A conversa entrega uma leitura do cenário: como o sistema está hoje, os riscos observados e os próximos passos recomendados. O parecer e os próximos passos ficam registados. Quando a conversa aponta para um projeto, este é acordado depois, numa proposta escrita, com âmbito e entregas que a empresa consegue acompanhar."
+      },
+      {
+        "q": "Que tipo de empresa a FISAM TECH apoia?",
+        "a": "A FISAM TECH apoia empresas e organismos com um sistema em operação, ou prestes a entrar em uso, que precisam de integrar, modernizar ou evoluir esse sistema sem parar a rotina. Inclui quem depende de ERP, banco, API ou folhas de cálculo que não comunicam entre si e quem tem um MVP que tem de aguentar clientes e dados reais."
+      },
+      {
+        "q": "Que serviços a FISAM TECH oferece?",
+        "a": "A FISAM TECH trabalha em três frentes: sistemas para concursos públicos, desenvolvimento de provas de conceito (POC) e desenvolvimento de sistemas. Por trás delas há cinco disciplinas: arquitetura e engenharia de software, desenvolvimento backend, integração de sistemas, modernização de aplicações e evolução de MVP e produtos criados com IA. Cada uma tem página própria."
+      },
+      {
+        "q": "Que clientes a FISAM TECH já teve?",
+        "a": "Os clientes publicados pela FISAM TECH são a Prefeitura de Salvador, o Comando da Marinha do Brasil, a Prefeitura Municipal de Divinópolis (MG), o Hospital Universitário de São Carlos e o 637 Tennis Club. A página de casos lista também produtos próprios e demonstrações públicas. Os bancos e empresas do percurso do fundador são experiência dele, não clientes."
+      },
+      {
+        "q": "A FISAM TECH consegue evoluir um MVP criado com uma ferramenta de IA?",
+        "a": "Sim. Evoluir um MVP, incluindo um que nasceu numa ferramenta de IA, faz parte do desenvolvimento de sistemas. O trabalho começa por ler o que o produto já faz e os riscos de dados, acessos, integração e operação. Depois define o que se mantém e o que tem de ser refeito até se tornar um sistema pronto para clientes."
+      },
+      {
+        "q": "A FISAM TECH desenvolve sistemas para concursos públicos?",
+        "a": "Sim. Sistemas para concursos e licitações públicas são uma das três frentes da empresa: registo dos processos, fluxo de trabalho, arquivo de documentos e integração com o que o organismo ou a empresa já utiliza. O programa de integridade da FISAM TECH determina que licitações e contratos com a Administração Pública brasileira observem a Lei n.º 14.133/2021."
+      },
+      {
+        "q": "Como abrir um pedido de suporte junto da FISAM TECH?",
+        "a": "Através do Centro de Apoio do site, disponível 24 horas por dia, 7 dias por semana, incluindo feriados. Cada pedido recebe um número único no formato FT-ANO-XXXXXX que, com o e-mail usado na abertura, permite consultar o estado a qualquer momento. Também pode usar o telefone +55 61 3199-9567 ou o e-mail contato@fisamtech.com."
+      }
+    ]
   }
 }

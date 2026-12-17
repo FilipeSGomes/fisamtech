@@ -331,29 +331,7 @@
   },
   "faq": {
     "eyebrow": "Questions",
-    "title": "Questions fréquentes",
-    "items": {
-      "1": {
-        "q": "La conversation est-elle gratuite ?",
-        "a": "Oui. Vous remplissez le formulaire et planifiez sans paiement. Un projet éventuel se discute ensuite, s'il y a lieu."
-      },
-      "2": {
-        "q": "Qui conduit la conversation ?",
-        "a": "Filipe Godinho Gomes, fondateur et responsable technique de FISAM TECH."
-      },
-      "3": {
-        "q": "Faut-il payer pour ouvrir l'agenda ?",
-        "a": "L'agenda s'ouvre après le formulaire. Planifier la conversation est gratuit."
-      },
-      "4": {
-        "q": "Et si la conversation indique un autre chemin ?",
-        "a": "La conversation livre la lecture du scénario. Un projet, quand il a du sens, est convenu ensuite dans une proposition écrite."
-      },
-      "5": {
-        "q": "La langue est-elle imposée ?",
-        "a": "Le site propose langue, devise et pays selon la région et enregistre trois cookies pendant un an. Le choix se change dans l'en-tête."
-      }
-    }
+    "title": "Questions fréquentes"
   },
   "cta": {
     "title": "La prochaine étape est la conversation technique",
@@ -379,7 +357,8 @@
     "poc": "Preuve de concept",
     "systems": "Développement de systèmes",
     "supportTickets": "Portail de tickets",
-    "validateSignature": "Valider la signature"
+    "validateSignature": "Valider la signature",
+    "faq": "Questions fréquentes"
   },
   "cookies": {
     "title": "Cookies de ce site",
@@ -994,6 +973,53 @@
     },
     "book": {
       "title": "Agenda de l'échange technique | FISAM TECH"
+    },
+    "faq": {
+      "title": "Questions fréquentes : échange et services | FISAM TECH",
+      "description": "Réponses sur l'échange technique gratuit, qui le mène, les services, les clients publiés, les MVP créés avec l'IA, les marchés publics et le support."
     }
+  },
+  "faqPage": {
+    "eyebrow": "Questions fréquentes",
+    "title": "Questions fréquentes sur FISAM TECH",
+    "lead": "Réponses directes sur l'échange technique, les services, les clients publiés et le support de FISAM TECH.",
+    "items": [
+      {
+        "q": "L'échange technique avec FISAM TECH est-il gratuit ?",
+        "a": "Oui. Réserver et mener l'échange technique ne coûte rien. Vous remplissez le formulaire avec le contexte de l'entreprise et du système, puis l'agenda s'ouvre aussitôt. Un éventuel projet d'ingénierie n'est convenu qu'ensuite, dans une proposition écrite, si l'échange montre qu'il a du sens."
+      },
+      {
+        "q": "Qui mène l'échange technique ?",
+        "a": "Filipe Godinho Gomes, fondateur et responsable technique de FISAM TECH, mène l'échange. Il déclare plus de 10 ans en backend et systèmes distribués, avec une expérience professionnelle antérieure chez Bradesco, B3, Itaú, Banco Next, Capgemini Engineering et Gerdau. Ces entreprises font partie de son parcours, pas du portefeuille clients de FISAM TECH."
+      },
+      {
+        "q": "Que livre l'échange technique ?",
+        "a": "L'échange livre une lecture de la situation : l'état actuel du système, les risques observés et les prochaines étapes recommandées. L'avis et les prochaines étapes sont consignés. Lorsque l'échange débouche sur un projet, celui-ci est convenu ensuite dans une proposition écrite, avec un périmètre et des livrables que l'entreprise peut suivre."
+      },
+      {
+        "q": "Avec quel type d'entreprise FISAM TECH travaille-t-elle ?",
+        "a": "FISAM TECH travaille avec des entreprises et organismes publics dont le système est en production, ou sur le point de l'être, et qui doivent l'intégrer, le moderniser ou le faire évoluer sans arrêter l'activité. Cela inclut ceux qui dépendent d'ERP, de banques, d'API ou de tableurs qui ne communiquent pas, et ceux dont le MVP doit supporter de vrais clients."
+      },
+      {
+        "q": "Quels services propose FISAM TECH ?",
+        "a": "FISAM TECH travaille sur trois axes : systèmes pour marchés publics, développement de preuves de concept (POC) et développement de systèmes. Derrière eux se trouvent cinq disciplines : architecture et ingénierie logicielle, développement backend, intégration de systèmes, modernisation d'applications et évolution de MVP et de produits créés avec l'IA. Chacune a sa propre page."
+      },
+      {
+        "q": "Quels clients FISAM TECH a-t-elle servis ?",
+        "a": "Les clients publiés par FISAM TECH sont la mairie de Salvador, le Commandement de la Marine brésilienne, la mairie de Divinópolis (Minas Gerais), l'Hôpital universitaire de São Carlos et le 637 Tennis Club. La page des réalisations liste aussi les produits propres et les démonstrations publiques. Les banques du parcours du fondateur sont son expérience, pas des clients."
+      },
+      {
+        "q": "FISAM TECH peut-elle faire évoluer un MVP créé avec un outil d'IA ?",
+        "a": "Oui. Faire évoluer un MVP, y compris un MVP né dans un outil d'IA, fait partie du développement de systèmes. Le travail commence par lire ce que le produit fait déjà et ses risques en matière de données, d'accès, d'intégration et d'exploitation. Il définit ensuite ce qui est conservé et ce qui doit être refait pour obtenir un système prêt pour les clients."
+      },
+      {
+        "q": "FISAM TECH développe-t-elle des systèmes pour les marchés publics ?",
+        "a": "Oui. Les systèmes pour marchés publics sont l'un des trois axes de l'entreprise : enregistrement des procédures, flux de travail, archivage des documents et intégration avec ce que l'organisme ou l'entreprise utilise déjà. Le programme d'intégrité de FISAM TECH exige que les appels d'offres et contrats avec l'administration publique brésilienne respectent la loi n° 14.133/2021."
+      },
+      {
+        "q": "Comment ouvrir un ticket de support auprès de FISAM TECH ?",
+        "a": "Via le centre de support du site, disponible 24 heures sur 24, 7 jours sur 7, jours fériés compris. Chaque ticket reçoit un numéro unique au format FT-ANNÉE-XXXXXX qui, avec l'e-mail utilisé à l'ouverture, permet d'en consulter le statut à tout moment. Vous pouvez aussi appeler le +55 61 3199-9567 ou écrire à contato@fisamtech.com."
+      }
+    ]
   }
 }

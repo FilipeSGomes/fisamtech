@@ -9,6 +9,8 @@ import {
   WHATSAPP,
 } from "@/lib/config";
 import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { faqLd, type FaqItem } from "@/lib/structured-data";
 
 const PRACTICE_KEYS = ["procurement", "poc", "systems"] as const;
 
@@ -45,6 +47,7 @@ export default async function HomePage({
   setRequestLocale(locale);
   const t = await getTranslations();
   const isBr = locale === "pt-br";
+  const homeFaq = (t.raw("faqPage.items") as FaqItem[]).slice(0, 5);
 
   return (
     <div className="home-page">
@@ -285,13 +288,17 @@ export default async function HomePage({
         <div className="shell faq">
           <p className="eyebrow">{t("faq.eyebrow")}</p>
           <h2>{t("faq.title")}</h2>
-          {(["1", "2", "3", "4", "5"] as const).map((n) => (
-            <details key={n}>
-              <summary>{t(`faq.items.${n}.q`)}</summary>
-              <p style={{ marginTop: 8 }}>{t(`faq.items.${n}.a`)}</p>
+          {homeFaq.map((item) => (
+            <details key={item.q}>
+              <summary>{item.q}</summary>
+              <p style={{ marginTop: 8 }}>{item.a}</p>
             </details>
           ))}
+          <p style={{ marginTop: 20 }}>
+            <Link href="/faq">{t("faqPage.title")}</Link>
+          </p>
         </div>
+        <JsonLd data={faqLd(homeFaq)} />
       </section>
 
       <section className="section section--dark closing-section" data-cine="rise">

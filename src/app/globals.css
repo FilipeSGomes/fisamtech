@@ -631,6 +631,7 @@ h3 { letter-spacing: -.025em; }
 .faq summary::after { content: '+'; color: #8a693d; font-size: 1.5rem; font-weight: 400; }
 .faq details[open] summary::after { content: '−'; }
 .faq details p { color: #5d6c81; font-size: .95rem; max-width: 700px; }
+.faq summary .faq-question { font: inherit; letter-spacing: inherit; line-height: inherit; margin: 0; max-width: none; }
 .closing-section { background: #0b1524; }
 .closing-section .shell { display: grid; grid-template-columns: 1fr auto; gap: 20px 60px; align-items: center; }
 .closing-section .lead { grid-column: 1; }

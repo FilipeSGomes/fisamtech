@@ -8,6 +8,7 @@ const paths = [
   "",
   "/cases",
   "/qualify",
+  "/faq",
   "/parceiros",
   "/partners",
   "/privacy",

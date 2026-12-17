@@ -331,29 +331,7 @@
   },
   "faq": {
     "eyebrow": "Fragen",
-    "title": "Häufige Fragen",
-    "items": {
-      "1": {
-        "q": "Ist das Gespräch kostenlos?",
-        "a": "Ja. Sie füllen das Formular aus und buchen ohne Zahlung. Ein späteres Projekt wird nur vereinbart, wenn es Sinn ergibt."
-      },
-      "2": {
-        "q": "Wer führt das Gespräch?",
-        "a": "Filipe Godinho Gomes, Gründer und technischer Verantwortlicher von FISAM TECH."
-      },
-      "3": {
-        "q": "Muss ich zahlen, um den Kalender zu öffnen?",
-        "a": "Der Kalender öffnet sich nach dem Formular. Das Gespräch zu buchen ist kostenfrei."
-      },
-      "4": {
-        "q": "Und wenn das Gespräch einen anderen Weg zeigt?",
-        "a": "Das Gespräch liefert die Lesart der Lage. Ein Projekt, wenn es passt, wird danach in einem schriftlichen Angebot vereinbart."
-      },
-      "5": {
-        "q": "Wird die Sprache erzwungen?",
-        "a": "Die Website schlägt Sprache, Währung und Land nach der Region vor und speichert drei Cookies für ein Jahr. Die Wahl lässt sich in der Kopfzeile ändern."
-      }
-    }
+    "title": "Häufige Fragen"
   },
   "cta": {
     "title": "Der nächste Schritt ist das technische Gespräch",
@@ -379,7 +357,8 @@
     "poc": "Proof of Concept",
     "systems": "Systementwicklung",
     "supportTickets": "Ticket-Portal",
-    "validateSignature": "Signatur prüfen"
+    "validateSignature": "Signatur prüfen",
+    "faq": "Häufige Fragen"
   },
   "cookies": {
     "title": "Cookies dieser Website",
@@ -994,6 +973,53 @@
     },
     "book": {
       "title": "Termin für das Technikgespräch | FISAM TECH"
+    },
+    "faq": {
+      "title": "Häufige Fragen: Technikgespräch und Leistungen | FISAM TECH",
+      "description": "Antworten zum kostenlosen Technikgespräch, wer es führt, Leistungen, veröffentlichten Kunden, mit KI erstellten MVPs, öffentlicher Vergabe und Support."
     }
+  },
+  "faqPage": {
+    "eyebrow": "Häufige Fragen",
+    "title": "Häufige Fragen zu FISAM TECH",
+    "lead": "Direkte Antworten zum Technikgespräch, zu den Leistungen, den veröffentlichten Kunden und zum Support von FISAM TECH.",
+    "items": [
+      {
+        "q": "Ist das Technikgespräch mit FISAM TECH kostenlos?",
+        "a": "Ja. Buchung und Durchführung des Technikgesprächs kosten nichts. Sie füllen das Formular mit dem Kontext Ihres Unternehmens und Systems aus, danach öffnet sich der Kalender. Ein mögliches Engineering-Projekt wird erst anschließend in einem schriftlichen Angebot vereinbart, wenn das Gespräch zeigt, dass es sinnvoll ist."
+      },
+      {
+        "q": "Wer führt das Technikgespräch?",
+        "a": "Filipe Godinho Gomes, Gründer und technischer Leiter von FISAM TECH, führt das Gespräch. Er gibt mehr als 10 Jahre Erfahrung mit Backend und verteilten Systemen an, mit früherer Berufserfahrung bei Bradesco, B3, Itaú, Banco Next, Capgemini Engineering und Gerdau. Diese Unternehmen gehören zu seinem Werdegang, nicht zu den Kunden von FISAM TECH."
+      },
+      {
+        "q": "Was liefert das Technikgespräch?",
+        "a": "Das Gespräch liefert eine Einschätzung der Lage: wie das System heute dasteht, welche Risiken erkennbar sind und welche nächsten Schritte empfohlen werden. Einschätzung und nächste Schritte werden festgehalten. Führt das Gespräch zu einem Projekt, wird es danach in einem schriftlichen Angebot vereinbart, mit Umfang und Lieferungen, die das Unternehmen verfolgen kann."
+      },
+      {
+        "q": "Mit welchen Unternehmen arbeitet FISAM TECH?",
+        "a": "FISAM TECH arbeitet mit Unternehmen und Behörden, deren System im Betrieb ist oder bald live geht und das integriert, modernisiert oder weiterentwickelt werden muss, ohne den Alltag zu stoppen. Dazu gehören Teams, deren ERP, Bank, API oder Tabellen nicht miteinander sprechen, und Teams, deren MVP nun echte Kunden und Daten tragen muss."
+      },
+      {
+        "q": "Welche Leistungen bietet FISAM TECH an?",
+        "a": "FISAM TECH arbeitet in drei Bereichen: Systeme für die öffentliche Vergabe, Entwicklung von Proofs of Concept (POC) und Systementwicklung. Dahinter stehen fünf Disziplinen: Softwarearchitektur und Engineering, Backend-Entwicklung, Systemintegration, Anwendungsmodernisierung sowie die Weiterentwicklung von MVPs und mit KI erstellten Produkten. Jede hat eine eigene Seite."
+      },
+      {
+        "q": "Für welche Kunden hat FISAM TECH gearbeitet?",
+        "a": "Die veröffentlichten Kunden von FISAM TECH sind die Stadt Salvador, das Kommando der brasilianischen Marine, die Stadt Divinópolis (Minas Gerais), das Universitätsklinikum São Carlos und der 637 Tennis Club. Die Referenzseite nennt außerdem eigene Produkte und öffentliche Demos. Banken und Firmen aus dem Werdegang des Gründers sind seine Erfahrung, keine Kunden."
+      },
+      {
+        "q": "Kann FISAM TECH ein mit einem KI-Werkzeug erstelltes MVP weiterentwickeln?",
+        "a": "Ja. Die Weiterentwicklung eines MVP, auch eines in einem KI-Werkzeug entstandenen, gehört zur Systementwicklung. Die Arbeit beginnt mit einer Analyse dessen, was das Produkt bereits kann, und seiner Risiken bei Daten, Zugriff, Integration und Betrieb. Danach wird festgelegt, was bleibt und was neu gebaut wird, bis ein kundenfähiges System entsteht."
+      },
+      {
+        "q": "Entwickelt FISAM TECH Systeme für die öffentliche Vergabe?",
+        "a": "Ja. Systeme für die öffentliche Vergabe sind einer der drei Bereiche des Unternehmens: Erfassung von Verfahren, Arbeitsabläufe, Dokumentenablage und Integration mit dem, was die Behörde oder das Unternehmen bereits nutzt. Das Integritätsprogramm von FISAM TECH verlangt, dass Ausschreibungen und Verträge mit der brasilianischen Verwaltung das Gesetz Nr. 14.133/2021 einhalten."
+      },
+      {
+        "q": "Wie eröffne ich ein Support-Ticket bei FISAM TECH?",
+        "a": "Über das Support-Center der Website, das rund um die Uhr an 7 Tagen pro Woche erreichbar ist, auch an Feiertagen. Jedes Ticket erhält eine eindeutige Nummer im Format FT-JAHR-XXXXXX, mit der Sie zusammen mit der verwendeten E-Mail jederzeit den Status abfragen können. Alternativ erreichen Sie uns unter +55 61 3199-9567 oder contato@fisamtech.com."
+      }
+    ]
   }
 }

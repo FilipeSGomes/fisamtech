@@ -331,29 +331,7 @@
   },
   "faq": {
     "eyebrow": "Questions",
-    "title": "Frequent questions",
-    "items": {
-      "1": {
-        "q": "Is the conversation free?",
-        "a": "Yes. Fill in the form and book the conversation with no payment. A later project is agreed only if it makes sense."
-      },
-      "2": {
-        "q": "Who runs the conversation?",
-        "a": "Filipe Godinho Gomes, founder and technical lead of FISAM TECH."
-      },
-      "3": {
-        "q": "Do I need to pay to open the calendar?",
-        "a": "The calendar opens after the form. Booking the conversation is free."
-      },
-      "4": {
-        "q": "What if the conversation points another way?",
-        "a": "The conversation delivers a reading of the situation. A project, when it makes sense, is agreed afterwards in a written proposal."
-      },
-      "5": {
-        "q": "Is the language forced?",
-        "a": "The site suggests language, currency and country from the region and stores three cookies for one year. The choice can be changed in the header."
-      }
-    }
+    "title": "Frequent questions"
   },
   "cta": {
     "title": "The next step is the technical conversation",
@@ -379,7 +357,8 @@
     "procurement": "Public procurement",
     "poc": "Proof of concept",
     "systems": "Systems development",
-    "validateSignature": "Validate signature"
+    "validateSignature": "Validate signature",
+    "faq": "FAQ"
   },
   "cookies": {
     "title": "Cookies on this site",
@@ -994,6 +973,53 @@
     },
     "book": {
       "title": "Schedule your technical conversation | FISAM TECH"
+    },
+    "faq": {
+      "title": "FAQ: technical conversation, services, clients | FISAM TECH",
+      "description": "Answers about FISAM TECH's free technical conversation, who leads it, services, published clients, AI-built MVPs, public procurement systems and support."
     }
+  },
+  "faqPage": {
+    "eyebrow": "FAQ",
+    "title": "Frequently asked questions about FISAM TECH",
+    "lead": "Direct answers about the technical conversation, services, published clients and support at FISAM TECH.",
+    "items": [
+      {
+        "q": "Is the technical conversation with FISAM TECH free?",
+        "a": "Yes. Booking and holding the technical conversation costs nothing. You fill in the form with context about your company and system, and the calendar opens right after. Any engineering project is agreed only afterwards, in a written proposal, if the conversation shows it makes sense."
+      },
+      {
+        "q": "Who leads the technical conversation?",
+        "a": "Filipe Godinho Gomes, founder and technical lead of FISAM TECH, leads the conversation. He reports more than 10 years in backend and distributed systems, with prior professional experience at Bradesco, B3, Itaú, Banco Next, Capgemini Engineering and Gerdau. Those companies are part of his career, not FISAM TECH's client list."
+      },
+      {
+        "q": "What does the technical conversation deliver?",
+        "a": "The conversation delivers a reading of the situation: how the system stands today, the risks observed and the recommended next steps. The assessment and next steps are recorded. When the conversation points to a project, it is agreed afterwards in a written proposal, with a scope and deliveries the company can follow."
+      },
+      {
+        "q": "What kind of company does FISAM TECH work with?",
+        "a": "FISAM TECH works with companies and public bodies that have a system in operation, or about to go live, and need to integrate, modernize or evolve it without stopping daily work. That includes teams relying on ERPs, banks, APIs or spreadsheets that do not talk to each other, and teams whose MVP must now handle real customers and data."
+      },
+      {
+        "q": "What services does FISAM TECH offer?",
+        "a": "FISAM TECH works on three fronts: public procurement systems, proof of concept (POC) development and systems development. Behind them sit five disciplines: software architecture and engineering, backend development, systems integration, application modernization and evolving MVPs and products built with AI. Each one has its own page on the site."
+      },
+      {
+        "q": "Which clients has FISAM TECH worked with?",
+        "a": "FISAM TECH's published clients are the City of Salvador, the Brazilian Navy Command, the City of Divinópolis (Minas Gerais), the São Carlos University Hospital and 637 Tennis Club. The work page also lists the company's own products and public demos. Banks and companies from the founder's career are his experience, not company clients."
+      },
+      {
+        "q": "Can FISAM TECH evolve an MVP built with an AI tool?",
+        "a": "Yes. Evolving an MVP, including one that started in an AI tool, is part of systems development. The work begins by reading what the product already does and its risks in data, access, integration and operations. It then defines what is kept and what must be rebuilt until it becomes a system ready for customers."
+      },
+      {
+        "q": "Does FISAM TECH build public procurement systems?",
+        "a": "Yes. Public procurement systems are one of the company's three fronts: case registration, workflow, document storage and integration with what the agency or company already runs. FISAM TECH's integrity program requires that bids and contracts with the Brazilian public administration follow Law No. 14,133/2021, the Brazilian public procurement law."
+      },
+      {
+        "q": "How do I open a support ticket with FISAM TECH?",
+        "a": "Through the support center on the website, available 24 hours a day, 7 days a week, including holidays. Each ticket gets a unique number in the FT-YEAR-XXXXXX format which, together with the email used to open it, lets you check its status at any time. You can also call +55 61 3199-9567 or email contato@fisamtech.com."
+      }
+    ]
   }
 }
