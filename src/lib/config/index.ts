@@ -147,7 +147,6 @@ export const PRODUCTS: readonly {
   { name: "Kontrolla", url: "https://kontrolla.app" },
   { name: "FinTrack", url: "https://fintrack.fisamtech.com" },
   { name: "FISAM Tour", url: "https://fisamtour.com" },
-  { name: "Ponto", url: "https://ponto.fisamtour.com" },
 ];
 
 /** Public demonstrations with verified published URLs. */
