@@ -1034,5 +1034,12 @@
     "title": "Diese Seite gibt es nicht oder sie ist umgezogen.",
     "lead": "Der Link ist möglicherweise falsch oder die Seite wurde entfernt. Die Links unten führen zurück zur Website.",
     "linksTitle": "Weitere Seiten"
+  },
+  "home": {
+    "heroLead": "Integration, Modernisierung und Weiterentwicklung von Systemen, die bereits laufen. Direkt mit dem, der die Technik macht.",
+    "situationTitle": "Kommt Ihnen davon etwas bekannt vor?",
+    "founderLine": "Backend und verteilte Systeme. Er führt das technische Gespräch.",
+    "closingTitle": "Ein System, das nicht stillstehen darf?",
+    "closingLead": "Schildern Sie den Kontext. Das technische Gespräch ist kostenlos."
   }
 }

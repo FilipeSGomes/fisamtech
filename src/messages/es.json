@@ -1034,5 +1034,12 @@
     "title": "Esta página no existe o cambió de dirección.",
     "lead": "El enlace puede ser incorrecto o la página se eliminó. Los enlaces de abajo llevan de vuelta al sitio.",
     "linksTitle": "Otros caminos"
+  },
+  "home": {
+    "heroLead": "Integración, modernización y evolución de sistemas que ya están en operación. Directo con quien hace la ingeniería.",
+    "situationTitle": "¿Le suena alguno de estos?",
+    "founderLine": "Backend y sistemas distribuidos. Es quien conduce la conversación técnica.",
+    "closingTitle": "¿Tiene un sistema que no puede parar?",
+    "closingLead": "Cuente el contexto. La conversación técnica es gratuita."
   }
 }

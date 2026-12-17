@@ -1034,5 +1034,12 @@
     "title": "This page doesn't exist or has moved.",
     "lead": "The link may be wrong or the page was removed. The links below take you back to the site.",
     "linksTitle": "Other places to go"
+  },
+  "home": {
+    "heroLead": "Integration, modernization and evolution of systems already in operation. Straight to the person doing the engineering.",
+    "situationTitle": "Does any of this sound familiar?",
+    "founderLine": "Backend and distributed systems. He leads the technical conversation.",
+    "closingTitle": "Running a system that can't stop?",
+    "closingLead": "Share the context. The technical conversation is free."
   }
 }

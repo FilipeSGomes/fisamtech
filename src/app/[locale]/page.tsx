@@ -53,7 +53,7 @@ export default async function HomePage({
           <div className="hero-copy">
             <p className="eyebrow">{t("hero.eyebrow")}</p>
             <h1>{t("hero.title")}</h1>
-            <p className="lead">{t("hero.lead")}</p>
+            <p className="lead">{t("home.heroLead")}</p>
             <div className="hero-actions">
               <Link className="btn btn-primary" href="/qualify">
                 {t("hero.ctaPrimary")}
@@ -76,7 +76,6 @@ export default async function HomePage({
                 {t("hero.ctaWork")} <span aria-hidden="true">→</span>
               </Link>
             </div>
-            <div className="hero-footnote"><span className="hero-line" /> {t("hero.footnote")}</div>
           </div>
         </div>
         <div className="shell hero-bottom"><span>{t("credentials.focusValue")}</span><a href="#process">{t("hero.scroll")} <span aria-hidden="true">↓</span></a></div>
@@ -113,16 +112,14 @@ export default async function HomePage({
           <header className="section-head">
             <div>
               <p className="eyebrow">{t("problems.eyebrow")}</p>
-              <h2>{t("problems.title")}</h2>
+              <h2>{t("home.situationTitle")}</h2>
             </div>
-            <p className="lead">{t("problems.lead")}</p>
           </header>
-          <ol className="editorial-list editorial-list--2">
+          <ol className="editorial-list editorial-list--2 editorial-list--titles">
             {(["scale", "integrations", "legacy", "genai"] as const).map((k, index) => (
               <li key={k} className="editorial-item">
                 <span className="editorial-index">0{index + 1}</span>
                 <h3>{t(`problems.items.${k}.title`)}</h3>
-                <p>{t(`problems.items.${k}.body`)}</p>
               </li>
             ))}
           </ol>
@@ -136,7 +133,6 @@ export default async function HomePage({
               <p className="eyebrow">{t("services.eyebrow")}</p>
               <h2>{t("services.title")}</h2>
             </div>
-            <p className="lead">{t("services.lead")}</p>
           </header>
           <ol className="front-list">
             {PRACTICE_KEYS.map((k, index) => (
@@ -145,7 +141,6 @@ export default async function HomePage({
                   <span className="front-index">0{index + 1}</span>
                   <div className="front-copy">
                     <h3>{t(`services.${k}.title`)}</h3>
-                    <p>{t(`services.${k}.body`)}</p>
                   </div>
                   <span className="front-cta">
                     {t("common.learnMore")}
@@ -158,13 +153,11 @@ export default async function HomePage({
           </ol>
           <div className="disciplines">
             <h3 className="disciplines-title">{t("services.disciplinesTitle")}</h3>
-            <ul className="discipline-list">
+            <ul className="discipline-list discipline-list--chips">
               {SERVICE_KEYS.map((k) => (
                 <li key={k}>
-                  <Link className="discipline-link" href={`/services/${t(`services.${k}.slug`)}`}>
-                    <span className="discipline-name">{t(`services.${k}.title`)}</span>
-                    <span className="discipline-body">{t(`services.${k}.body`)}</span>
-                    <span className="front-arrow" aria-hidden="true">→</span>
+                  <Link className="discipline-chip" href={`/services/${t(`services.${k}.slug`)}`}>
+                    {t(`services.${k}.title`)}
                   </Link>
                 </li>
               ))}
@@ -180,17 +173,15 @@ export default async function HomePage({
               <p className="eyebrow">{t("howWeWork.eyebrow")}</p>
               <h2>{t("howWeWork.title")}</h2>
             </div>
-            <p className="lead">{t("howWeWork.lead")}</p>
           </header>
-          <div className="grid-2">
+          <ol className="step-row">
             {(["1", "2", "3", "4"] as const).map((n) => (
-              <article key={n} className="card process-card">
-                <p className="process-number">0{n}</p>
-                <h3>{t(`howWeWork.steps.${n}.title`)}</h3>
-                <p style={{ marginTop: 8 }}>{t(`howWeWork.steps.${n}.body`)}</p>
-              </article>
+              <li key={n}>
+                <span className="process-number">0{n}</span>
+                <span className="step-word">{t(`howWeWork.steps.${n}.title`)}</span>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
@@ -199,8 +190,7 @@ export default async function HomePage({
           <div className="home-founder-copy">
             <p className="eyebrow">{t("credentials.eyebrow")}</p>
             <h2>{t("credentials.title")}</h2>
-            <p className="lead">{t("founder.body1")}</p>
-            <p>{t("founder.body2")}</p>
+            <p className="lead">{t("home.founderLine")}</p>
             <div className="home-founder-signature">
               <strong>{t("hero.signature")}</strong>
               <span>{t("hero.role")}</span>
@@ -233,29 +223,6 @@ export default async function HomePage({
         </div>
       </section>
 
-      <section id="discovery" className="section section--dark discovery-section" data-cine="rise">
-        <div className="shell">
-          <p className="eyebrow">{t("discovery.eyebrow")}</p>
-          <h2>{t("discovery.title")}</h2>
-          <p className="lead">{t("discovery.lead")}</p>
-          <ul style={{ marginTop: 20 }}>
-            {(["1", "2", "3", "4"] as const).map((n) => (
-              <li key={n}>{t(`discovery.includes.${n}`)}</li>
-            ))}
-          </ul>
-          <p style={{ marginTop: 20, fontSize: "1.4rem", fontWeight: 600 }}>
-            {t("discovery.priceLabel")}
-          </p>
-          <p className="muted" style={{ marginTop: 8 }}>
-            {t("discovery.priceNote")}
-          </p>
-          <p style={{ marginTop: 24 }}>
-            <Link className="btn btn-primary" href="/qualify">
-              {t("discovery.cta")}
-            </Link>
-          </p>
-        </div>
-      </section>
 
       <section className="section section--light faq-section" data-cine="rise">
         <div className="shell faq">
@@ -276,8 +243,8 @@ export default async function HomePage({
 
       <section className="section section--dark closing-section" data-cine="rise">
         <div className="shell">
-          <h2>{t("cta.title")}</h2>
-          <p className="lead">{t("cta.lead")}</p>
+          <h2>{t("home.closingTitle")}</h2>
+          <p className="lead">{t("home.closingLead")}</p>
           <div className="hero-actions">
             <Link className="btn btn-primary" href="/qualify">
               {t("cta.primary")}
