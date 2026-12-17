@@ -433,7 +433,7 @@
     "eyebrow": "Pratique",
     "title": "Systèmes, preuves de concept et marchés publics.",
     "lead": "FISAM TECH développe des systèmes d'exploitation, des preuves de concept et des systèmes pour les marchés publics.",
-    "limit": "Les clients publiés sont Prefeitura de Salvador, Comando da Marinha, Prefeitura Municipal de Divinópolis - MG, Hospital Universitário de São Carlos, Conselho de Arquitetura e Urbanismo do Brasil (CAU/BR) et 637 Tennis Club.",
+    "limit": "Les clients publiés sont Prefeitura de Salvador, Comando da Marinha, Prefeitura Municipal de Divinópolis - MG, Hospital Universitário de São Carlos, Conselho de Arquitetura e Urbanismo do Brasil (CAU/BR), Ideal Farma Manipulação et 637 Tennis Club.",
     "practiceTitle": "Les trois axes",
     "practiceLead": "Marchés publics, preuve de concept et développement de systèmes. Chaque axe ouvre sa propre page.",
     "practices": {
@@ -496,6 +496,9 @@
     },
     "openPractice": "Ouvrir la page",
     "complianceLink": "Programme d'intégrité",
+    "idealfarma": {
+      "type": "Client"
+    },
     "caubr": {
       "type": "Client"
     },
@@ -1006,7 +1009,7 @@
       },
       {
         "q": "Quels clients FISAM TECH a-t-elle servis ?",
-        "a": "Les clients publiés par FISAM TECH sont la mairie de Salvador, le Commandement de la Marine brésilienne, la mairie de Divinópolis (Minas Gerais), l'Hôpital universitaire de São Carlos, le Conseil d'architecture et d'urbanisme du Brésil (CAU/BR) et le 637 Tennis Club. La page des réalisations liste aussi les produits propres et les démonstrations publiques. Les banques du parcours du fondateur sont son expérience, pas des clients."
+        "a": "Les clients publiés par FISAM TECH sont la mairie de Salvador, le Commandement de la Marine brésilienne, la mairie de Divinópolis (Minas Gerais), l'Hôpital universitaire de São Carlos, le Conseil d'architecture et d'urbanisme du Brésil (CAU/BR), la pharmacie de préparations Ideal Farma Manipulação (Embu-Guaçu, São Paulo) et le 637 Tennis Club. La page des réalisations liste aussi les produits propres et les démonstrations publiques. Les banques du parcours du fondateur sont son expérience, pas des clients."
       },
       {
         "q": "FISAM TECH peut-elle faire évoluer un MVP créé avec un outil d'IA ?",

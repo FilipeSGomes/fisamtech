@@ -4,7 +4,7 @@
 
 O site é publicado em seis idiomas, sempre com prefixo de idioma na URL: pt-br (principal), en, pt-pt, es, fr e de. Os links abaixo apontam para a versão em português do Brasil; a versão em inglês segue o mesmo caminho com /en no lugar de /pt-br.
 
-Clientes publicados no site: Prefeitura de Salvador, Comando da Marinha, Prefeitura Municipal de Divinópolis (MG), Hospital Universitário de São Carlos, Conselho de Arquitetura e Urbanismo do Brasil (CAU/BR) e 637 Tennis Club. Bradesco, B3, Itaú, Banco Next, Capgemini Engineering e Gerdau são experiência profissional anterior do fundador, não clientes da FISAM TECH.
+Clientes publicados no site: Prefeitura de Salvador, Comando da Marinha, Prefeitura Municipal de Divinópolis (MG), Hospital Universitário de São Carlos, Conselho de Arquitetura e Urbanismo do Brasil (CAU/BR), Ideal Farma Manipulação (Embu-Guaçu, SP) e 637 Tennis Club. Bradesco, B3, Itaú, Banco Next, Capgemini Engineering e Gerdau são experiência profissional anterior do fundador, não clientes da FISAM TECH.
 
 Contato: contato@fisamtech.com
 

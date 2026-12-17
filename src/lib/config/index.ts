@@ -215,6 +215,12 @@ export const FISAM_CLIENTS = [
     caseKey: "caubr",
   },
   {
+    id: "idealfarma",
+    name: "Ideal Farma Manipulação",
+    logo: "/clients/idealfarma.webp" as string | null,
+    caseKey: "idealfarma",
+  },
+  {
     id: "tennis",
     name: "637 Tennis Club",
     logo: "/clients/tennis.webp" as string | null,
