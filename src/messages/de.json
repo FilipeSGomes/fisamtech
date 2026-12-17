@@ -432,7 +432,7 @@
     "eyebrow": "Tätigkeit",
     "title": "Systeme, Proofs of Concept und öffentliche Ausschreibungen.",
     "lead": "FISAM TECH entwickelt betriebliche Systeme, Proofs of Concept und Systeme für öffentliche Ausschreibungen.",
-    "limit": "Die veröffentlichten Kunden sind Prefeitura de Salvador, Comando da Marinha, Prefeitura Municipal de Divinópolis - MG, Hospital Universitário de São Carlos und 637 Tennis Club.",
+    "limit": "Die veröffentlichten Kunden sind Prefeitura de Salvador, Comando da Marinha, Prefeitura Municipal de Divinópolis - MG, Hospital Universitário de São Carlos, Conselho de Arquitetura e Urbanismo do Brasil (CAU/BR) und 637 Tennis Club.",
     "practiceTitle": "Die drei Linien",
     "practiceLead": "Öffentliche Ausschreibungen, Proof of Concept und Systementwicklung. Jede Linie öffnet die eigene Seite.",
     "practices": {
@@ -502,7 +502,10 @@
       "body": "FISAM Quote ist ein Produkt des Unternehmens für Angebote im Außendienst. Die Adresse steht in der Liste oben."
     },
     "openPractice": "Seite öffnen",
-    "complianceLink": "Integritätsprogramm"
+    "complianceLink": "Integritätsprogramm",
+    "caubr": {
+      "type": "Kunde"
+    }
   },
   "partners": {
     "eyebrow": "Ein anderes Thema",
@@ -1007,7 +1010,7 @@
       },
       {
         "q": "Für welche Kunden hat FISAM TECH gearbeitet?",
-        "a": "Die veröffentlichten Kunden von FISAM TECH sind die Stadt Salvador, das Kommando der brasilianischen Marine, die Stadt Divinópolis (Minas Gerais), das Universitätsklinikum São Carlos und der 637 Tennis Club. Die Referenzseite nennt außerdem eigene Produkte und öffentliche Demos. Banken und Firmen aus dem Werdegang des Gründers sind seine Erfahrung, keine Kunden."
+        "a": "Die veröffentlichten Kunden von FISAM TECH sind die Stadt Salvador, das Kommando der brasilianischen Marine, die Stadt Divinópolis (Minas Gerais), das Universitätsklinikum São Carlos, der Rat für Architektur und Städtebau Brasiliens (CAU/BR) und der 637 Tennis Club. Die Referenzseite nennt außerdem eigene Produkte und öffentliche Demos. Banken und Firmen aus dem Werdegang des Gründers sind seine Erfahrung, keine Kunden."
       },
       {
         "q": "Kann FISAM TECH ein mit einem KI-Werkzeug erstelltes MVP weiterentwickeln?",

@@ -432,7 +432,7 @@
     "eyebrow": "Atuação",
     "title": "Sistemas, provas de conceito e licitações públicas.",
     "lead": "A FISAM TECH desenvolve sistemas de operação, provas de conceito e sistemas para licitações públicas.",
-    "limit": "Os clientes publicados são Prefeitura de Salvador, Comando da Marinha, Prefeitura Municipal de Divinópolis - MG, Hospital Universitário de São Carlos e 637 Tennis Club.",
+    "limit": "Os clientes publicados são Prefeitura de Salvador, Comando da Marinha, Prefeitura Municipal de Divinópolis - MG, Hospital Universitário de São Carlos, Conselho de Arquitetura e Urbanismo do Brasil (CAU/BR) e 637 Tennis Club.",
     "practiceTitle": "As três frentes",
     "practiceLead": "Licitações públicas, prova de conceito e desenvolvimento de sistemas. Cada frente abre a própria página.",
     "practices": {
@@ -502,7 +502,10 @@
       "body": "FISAM Quote é um produto da própria empresa para cotação em campo. O endereço está na lista acima."
     },
     "openPractice": "Abrir a página",
-    "complianceLink": "Programa de integridade"
+    "complianceLink": "Programa de integridade",
+    "caubr": {
+      "type": "Cliente"
+    }
   },
   "partners": {
     "eyebrow": "Outro assunto",
@@ -1007,7 +1010,7 @@
       },
       {
         "q": "Que clientes a FISAM TECH já teve?",
-        "a": "Os clientes publicados pela FISAM TECH são a Prefeitura de Salvador, o Comando da Marinha do Brasil, a Prefeitura Municipal de Divinópolis (MG), o Hospital Universitário de São Carlos e o 637 Tennis Club. A página de casos lista também produtos próprios e demonstrações públicas. Os bancos e empresas do percurso do fundador são experiência dele, não clientes."
+        "a": "Os clientes publicados pela FISAM TECH são a Prefeitura de Salvador, o Comando da Marinha do Brasil, a Prefeitura Municipal de Divinópolis (MG), o Hospital Universitário de São Carlos, o Conselho de Arquitetura e Urbanismo do Brasil (CAU/BR) e o 637 Tennis Club. A página de casos lista também produtos próprios e demonstrações públicas. Os bancos e empresas do percurso do fundador são experiência dele, não clientes."
       },
       {
         "q": "A FISAM TECH consegue evoluir um MVP criado com uma ferramenta de IA?",

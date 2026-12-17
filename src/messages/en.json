@@ -432,7 +432,7 @@
     "eyebrow": "Practice",
     "title": "Systems, proofs of concept, and public procurement.",
     "lead": "FISAM TECH builds operational systems, proofs of concept, and systems for public procurement.",
-    "limit": "The published clients are Prefeitura de Salvador, Comando da Marinha, Prefeitura Municipal de Divinópolis - MG, Hospital Universitário de São Carlos, and 637 Tennis Club.",
+    "limit": "The published clients are Prefeitura de Salvador, Comando da Marinha, Prefeitura Municipal de Divinópolis - MG, Hospital Universitário de São Carlos, Conselho de Arquitetura e Urbanismo do Brasil (CAU/BR), and 637 Tennis Club.",
     "practiceTitle": "The three practices",
     "practiceLead": "Public procurement, proof of concept, and systems development. Each practice opens its own page.",
     "practices": {
@@ -502,7 +502,10 @@
       "body": "FISAM Quote is a product of the company for field quotations. The address is in the list above."
     },
     "openPractice": "Open the page",
-    "complianceLink": "Integrity program"
+    "complianceLink": "Integrity program",
+    "caubr": {
+      "type": "Client"
+    }
   },
   "partners": {
     "eyebrow": "A different subject",
@@ -1007,7 +1010,7 @@
       },
       {
         "q": "Which clients has FISAM TECH worked with?",
-        "a": "FISAM TECH's published clients are the City of Salvador, the Brazilian Navy Command, the City of Divinópolis (Minas Gerais), the São Carlos University Hospital and 637 Tennis Club. The work page also lists the company's own products and public demos. Banks and companies from the founder's career are his experience, not company clients."
+        "a": "FISAM TECH's published clients are the City of Salvador, the Brazilian Navy Command, the City of Divinópolis (Minas Gerais), the São Carlos University Hospital, the Council of Architecture and Urbanism of Brazil (CAU/BR) and 637 Tennis Club. The work page also lists the company's own products and public demos. Banks and companies from the founder's career are his experience, not company clients."
       },
       {
         "q": "Can FISAM TECH evolve an MVP built with an AI tool?",

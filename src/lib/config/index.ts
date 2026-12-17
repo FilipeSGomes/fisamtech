@@ -183,31 +183,37 @@ export const FISAM_CLIENTS = [
   {
     id: "salvador",
     name: "Prefeitura de Salvador",
-    logo: null as string | null,
+    logo: "/clients/salvador.webp" as string | null,
     caseKey: "salvador",
   },
   {
     id: "marinha",
     name: "Comando da Marinha",
-    logo: null as string | null,
+    logo: "/clients/marinha.webp" as string | null,
     caseKey: "marinha",
   },
   {
     id: "divinopolis",
     name: "Prefeitura Municipal de Divinópolis - MG",
-    logo: null as string | null,
+    logo: "/clients/divinopolis.webp" as string | null,
     caseKey: "divinopolis",
   },
   {
     id: "saocarlos",
     name: "Hospital Universitário de São Carlos",
-    logo: null as string | null,
+    logo: "/clients/saocarlos.webp" as string | null,
     caseKey: "saocarlos",
+  },
+  {
+    id: "caubr",
+    name: "Conselho de Arquitetura e Urbanismo do Brasil (CAU/BR)",
+    logo: "/clients/caubr.webp" as string | null,
+    caseKey: "caubr",
   },
   {
     id: "tennis",
     name: "637 Tennis Club",
-    logo: null as string | null,
+    logo: "/clients/tennis.webp" as string | null,
     caseKey: "tennis",
   },
 ] as const;
