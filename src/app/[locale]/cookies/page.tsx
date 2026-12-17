@@ -12,8 +12,8 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "legal" });
-  return pageMetadata(locale, `${t("cookiesTitle")} | FISAM TECH`, t("cookiesLead"), "/cookies");
+  const t = await getTranslations({ locale, namespace: "seo" });
+  return pageMetadata(locale, t("cookies.title"), t("cookies.description"), "/cookies");
 }
 
 export default async function CookiesPage({

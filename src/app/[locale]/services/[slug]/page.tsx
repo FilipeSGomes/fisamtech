@@ -41,11 +41,11 @@ export async function generateMetadata({
   const { locale, slug } = await params;
   if (!SLUGS.includes(slug as (typeof SLUGS)[number])) return {};
   const key = SLUG_TO_KEY[slug as (typeof SLUGS)[number]];
-  const t = await getTranslations({ locale, namespace: "services" });
+  const t = await getTranslations({ locale, namespace: "seo" });
   return pageMetadata(
     locale,
-    `${t(`${key}.title`)} | FISAM TECH`,
-    t(`${key}.page.problem`),
+    t(`services.${key}.title`),
+    t(`services.${key}.description`),
     `/services/${slug}`
   );
 }

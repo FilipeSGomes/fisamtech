@@ -916,5 +916,84 @@
       "resolved": "solution delivered; closure pending authorization",
       "closed": "closed only after requester authorization"
     }
+  },
+  "seo": {
+    "home": {
+      "title": "Software engineering for systems in use | FISAM TECH",
+      "description": "Architecture, backend, systems integration and modernization for companies with a system in operation. Free technical conversation with founder Filipe Gomes."
+    },
+    "cases": {
+      "title": "Work: systems, POCs and public procurement | FISAM TECH",
+      "description": "FISAM TECH's published clients, such as the City of Salvador and the Brazilian Navy Command, plus in-house products and public procurement system demos."
+    },
+    "qualify": {
+      "title": "Book a free technical conversation | FISAM TECH",
+      "description": "Book a free technical conversation with Filipe Godinho Gomes, founder of FISAM TECH. Describe the system and the problem in the form; the calendar opens next."
+    },
+    "parceiros": {
+      "title": "Submit a product idea for review | FISAM TECH",
+      "description": "Submit a product idea for FISAM TECH to review. The form records your name, idea, problem and stage, then opens WhatsApp with the same content you submitted."
+    },
+    "privacy": {
+      "title": "Privacy policy and LGPD | FISAM TECH",
+      "description": "FISAM TECH TECNOLOGIA LTDA privacy policy under Brazil's data protection law (LGPD, Law 13,709/2018): data processed, legal bases, retention and your rights."
+    },
+    "terms": {
+      "title": "Website terms and technical conversation | FISAM TECH",
+      "description": "Terms of use for the FISAM TECH website and the technical conversation: parties, payment and scheduling, cancellation, intellectual property and liability."
+    },
+    "cookies": {
+      "title": "Cookie policy | FISAM TECH",
+      "description": "FISAM TECH cookie policy: the site sets only three necessary cookies (NEXT_LOCALE, CURRENCY and COUNTRY) for language, currency and country. No analytics."
+    },
+    "compliance": {
+      "title": "Compliance and integrity program | FISAM TECH",
+      "description": "FISAM TECH integrity program: code of ethics, anti-corruption (Law 12,846/2013), public procurement (Law 14,133/2021), privacy and a whistleblowing channel."
+    },
+    "denuncia": {
+      "title": "Whistleblowing channel, optional identity | FISAM TECH",
+      "description": "Report corruption, fraud, harassment or conflicts of interest involving FISAM TECH. Optional identity, a protocol number and receipt notice in 5 business days."
+    },
+    "chamados": {
+      "title": "Support center and help desk tickets | FISAM TECH",
+      "description": "Open and track FISAM TECH technical support tickets 24 hours a day, 7 days a week. Every ticket gets a unique number in the FT-YEAR-XXXXXX format for follow-up."
+    },
+    "services": {
+      "architecture": {
+        "title": "Software architecture for live systems | FISAM TECH",
+        "description": "Software architecture and engineering for systems that already have users, data and routines: a review of the current structure, risks, what stays, next steps."
+      },
+      "backend": {
+        "title": "Backend development and APIs | FISAM TECH",
+        "description": "Backend development of services and APIs for systems in operation, with error handling, complete data and a traceable flow. Starts with a technical call."
+      },
+      "integrations": {
+        "title": "Systems integration, ERP and APIs | FISAM TECH",
+        "description": "Systems integration across ERP, banks, APIs and spreadsheets, with error handling and visibility of where a flow stopped, plus a map of failure points."
+      },
+      "legacy": {
+        "title": "Legacy system modernization | FISAM TECH",
+        "description": "Legacy application modernization without stopping operations: a plan defines what stays live and what changes at each stage. Starts with a technical call."
+      },
+      "genai": {
+        "title": "Evolving MVPs and AI-built products | FISAM TECH",
+        "description": "Turning MVPs and products built with AI tools into customer-grade systems: a review of what exists, what is kept and what has to be rebuilt before real use."
+      },
+      "procurement": {
+        "title": "Public procurement systems | FISAM TECH",
+        "description": "Software development for public procurement: case registration, workflow, document storage and integration with what the agency or company already runs today."
+      },
+      "poc": {
+        "title": "Proof of concept (POC) development | FISAM TECH",
+        "description": "A short-scope proof of concept (POC) to test a technical decision before the full system, with the path to the complete system once the proof holds up in use."
+      },
+      "systems": {
+        "title": "Custom software development | FISAM TECH",
+        "description": "Custom software development covering architecture, backend, data and integration for a company's operations, including systems that start from an AI-built MVP."
+      }
+    },
+    "book": {
+      "title": "Schedule your technical conversation | FISAM TECH"
+    }
   }
 }

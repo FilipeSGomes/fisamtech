@@ -32,8 +32,8 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "meta" });
-  return pageMetadata(locale, t("title"), t("description"), "/");
+  const t = await getTranslations({ locale, namespace: "seo" });
+  return pageMetadata(locale, t("home.title"), t("home.description"), "/");
 }
 
 export default async function HomePage({

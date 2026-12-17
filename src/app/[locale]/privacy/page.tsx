@@ -12,8 +12,8 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "legal" });
-  return pageMetadata(locale, `${t("privacyTitle")} | FISAM TECH`, t("privacyLead"), "/privacy");
+  const t = await getTranslations({ locale, namespace: "seo" });
+  return pageMetadata(locale, t("privacy.title"), t("privacy.description"), "/privacy");
 }
 
 export default async function PrivacyPage({

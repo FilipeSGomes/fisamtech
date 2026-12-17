@@ -12,8 +12,8 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "qualification" });
-  return pageMetadata(locale, `${t("metaTitle")} | FISAM TECH`, t("metaDescription"), "/qualify");
+  const t = await getTranslations({ locale, namespace: "seo" });
+  return pageMetadata(locale, t("qualify.title"), t("qualify.description"), "/qualify");
 }
 
 export default async function QualifyPage({
