@@ -460,10 +460,6 @@
         "label": "Public procurement · published project",
         "description": "Public frontend for PGDF's fee and benefits control system. The published version is a bootstrap and does not represent an operation with real data."
       },
-      "time": {
-        "label": "Public procurement · demo",
-        "description": "Work schedules, time entries, and an evidence trail for teams. Synthetic data; no backend or synchronization."
-      },
       "library": {
         "label": "Public procurement · demo",
         "description": "Library catalog, collection, and circulation. Uses synthetic data stored locally in the browser."
@@ -505,6 +501,9 @@
     "complianceLink": "Integrity program",
     "caubr": {
       "type": "Client"
+    },
+    "productTaglines": {
+      "time": "Time and attendance solution"
     }
   },
   "partners": {

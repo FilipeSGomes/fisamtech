@@ -12,6 +12,7 @@ Contato: contato@fisamtech.com
 
 - [Página inicial](https://www.fisamtech.com/pt-br): o que a empresa faz, para quem, como o trabalho começa e quem conduz.
 - [Cases e atuação](https://www.fisamtech.com/pt-br/cases): clientes publicados, produtos próprios e demonstrações públicas.
+- [FISAM Time](https://time.fisamtech.com): produto próprio, solução de controle de ponto (ponto eletrônico pelo celular).
 - [Agendar conversa técnica](https://www.fisamtech.com/pt-br/qualify): formulário que abre a agenda da conversa técnica gratuita.
 - [Perguntas frequentes](https://www.fisamtech.com/pt-br/faq): conversa técnica, serviços, clientes publicados, MVPs criados com IA, licitações e suporte.
 

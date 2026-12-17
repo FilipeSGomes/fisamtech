@@ -107,6 +107,9 @@ export default async function CasesPage({
               {PRODUCTS.map((product) => (
                 <article key={product.name} className="card cases-product-card">
                   <h3>{product.name}</h3>
+                  {product.taglineKey ? (
+                    <p>{t(`productTaglines.${product.taglineKey}`)}</p>
+                  ) : null}
                   <a href={product.url} target="_blank" rel="noreferrer">
                     {product.url.replace("https://", "")}
                   </a>

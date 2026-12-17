@@ -460,10 +460,6 @@
         "label": "Marchés publics · projet publié",
         "description": "Interface publique du système de gestion des honoraires et avantages de la PGDF. La version publiée est un bootstrap et ne représente pas une activité avec des données réelles."
       },
-      "time": {
-        "label": "Marchés publics · démo",
-        "description": "Horaires de travail, pointages et suivi des preuves pour les équipes. Données synthétiques, sans backend ni synchronisation."
-      },
       "library": {
         "label": "Marchés publics · démo",
         "description": "Catalogue, collections et circulation d'une bibliothèque. Données synthétiques stockées dans le navigateur."
@@ -505,6 +501,9 @@
     "complianceLink": "Programme d'intégrité",
     "caubr": {
       "type": "Client"
+    },
+    "productTaglines": {
+      "time": "Solution de gestion des temps et pointage"
     }
   },
   "partners": {

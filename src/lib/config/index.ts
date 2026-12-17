@@ -136,13 +136,19 @@ export function formatBudgetRangeLabel(
   return `${fmt.format(range.min)} – ${fmt.format(range.max)}`;
 }
 
-export const PRODUCTS = [
+/** Own products. `taglineKey` points to `cases.productTaglines.<key>`. */
+export const PRODUCTS: readonly {
+  name: string;
+  url: string;
+  taglineKey?: string;
+}[] = [
+  { name: "FISAM Time", url: "https://time.fisamtech.com", taglineKey: "time" },
   { name: "FISAM Quote", url: "https://quote.fisamtech.com" },
   { name: "Kontrolla", url: "https://kontrolla.app" },
   { name: "FinTrack", url: "https://fintrack.fisamtech.com" },
   { name: "FISAM Tour", url: "https://fisamtour.com" },
   { name: "Ponto", url: "https://ponto.fisamtour.com" },
-] as const;
+];
 
 /** Public demonstrations with verified published URLs. */
 export const PUBLIC_DEMOS = [
@@ -151,7 +157,6 @@ export const PUBLIC_DEMOS = [
     name: "Controle de Honorários e Benefícios",
     url: "https://frontend-one-gold-63.vercel.app/",
   },
-  { key: "time", name: "FISAM Time", url: "https://time.fisamtech.com/" },
   {
     key: "library",
     name: "FISAM Biblioteca",

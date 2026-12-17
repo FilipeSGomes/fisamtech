@@ -460,10 +460,6 @@
         "label": "Licitaciones · proyecto publicado",
         "description": "Frontend público del sistema de control de honorarios y beneficios de PGDF. La versión publicada es un bootstrap y no representa una operación con datos reales."
       },
-      "time": {
-        "label": "Licitaciones · demo",
-        "description": "Jornada, registros de entrada y rastro de evidencias para equipos. Datos sintéticos, sin backend ni sincronización."
-      },
       "library": {
         "label": "Licitaciones · demo",
         "description": "Catálogo, colección y circulación de biblioteca. Usa datos sintéticos guardados localmente en el navegador."
@@ -505,6 +501,9 @@
     "complianceLink": "Programa de integridad",
     "caubr": {
       "type": "Cliente"
+    },
+    "productTaglines": {
+      "time": "Solución de control de asistencia"
     }
   },
   "partners": {
