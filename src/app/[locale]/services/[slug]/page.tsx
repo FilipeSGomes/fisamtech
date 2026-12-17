@@ -62,6 +62,7 @@ export default async function ServicePage({
   if (!SLUGS.includes(slug as (typeof SLUGS)[number])) notFound();
   setRequestLocale(locale);
   const t = await getTranslations("services");
+  const tFaq = await getTranslations("faqPage");
   const key = SLUG_TO_KEY[slug as (typeof SLUGS)[number]];
 
   return (
@@ -93,6 +94,19 @@ export default async function ServicePage({
             {slug === "public-procurement" ? (
               <LegalSources keys={["procurement"]} />
             ) : null}
+            <nav className="legal-sources related-services" aria-labelledby="related-services-title">
+              <h2 id="related-services-title">{t("relatedTitle")}</h2>
+              <ul>
+                {SLUGS.filter((other) => other !== slug).map((other) => (
+                  <li key={other}>
+                    <Link href={`/services/${other}`}>{t(`${SLUG_TO_KEY[other]}.title`)}</Link>
+                  </li>
+                ))}
+                <li>
+                  <Link href="/faq">{tFaq("title")}</Link>
+                </li>
+              </ul>
+            </nav>
           </div>
         </section>
         <JsonLd

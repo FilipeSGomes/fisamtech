@@ -61,7 +61,10 @@ export default async function CasesPage({
                   <h3>{t(`practices.${item.key}.title`)}</h3>
                   <p>{t(`practices.${item.key}.body`)}</p>
                   <p className="practice-links">
-                    <Link href={item.href}>{t("openPractice")}</Link>
+                    <Link href={item.href}>
+                      {t("openPractice")}
+                      <span className="visually-hidden">: {t(`practices.${item.key}.title`)}</span>
+                    </Link>
                     {item.key === "bids" ? (
                       <Link href="/compliance">{t("complianceLink")}</Link>
                     ) : null}

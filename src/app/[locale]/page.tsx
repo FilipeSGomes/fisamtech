@@ -144,6 +144,7 @@ export default async function HomePage({
                 <p style={{ marginTop: 8 }}>{t(`services.${k}.body`)}</p>
                 <Link href={`/services/${t(`services.${k}.slug`)}`}>
                   {t("common.learnMore")}
+                  <span className="visually-hidden">: {t(`services.${k}.title`)}</span>
                 </Link>
               </article>
             ))}
@@ -156,6 +157,7 @@ export default async function HomePage({
                 <p style={{ marginTop: 8 }}>{t(`services.${k}.body`)}</p>
                 <Link href={`/services/${t(`services.${k}.slug`)}`}>
                   {t("common.learnMore")}
+                  <span className="visually-hidden">: {t(`services.${k}.title`)}</span>
                 </Link>
               </article>
             ))}
@@ -174,7 +176,10 @@ export default async function HomePage({
                 <span className="card-index">0{index + 1}</span>
                 <h3>{t(`cases.practices.${item.key}.title`)}</h3>
                 <p style={{ marginTop: 8 }}>{t(`cases.practices.${item.key}.body`)}</p>
-                <Link href={item.href}>{t("common.learnMore")}</Link>
+                <Link href={item.href}>
+                  {t("common.learnMore")}
+                  <span className="visually-hidden">: {t(`cases.practices.${item.key}.title`)}</span>
+                </Link>
               </article>
             ))}
           </div>
