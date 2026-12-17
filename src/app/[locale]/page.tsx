@@ -188,7 +188,7 @@ export default async function HomePage({
                         : "home-client-logo home-client-logo--empty"
                     }
                   >
-                    {client.logo ? <img src={client.logo} alt="" /> : null}
+                    {client.logo ? <img src={client.logo} alt={client.name} /> : null}
                   </div>
                   <h3>{client.name}</h3>
                   <p className="muted" style={{ marginTop: 6 }}>

@@ -19,7 +19,7 @@ export async function SiteFooter({ locale }: { locale: string }) {
           <p>{CONTACT.legalName}</p>
           <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
         </div>
-        <div>
+        <nav aria-label={t("company")}>
           <h3>{t("company")}</h3>
           <Link href="/cases">{t("work")}</Link>
           <Link href="/services/public-procurement">{t("procurement")}</Link>
@@ -29,8 +29,8 @@ export async function SiteFooter({ locale }: { locale: string }) {
           <Link href={locale === "pt-br" ? "/parceiros" : "/partners"}>
             {t("partners")}
           </Link>
-        </div>
-        <div>
+        </nav>
+        <nav aria-label={t("legal")}>
           <h3>{t("legal")}</h3>
           <Link href="/privacy">{t("privacy")}</Link>
           <Link href="/terms">{t("terms")}</Link>
@@ -38,7 +38,7 @@ export async function SiteFooter({ locale }: { locale: string }) {
           <Link href="/compliance">{t("compliance")}</Link>
           <Link href="/chamados">{t("supportTickets")}</Link>
           <Link href="/denuncia">{t("whistleblowing")}</Link>
-        </div>
+        </nav>
         <div>
           <h3>{t("contact")}</h3>
           <p>

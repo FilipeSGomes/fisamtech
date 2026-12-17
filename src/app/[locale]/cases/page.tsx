@@ -85,7 +85,7 @@ export default async function CasesPage({
                         : "home-client-logo home-client-logo--empty"
                     }
                   >
-                    {client.logo ? <img src={client.logo} alt="" /> : null}
+                    {client.logo ? <img src={client.logo} alt={client.name} /> : null}
                   </div>
                   <p className="muted">{t(`${client.key}.type`)}</p>
                   <h3>{client.name}</h3>
