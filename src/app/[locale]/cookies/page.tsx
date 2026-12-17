@@ -29,6 +29,7 @@ export default async function CookiesPage({
 
   return (
     <InstitutionalShell
+      breadcrumb={{ locale, path: "/cookies" }}
       prose
       eyebrow={t("eyebrow")}
       title={t("cookiesTitle")}

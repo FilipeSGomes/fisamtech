@@ -33,7 +33,13 @@ export default async function ChamadosPage({
   const t = await getTranslations("supportTickets");
 
   return (
-    <InstitutionalShell prose eyebrow={t("eyebrow")} title={t("title")} lead={t("lead")}>
+    <InstitutionalShell
+      breadcrumb={{ locale, path: "/chamados" }}
+      prose
+      eyebrow={t("eyebrow")}
+      title={t("title")}
+      lead={t("lead")}
+    >
       <div className="support-info-grid">
         <p>{t("availability")}</p>
         <ul className="support-channel-list">

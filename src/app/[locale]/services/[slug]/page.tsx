@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { InstitutionalShell } from "@/components/layout/InstitutionalShell";
 import { Link } from "@/i18n/routing";
 import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { serviceLd } from "@/lib/structured-data";
 
 const SLUGS = [
   "systems-architecture",
@@ -63,6 +65,7 @@ export default async function ServicePage({
 
   return (
     <InstitutionalShell
+      breadcrumb={{ locale, path: `/services/${slug}` }}
       bleed
       eyebrow={t("eyebrow")}
       title={t(`${key}.title`)}
@@ -88,21 +91,13 @@ export default async function ServicePage({
             ) : null}
           </div>
         </section>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Service",
-              name: t(`${key}.title`),
-              description: t(`${key}.page.problem`),
-              provider: {
-                "@type": "Organization",
-                name: "FISAM TECH TECNOLOGIA LTDA",
-                url: "https://www.fisamtech.com",
-              },
-            }),
-          }}
+        <JsonLd
+          data={serviceLd(
+            locale,
+            `/services/${slug}`,
+            t(`${key}.title`),
+            t(`${key}.page.problem`)
+          )}
         />
       </div>
     </InstitutionalShell>

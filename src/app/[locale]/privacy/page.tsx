@@ -28,6 +28,7 @@ export default async function PrivacyPage({
 
   return (
     <InstitutionalShell
+      breadcrumb={{ locale, path: "/privacy" }}
       prose
       eyebrow={t("eyebrow")}
       title={t("privacyTitle")}

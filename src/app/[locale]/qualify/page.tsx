@@ -27,6 +27,7 @@ export default async function QualifyPage({
 
   return (
     <InstitutionalShell
+      breadcrumb={{ locale, path: "/qualify" }}
       bleed
       eyebrow={t("eyebrow")}
       title={t("title")}

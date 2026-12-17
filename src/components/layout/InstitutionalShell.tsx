@@ -1,4 +1,6 @@
 import { Link } from "@/i18n/routing";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbLd } from "@/lib/structured-data";
 
 type Cta = { href: "/qualify"; label: string };
 
@@ -14,6 +16,7 @@ export function InstitutionalShell({
   children,
   prose = false,
   bleed = false,
+  breadcrumb,
 }: {
   eyebrow: string;
   title: string;
@@ -22,6 +25,12 @@ export function InstitutionalShell({
   children?: React.ReactNode;
   prose?: boolean;
   bleed?: boolean;
+  /** Emits BreadcrumbList JSON-LD (Home → … → this page). */
+  breadcrumb?: {
+    locale: string;
+    path: string;
+    parents?: { name: string; path: string }[];
+  };
 }) {
   return (
     <div className="institutional-page">
@@ -47,6 +56,14 @@ export function InstitutionalShell({
             <div className={prose ? "shell legal-prose" : "shell"}>{children}</div>
           </section>
         )
+      ) : null}
+      {breadcrumb ? (
+        <JsonLd
+          data={breadcrumbLd(breadcrumb.locale, [
+            ...(breadcrumb.parents ?? []),
+            { name: title, path: breadcrumb.path },
+          ])}
+        />
       ) : null}
     </div>
   );

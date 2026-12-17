@@ -34,7 +34,13 @@ export default async function DenunciaPage({
   const t = await getTranslations("whistleblowing");
 
   return (
-    <InstitutionalShell prose eyebrow={t("eyebrow")} title={t("title")} lead={t("lead")}>
+    <InstitutionalShell
+      breadcrumb={{ locale, path: "/denuncia" }}
+      prose
+      eyebrow={t("eyebrow")}
+      title={t("title")}
+      lead={t("lead")}
+    >
       <ol className="institutional-steps">
         {STEPS.map(([key, titleKey, bodyKey], index) => (
           <li key={key}>

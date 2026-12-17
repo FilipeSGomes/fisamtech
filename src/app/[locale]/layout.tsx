@@ -7,6 +7,8 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { CookieBanner } from "@/components/layout/CookieBanner";
 import { AnalyticsListener } from "@/components/layout/AnalyticsListener";
 import { GeoSuggestionBanner } from "@/components/layout/GeoSuggestionBanner";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { organizationLd, websiteLd } from "@/lib/structured-data";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -24,6 +26,7 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
   const messages = await getMessages();
   const tNav = await getTranslations("nav");
+  const tSeo = await getTranslations("seo");
 
   return (
     <html lang={locale}>
@@ -42,6 +45,8 @@ export default async function LocaleLayout({
           </main>
           <SiteFooter locale={locale} />
           <AnalyticsListener />
+          <JsonLd data={organizationLd(tSeo("home.description"))} />
+          <JsonLd data={websiteLd(locale)} />
         </NextIntlClientProvider>
       </body>
     </html>

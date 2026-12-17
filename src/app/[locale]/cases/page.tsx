@@ -42,6 +42,7 @@ export default async function CasesPage({
 
   return (
     <InstitutionalShell
+      breadcrumb={{ locale, path: "/cases" }}
       bleed
       eyebrow={t("eyebrow")}
       title={t("title")}

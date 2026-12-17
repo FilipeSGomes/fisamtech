@@ -55,6 +55,7 @@ export default async function CompliancePage({
 
   return (
     <InstitutionalShell
+      breadcrumb={{ locale, path: "/compliance" }}
       prose
       eyebrow={t("eyebrow")}
       title={t("title")}

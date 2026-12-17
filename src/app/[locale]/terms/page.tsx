@@ -27,6 +27,7 @@ export default async function TermsPage({
 
   return (
     <InstitutionalShell
+      breadcrumb={{ locale, path: "/terms" }}
       prose
       eyebrow={t("eyebrow")}
       title={t("termsTitle")}

@@ -25,6 +25,7 @@ export default async function ParceirosPage({
 
   return (
     <InstitutionalShell
+      breadcrumb={{ locale, path: "/parceiros" }}
       eyebrow={t("eyebrow")}
       title={t("title")}
       lead={t("notTheService")}
