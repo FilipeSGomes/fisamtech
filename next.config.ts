@@ -14,6 +14,12 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // /partners was a duplicate of /parceiros (same content, both self-canonical).
+      {
+        source: "/:locale(en|pt-br|pt-pt|es|fr|de)/partners",
+        destination: "/:locale/parceiros",
+        permanent: true,
+      },
       {
         source: "/cases.html",
         destination: "/pt-br/cases",

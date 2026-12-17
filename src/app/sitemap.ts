@@ -10,7 +10,6 @@ const paths = [
   "/qualify",
   "/faq",
   "/parceiros",
-  "/partners",
   "/privacy",
   "/terms",
   "/cookies",

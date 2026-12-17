@@ -11,7 +11,9 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "checkout" });
-  return pageMetadata(locale, `${t("title")} | FISAM TECH`, t("metaDescription"), "/checkout");
+  return pageMetadata(locale, `${t("title")} | FISAM TECH`, t("metaDescription"), "/checkout", {
+    noindex: true,
+  });
 }
 
 export default async function CheckoutPage({

@@ -14,7 +14,8 @@ export async function generateMetadata({
     locale,
     "Validar assinatura | FISAM TECH",
     "Confira a autenticidade de documentos e propostas assinados eletronicamente pela FISAM TECH.",
-    "/validar-assinatura"
+    "/validar-assinatura",
+    { noindex: true }
   );
 }
 

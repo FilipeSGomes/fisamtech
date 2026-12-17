@@ -27,7 +27,7 @@ export async function SiteFooter({ locale }: { locale: string }) {
           <Link href="/services/systems-development">{t("systems")}</Link>
           <Link href="/qualify">{t("discovery")}</Link>
           <Link href="/faq">{t("faq")}</Link>
-          <Link href={locale === "pt-br" ? "/parceiros" : "/partners"}>
+          <Link href="/parceiros">
             {t("partners")}
           </Link>
         </nav>

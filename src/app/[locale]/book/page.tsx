@@ -1,5 +1,19 @@
 import { setRequestLocale, getTranslations } from "next-intl/server";
+import type { Metadata } from "next";
 import { verifyBookingToken, getCalendarUrl } from "@/lib/booking/token";
+import { pageMetadata } from "@/lib/seo";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale });
+  return pageMetadata(locale, t("seo.book.title"), t("book.lead"), "/book", {
+    noindex: true,
+  });
+}
 
 export default async function BookPage({
   params,
