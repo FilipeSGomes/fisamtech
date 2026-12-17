@@ -1,0 +1,42 @@
+# FISAM TECH
+
+> FISAM TECH (FISAM TECH TECNOLOGIA LTDA, CNPJ 59.897.573/0001-02) é uma empresa brasileira de engenharia de software, com sede no Estado de São Paulo. Atua em arquitetura, desenvolvimento backend, integração de sistemas, modernização de aplicações e evolução de MVPs, com foco em sistemas que já estão em operação. Três frentes abrem o trabalho: sistemas para licitações públicas, desenvolvimento de provas de conceito (POC) e desenvolvimento de sistemas. O fundador e responsável técnico é Filipe Godinho Gomes. O primeiro passo é uma conversa técnica, sem pagamento para marcar a agenda.
+
+O site é publicado em seis idiomas, sempre com prefixo de idioma na URL: pt-br (principal), en, pt-pt, es, fr e de. Os links abaixo apontam para a versão em português do Brasil; a versão em inglês segue o mesmo caminho com /en no lugar de /pt-br.
+
+Clientes publicados no site: Prefeitura de Salvador, Comando da Marinha, Prefeitura Municipal de Divinópolis (MG), Hospital Universitário de São Carlos e 637 Tennis Club. Bradesco, B3, Itaú, Banco Next, Capgemini Engineering e Gerdau são experiência profissional anterior do fundador, não clientes da FISAM TECH.
+
+Contato: contato@fisamtech.com
+
+## Páginas principais
+
+- [Página inicial](https://www.fisamtech.com/pt-br): o que a empresa faz, para quem, como o trabalho começa e quem conduz.
+- [Cases e atuação](https://www.fisamtech.com/pt-br/cases): clientes publicados, produtos próprios e demonstrações públicas.
+- [Agendar conversa técnica](https://www.fisamtech.com/pt-br/qualify): formulário que abre a agenda da conversa técnica gratuita.
+
+## Frentes de trabalho
+
+- [Sistemas para licitações públicas](https://www.fisamtech.com/pt-br/services/public-procurement): sistemas para o ciclo de uma licitação, com cadastro, fluxo, documento e integração.
+- [Desenvolvimento de POC](https://www.fisamtech.com/pt-br/services/proof-of-concept): prova de conceito curta para testar uma decisão técnica antes do sistema completo.
+- [Desenvolvimento de sistemas](https://www.fisamtech.com/pt-br/services/systems-development): arquitetura, backend, dados e integração para um sistema que a operação usa.
+
+## Disciplinas
+
+- [Arquitetura e engenharia de software](https://www.fisamtech.com/pt-br/services/systems-architecture)
+- [Desenvolvimento backend](https://www.fisamtech.com/pt-br/services/backend-engineering)
+- [Integração de sistemas](https://www.fisamtech.com/pt-br/services/critical-integrations)
+- [Modernização de aplicações](https://www.fisamtech.com/pt-br/services/legacy-modernization)
+- [Evolução de MVPs e produtos criados com IA](https://www.fisamtech.com/pt-br/services/genai-governance)
+
+## Institucional
+
+- [Programa de compliance e integridade](https://www.fisamtech.com/pt-br/compliance)
+- [Política de privacidade](https://www.fisamtech.com/pt-br/privacy)
+- [Termos de uso](https://www.fisamtech.com/pt-br/terms)
+- [Central de atendimento (chamados)](https://www.fisamtech.com/pt-br/chamados)
+- [Canal de denúncias](https://www.fisamtech.com/pt-br/denuncia)
+
+## Optional
+
+- [English version](https://www.fisamtech.com/en)
+- [Sitemap](https://www.fisamtech.com/sitemap.xml)
