@@ -31,6 +31,7 @@ export default async function ParceirosPage({
       cta={{ href: "/qualify", label: t("hireCta") }}
     >
       <p className="lead">{t("lead")}</p>
+      <h2 className="visually-hidden">{t("stepsTitle")}</h2>
       <div className="grid-3">
         {(["1", "2", "3"] as const).map((n) => (
           <article key={n} className="card">

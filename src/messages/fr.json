@@ -155,7 +155,7 @@
     "title": "Ce que fait FISAM TECH",
     "lead": "Trois axes ouvrent le travail : marchés publics, preuve de concept et développement de systèmes. Les disciplines qui portent ce travail suivent.",
     "pageLabels": {
-      "problem": "Problème",
+      "problem": "Le problème résolu",
       "audience": "Pour qui",
       "deliver": "Ce qui est inclus",
       "method": "Comment le travail se déroule",
@@ -553,7 +553,8 @@
     "stage": "Stade",
     "submit": "Envoyer et ouvrir WhatsApp",
     "disclaimer": "Les données restent dans le registre de contacts et dans le message qui s'ouvre. L'ingénierie suit par la conversation technique.",
-    "sent": "Les données ont été envoyées et WhatsApp a dû s'ouvrir avec elles."
+    "sent": "Les données ont été envoyées et WhatsApp a dû s'ouvrir avec elles.",
+    "stepsTitle": "Comment fonctionne l'envoi d'une idée"
   },
   "legal": {
     "privacyTitle": "Confidentialité",

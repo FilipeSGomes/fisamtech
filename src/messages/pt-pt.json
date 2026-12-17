@@ -155,7 +155,7 @@
     "title": "O que a FISAM TECH faz",
     "lead": "Três frentes abrem o trabalho: licitações públicas, prova de conceito e desenvolvimento de sistemas. As disciplinas que sustentam esse trabalho vêm a seguir.",
     "pageLabels": {
-      "problem": "Problema",
+      "problem": "O problema que resolve",
       "audience": "Para quem é",
       "deliver": "O que está incluído",
       "method": "Como o trabalho acontece",
@@ -553,7 +553,8 @@
     "stage": "Estágio",
     "submit": "Enviar e abrir o WhatsApp",
     "disclaimer": "Os dados ficam no registo de contactos e na mensagem que se abre. A engenharia segue pela conversa técnica.",
-    "sent": "Os dados foram enviados e o WhatsApp deve ter aberto com eles."
+    "sent": "Os dados foram enviados e o WhatsApp deve ter aberto com eles.",
+    "stepsTitle": "Como funciona o envio de uma ideia"
   },
   "legal": {
     "privacyTitle": "Privacidade",

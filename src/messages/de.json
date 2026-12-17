@@ -155,7 +155,7 @@
     "title": "Was FISAM TECH tut",
     "lead": "Drei Linien eröffnen die Arbeit: öffentliche Ausschreibungen, Proof of Concept und Systementwicklung. Die Disziplinen, die diese Arbeit tragen, folgen.",
     "pageLabels": {
-      "problem": "Problem",
+      "problem": "Welches Problem es löst",
       "audience": "Für wen",
       "deliver": "Was enthalten ist",
       "method": "Wie die Arbeit abläuft",
@@ -553,7 +553,8 @@
     "stage": "Stadium",
     "submit": "Senden und WhatsApp öffnen",
     "disclaimer": "Die Daten bleiben im Kontakteintrag und in der Nachricht, die sich öffnet. Die Ingenieurarbeit läuft über das technische Gespräch.",
-    "sent": "Die Daten wurden gesendet und WhatsApp sollte sich damit geöffnet haben."
+    "sent": "Die Daten wurden gesendet und WhatsApp sollte sich damit geöffnet haben.",
+    "stepsTitle": "So funktioniert das Einreichen einer Idee"
   },
   "legal": {
     "privacyTitle": "Datenschutz",

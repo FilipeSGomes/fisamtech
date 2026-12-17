@@ -155,7 +155,7 @@
     "title": "What FISAM TECH does",
     "lead": "Three practices open the work: public procurement, proof of concept, and systems development. The disciplines that support that work follow.",
     "pageLabels": {
-      "problem": "Problem",
+      "problem": "The problem it solves",
       "audience": "Who it is for",
       "deliver": "What is included",
       "method": "How the work happens",
@@ -553,7 +553,8 @@
     "stage": "Stage",
     "submit": "Send and open WhatsApp",
     "disclaimer": "The data stays in the contact record and in the message that opens. Engineering continues through the technical conversation.",
-    "sent": "The data was sent and WhatsApp should have opened with it."
+    "sent": "The data was sent and WhatsApp should have opened with it.",
+    "stepsTitle": "How submitting an idea works"
   },
   "legal": {
     "privacyTitle": "Privacy",

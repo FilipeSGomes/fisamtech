@@ -244,7 +244,7 @@ export default async function HomePage({
           </aside>
           <div>
             <p className="eyebrow">{t("credentials.eyebrow")}</p>
-            <h2>{t("credentials.title")}</h2>
+            <h2>{t("founder.title")}</h2>
             <p style={{ marginTop: 14 }}>{t("founder.body1")}</p>
             <p style={{ marginTop: 14 }}>{t("founder.body2")}</p>
             <p className="muted" style={{ marginTop: 16 }}>
