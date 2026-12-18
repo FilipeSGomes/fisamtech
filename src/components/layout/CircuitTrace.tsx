@@ -97,25 +97,36 @@ export function CircuitTrace() {
       if (!shell || sections.length === 0) return;
       const rel = (r: DOMRect) => ({ top: r.top - box.top, bottom: r.bottom - box.top });
 
-      const shellLeft = shell.getBoundingClientRect().left - box.left;
+      const shellBox = shell.getBoundingClientRect();
+      const shellLeft = shellBox.left - box.left;
+      const shellRight = shellBox.right - box.left;
       const gutterL = Math.max(8, shellLeft * 0.2);
       const gutterR = shellLeft - 20;
       const wide = gutterR - gutterL >= 40;
+      // Gutter positions are worked out for the left side and mirrored when
+      // the bundle runs down the right side.
       const xm = wide ? Math.round(gutterL + (gutterR - gutterL) * 0.3) : Math.max(8, Math.round(shellLeft * 0.45));
       const lane = wide ? Math.round(Math.min(gutterR, xm + 34)) : xm;
       const padX = Math.round(shellLeft - 14);
       const withStub = padX - xm >= 28;
       const spread = wide ? 6 : 3.5;
 
+      type Side = "L" | "R";
+      let side: Side = "L";
+      const mirror = (v: number, on: Side = side) => (on === "L" ? v : shellLeft + shellRight - v);
+
       const main: Pt[] = [];
       const spurs: { pts: Pt[]; at: Pt }[] = [];
-      const roots: { at: Pt; pad: Pt }[] = [];
-      let cx = xm;
+      const roots: { at: Pt; knee: Pt; pad: Pt }[] = [];
+      let lx = xm; // position in left-side terms
       let cy = 0;
-      const push = (x: number, y: number) => {
+      const put = (x: number, y: number) => {
         main.push([x, y]);
-        cx = x;
         cy = y;
+      };
+      const push = (v: number, y: number) => {
+        put(mirror(v), y);
+        lx = v;
       };
 
       // Down the gutter, breaking from lane to lane on long runs; always
@@ -125,14 +136,14 @@ export function CircuitTrace() {
         let step = 0;
         while (jog >= 14 && y - cy > 300) {
           const turn = cy + 120 + ((step * 53) % 90);
-          const other = cx === xm ? lane : xm;
-          push(cx, turn);
+          const other = lx === xm ? lane : xm;
+          push(lx, turn);
           push(other, turn + jog);
           step += 1;
         }
-        if (cx !== xm) {
+        if (lx !== xm) {
           if (y - cy >= jog) {
-            push(cx, y - jog);
+            push(lx, y - jog);
             push(xm, y);
             return;
           }
@@ -141,56 +152,105 @@ export function CircuitTrace() {
         if (y > cy) push(xm, y);
       };
 
-      sections.forEach((section, index) => {
+      // Out across the page and back to the same side.
+      const loop = (index: number, y1: number, y2: number) => {
+        const h = (y2 - y1) / 2;
+        const d = Math.min(BEND, h);
+        const reach = Math.round(Math.min(W - h - 64, Math.max(xm + 140, W * REACH[index % REACH.length])));
+        down(y1 - d);
+        push(xm + d, y1);
+        if (reach - xm > 280) {
+          // Step up and back down along the way.
+          const bx = Math.round(xm + (reach - xm) * 0.34);
+          push(bx, y1);
+          push(bx + 14, y1 - 14);
+          push(bx + 42, y1 - 14);
+          const top: Pt = [mirror(bx + 42), y1 - 14];
+          spurs.push({ pts: [top, [top[0], top[1] - 22]], at: top });
+          push(bx + 70, y1 - 14);
+          push(bx + 84, y1);
+        }
+        push(reach, y1);
+        push(reach + h, y1 + h);
+        const tip: Pt = [mirror(reach + h), y1 + h];
+        const tipEnd = mirror(Math.min(W - 10, reach + h + 40));
+        spurs.push({ pts: [tip, [tipEnd, tip[1]]], at: tip });
+        push(reach, y2);
+        push(xm + d, y2);
+        push(xm, y2 + d);
+      };
+
+      // Across the page to the other side, and stay there.
+      const transfer = (index: number, y1: number, y2: number) => {
+        const to: Side = side === "L" ? "R" : "L";
+        const d = Math.min(BEND, (y2 - y1) / 2);
+        down(y1 - d);
+        const xa = mirror(xm);
+        const xb = mirror(xm, to);
+        const dir = Math.sign(xb - xa);
+        const span = Math.abs(xb - xa);
+        const drop = y2 - y1;
+        put(xa + dir * d, y1);
+        if (span > 520) {
+          const bx = xa + dir * Math.round(span * 0.2);
+          put(bx, y1);
+          put(bx + dir * 14, y1 - 14);
+          const top: Pt = [bx + dir * 42, y1 - 14];
+          put(top[0], top[1]);
+          spurs.push({ pts: [top, [top[0], top[1] - 22]], at: top });
+          put(bx + dir * 70, y1 - 14);
+          put(bx + dir * 84, y1);
+        }
+        const knee = Math.round(xa + dir * span * (index % 2 ? 0.52 : 0.6));
+        put(knee, y1);
+        spurs.push({ pts: [[knee, y1], [knee + dir * 44, y1]], at: [knee, y1] });
+        put(knee + dir * drop, y2);
+        put(xb - dir * d, y2);
+        put(xb, y2 + d);
+        side = to;
+        lx = xm;
+      };
+
+      // Where the bundle can cross: the empty band above each heading.
+      const anchors = sections.map((section, index) => {
         const anchor = section.querySelector<HTMLElement>(".eyebrow, h1, h2");
-        if (!anchor) return;
+        if (!anchor) return null;
         const a = rel(anchor.getBoundingClientRect());
         const ay = Math.round(a.top + Math.min((a.bottom - a.top) / 2, 28));
-
-        if (index === 0) {
-          push(xm, Math.max(0, ay - 64));
-        } else {
-          // Cross the page through the empty band above this section's heading.
+        let band: [number, number] | null = null;
+        if (index > 0) {
           const prevShells = Array.from(sections[index - 1].querySelectorAll<HTMLElement>(":scope > .shell"));
           const prevBottom = prevShells.length
             ? Math.max(...prevShells.map((el) => rel(el.getBoundingClientRect()).bottom))
             : rel(sections[index - 1].getBoundingClientRect()).bottom - 40;
           const b0 = prevBottom + 22;
           const b1 = a.top - 26;
-          if (b1 - b0 >= 70 && W >= 320) {
-            const y1 = Math.round(b0 + (b1 - b0) * 0.28);
-            const y2 = Math.round(b0 + (b1 - b0) * 0.78);
-            const h = (y2 - y1) / 2;
-            const d = Math.min(BEND, h);
-            const reach = Math.round(
-              Math.min(W - h - 64, Math.max(xm + 140, W * REACH[index % REACH.length]))
-            );
-            down(y1 - d);
-            push(xm + d, y1);
-            if (reach - xm > 280) {
-              // Step up and back down along the way.
-              const bx = Math.round(xm + (reach - xm) * 0.34);
-              push(bx, y1);
-              push(bx + 14, y1 - 14);
-              const top: Pt = [bx + 42, y1 - 14];
-              push(top[0], top[1]);
-              spurs.push({ pts: [top, [top[0], top[1] - 22]], at: top });
-              push(bx + 70, y1 - 14);
-              push(bx + 84, y1);
-            }
-            push(reach, y1);
-            push(reach + h, y1 + h);
-            const tip: Pt = [reach + h, y1 + h];
-            spurs.push({ pts: [tip, [Math.min(W - 10, tip[0] + 40), tip[1]]], at: tip });
-            push(reach, y2);
-            push(xm + d, y2);
-            push(xm, y2 + d);
-          }
+          if (b1 - b0 >= 70 && W >= 320) band = [Math.round(b0 + (b1 - b0) * 0.28), Math.round(b0 + (b1 - b0) * 0.78)];
+        }
+        return { ay, band };
+      });
+      const crossings = anchors.filter((a) => a?.band).length;
+
+      // Path across the page: out and back, over to the right, out and back
+      // from there, over again… and always closing on the left side.
+      let crossing = 0;
+      anchors.forEach((anchor, index) => {
+        if (!anchor) return;
+        if (main.length === 0) {
+          push(xm, Math.max(0, anchor.ay - 64));
+        } else if (anchor.band) {
+          crossing += 1;
+          const [y1, y2] = anchor.band;
+          const last = crossing === crossings;
+          if (last ? side === "R" : crossing % 2 === 0) transfer(index, y1, y2);
+          else loop(index, y1, y2);
         }
 
-        const rootY = ay - (withStub ? BEND : 0);
+        const rootY = anchor.ay - (withStub ? BEND : 0);
         down(rootY);
-        roots.push({ at: [xm, rootY], pad: withStub ? [padX, ay] : [xm, ay] });
+        const at: Pt = [mirror(xm), rootY];
+        const pad: Pt = withStub ? [mirror(padX), anchor.ay] : [mirror(xm), anchor.ay];
+        roots.push({ at, knee: [mirror(xm + BEND), anchor.ay], pad });
       });
       if (main.length < 2) return;
 
@@ -214,8 +274,8 @@ export function CircuitTrace() {
           length: Math.hypot(pts[1][0] - pts[0][0], pts[1][1] - pts[0][1]),
           ring: pts[1],
         })),
-        contacts: roots.map(({ at, pad }) => {
-          const pts: Pt[] = withStub ? [at, [at[0] + BEND, pad[1]], pad] : [at, pad];
+        contacts: roots.map(({ at, knee, pad }) => {
+          const pts: Pt[] = withStub ? [at, knee, pad] : [at, pad];
           const cumC = lengths(pts);
           return { d: toD(pts), root: lengthOf(at), length: cumC[cumC.length - 1] || 1, pad };
         }),
