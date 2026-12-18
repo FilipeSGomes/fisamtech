@@ -2,6 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Metadata } from "next";
 import { BrandWonderMark } from "@/components/layout/BrandWonderMark";
 import { CinematicStage } from "@/components/layout/CinematicStage";
+import { CircuitTrace } from "@/components/layout/CircuitTrace";
 import { Link } from "@/i18n/routing";
 import {
   FOUNDER_PRIOR_EXPERIENCE,
@@ -46,6 +47,7 @@ export default async function HomePage({
   return (
     <div className="home-page">
       <CinematicStage />
+      <CircuitTrace />
       <BrandWonderMark />
       <section className="hero">
         <span className="hero-glow" aria-hidden="true" />
@@ -112,7 +114,6 @@ export default async function HomePage({
         <div className="shell">
           <header className="section-head">
             <div>
-              <p className="eyebrow">{t("problems.eyebrow")}</p>
               <h2>{t("home.situationTitle")}</h2>
             </div>
             <p className="lead">{t("home.situationLead")}</p>
@@ -132,7 +133,6 @@ export default async function HomePage({
         <div className="shell">
           <header className="section-head">
             <div>
-              <p className="eyebrow">{t("services.eyebrow")}</p>
               <h2>{t("services.title")}</h2>
             </div>
             <p className="lead">{t("home.servicesLead")}</p>
@@ -174,7 +174,6 @@ export default async function HomePage({
         <div className="shell">
           <header className="section-head">
             <div>
-              <p className="eyebrow">{t("howWeWork.eyebrow")}</p>
               <h2>{t("howWeWork.title")}</h2>
             </div>
             <p className="lead">{t("howWeWork.lead")}</p>
@@ -194,7 +193,6 @@ export default async function HomePage({
       <section id="credentials" className="section home-founder" data-cine="rise">
         <div className="shell home-founder-grid">
           <div className="home-founder-copy">
-            <p className="eyebrow">{t("credentials.eyebrow")}</p>
             <h2>{t("credentials.title")}</h2>
             <p className="lead">{t("home.founderLine")}</p>
             <div className="home-founder-signature">
@@ -232,7 +230,6 @@ export default async function HomePage({
 
       <section className="section section--light faq-section" data-cine="rise">
         <div className="shell faq">
-          <p className="eyebrow">{t("faq.eyebrow")}</p>
           <h2>{t("faq.title")}</h2>
           {homeFaq.map((item) => (
             <details key={item.q}>

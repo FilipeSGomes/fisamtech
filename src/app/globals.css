@@ -2247,3 +2247,63 @@ h1,h2,h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: -
 @media (prefers-reduced-motion: reduce) {
   .home-page.cine-ready [data-cine] .step-row > li { opacity: 1; transform: none; transition: none; }
 }
+
+/* ── Home — circuit trace: born on arrival, follows the scroll, can be played with ── */
+.home-page .circuit-trace {
+  position: absolute;
+  inset: 0 auto auto 0;
+  z-index: 4;
+  overflow: visible;
+  pointer-events: none;
+}
+.home-page .circuit-trace path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.home-page .circuit-base { stroke: rgba(201, 164, 92, 0.22); stroke-width: 1; }
+.home-page .circuit-live {
+  stroke: #d4ae62;
+  stroke-width: 2;
+  filter: drop-shadow(0 0 3px rgba(218, 187, 118, 0.55));
+}
+.home-page .circuit-pad { pointer-events: auto; cursor: pointer; }
+.home-page .circuit-pad-hit { fill: transparent; }
+.home-page .circuit-pad-ring {
+  fill: transparent;
+  stroke: rgba(201, 164, 92, 0.55);
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: fill 380ms var(--ed-ease, ease), stroke 380ms var(--ed-ease, ease), transform 380ms var(--ed-ease, ease);
+}
+.home-page .circuit-pad.is-lit .circuit-pad-ring {
+  fill: #dabb76;
+  stroke: #f6e7c4;
+  filter: drop-shadow(0 0 6px rgba(218, 187, 118, 0.85));
+  animation: circuit-pad-on 520ms var(--ed-ease, ease);
+}
+.home-page .circuit-pad:hover .circuit-pad-ring { transform: scale(1.6); stroke: #dabb76; }
+.home-page .circuit-head-core { fill: #f6e7c4; stroke: #b8913f; stroke-width: 1.2; filter: drop-shadow(0 0 6px #dabb76) drop-shadow(0 0 14px rgba(218, 187, 118, 0.7)); }
+.home-page .circuit-head-pulse {
+  fill: none;
+  stroke: #dabb76;
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: circuit-here 1.6s ease-out infinite;
+}
+.home-page .circuit-grip { fill: transparent; pointer-events: auto; cursor: grab; touch-action: none; }
+.home-page .circuit-trace.is-dragging .circuit-grip { cursor: grabbing; }
+.home-page .circuit-trace.is-dragging .circuit-head-core { transform: scale(1.35); }
+.home-page .circuit-trace.is-static .circuit-head,
+.home-page .circuit-trace.is-static .circuit-grip { display: none; }
+@keyframes circuit-here {
+  0% { transform: scale(1); opacity: 0.9; }
+  100% { transform: scale(3.4); opacity: 0; }
+}
+@keyframes circuit-pad-on {
+  0% { transform: scale(1); }
+  45% { transform: scale(2); }
+  100% { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-page .circuit-head-pulse,
+  .home-page .circuit-pad.is-lit .circuit-pad-ring { animation: none; }
+}
