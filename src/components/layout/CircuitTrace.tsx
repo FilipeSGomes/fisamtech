@@ -2,66 +2,224 @@
 
 import { useEffect, useRef, useState } from "react";
 
-type Branch = { y: number; d: string; length: number; padX: number };
-type Layout = { width: number; height: number; x: number; top: number; end: number; branches: Branch[] };
+type Pt = [number, number];
+type Spur = { d: string; root: number; length: number; ring: Pt };
+type Contact = { d: string; root: number; length: number; pad: Pt };
+type Layout = {
+  width: number;
+  height: number;
+  main: Pt[];
+  cum: number[];
+  total: number;
+  bundle: Pt[][];
+  spurs: Spur[];
+  contacts: Contact[];
+};
 
-const BEND = 14;
 // The probe sits a little below the middle of the viewport: the pulsing head
-// marks "you are here", and a section's contact lights while its heading is
-// still in comfortable reading view.
+// marks "you are here", and a contact lights while its heading is in view.
 const PROBE = 0.62;
+const BEND = 14;
+// Where each crossing reaches across the page, as a share of its width.
+const REACH = [0.64, 0.46, 0.8, 0.55, 0.72, 0.4, 0.68];
+
+const toD = (pts: Pt[]) => pts.map(([x, y], i) => `${i ? "L" : "M"} ${x.toFixed(1)} ${y.toFixed(1)}`).join(" ");
+
+/** Parallel copy of a polyline with mitred corners (45° and 90° turns only). */
+function offset(pts: Pt[], d: number): Pt[] {
+  const normals = pts.slice(1).map(([x, y], i) => {
+    const [px, py] = pts[i];
+    const len = Math.hypot(x - px, y - py) || 1;
+    return [-(y - py) / len, (x - px) / len] as Pt;
+  });
+  return pts.map(([x, y], i) => {
+    const a = normals[Math.max(0, i - 1)];
+    const b = normals[Math.min(normals.length - 1, i)];
+    const dot = a[0] * b[0] + a[1] * b[1];
+    const k = d / (1 + dot);
+    return [x + (a[0] + b[0]) * k, y + (a[1] + b[1]) * k] as Pt;
+  });
+}
+
+function lengths(pts: Pt[]) {
+  const cum = [0];
+  for (let i = 1; i < pts.length; i++) {
+    cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+  }
+  return cum;
+}
+
+function pointAt(pts: Pt[], cum: number[], len: number): Pt {
+  if (len <= 0) return pts[0];
+  for (let i = 1; i < pts.length; i++) {
+    if (cum[i] >= len) {
+      const t = (len - cum[i - 1]) / (cum[i] - cum[i - 1] || 1);
+      return [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * t, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * t];
+    }
+  }
+  return pts[pts.length - 1];
+}
+
+/** Length along the route where it first comes down to the given height. */
+function lengthAtY(pts: Pt[], cum: number[], y: number) {
+  for (let i = 1; i < pts.length; i++) {
+    const [, y0] = pts[i - 1];
+    const [, y1] = pts[i];
+    if (y1 > y0 && y >= y0 && y <= y1) return cum[i - 1] + (cum[i] - cum[i - 1]) * ((y - y0) / (y1 - y0));
+  }
+  return y < pts[0][1] ? 0 : cum[cum.length - 1];
+}
 
 /**
- * Circuit trace along the home page gutter. It is born in the hero when the
- * visitor arrives, follows the scroll down the page, bends a branch into each
- * section and lights its contact pad. The pulsing head can be dragged to scrub
- * the page, and each pad jumps to its section.
+ * Circuit bundle in the spirit of the FISAM mark: traces break at 45°, switch
+ * lanes in the gutter and cross the page in the empty band between sections,
+ * stepping up and back down, ending spurs in ring terminals. It is born in
+ * the hero on arrival and the current follows the visitor's scroll; the
+ * pulsing head marks where they are, can be dragged to scrub the page, and
+ * each contact pad jumps to its section.
  *
  * Decorative and aria-hidden: every section stays reachable by the normal
- * navigation. With prefers-reduced-motion the trace is complete and static.
+ * navigation. With prefers-reduced-motion the circuit is complete and static.
  */
 export function CircuitTrace() {
   const svgRef = useRef<SVGSVGElement>(null);
-  const sectionsRef = useRef<HTMLElement[]>([]);
   const [layout, setLayout] = useState<Layout | null>(null);
 
-  // Measure the page: one branch per section heading, the hero included.
   useEffect(() => {
     const root = document.querySelector<HTMLElement>(".home-page");
     if (!root) return;
 
     const measure = () => {
       const box = root.getBoundingClientRect();
+      const W = box.width;
       const sections = Array.from(root.querySelectorAll<HTMLElement>(":scope > section"));
       const shell = sections[1]?.querySelector<HTMLElement>(".shell") ?? sections[0]?.querySelector<HTMLElement>(".shell");
       if (!shell || sections.length === 0) return;
+      const rel = (r: DOMRect) => ({ top: r.top - box.top, bottom: r.bottom - box.top });
 
       const shellLeft = shell.getBoundingClientRect().left - box.left;
-      const x = shellLeft >= 72 ? Math.round(shellLeft - 44) : Math.max(8, Math.round(shellLeft / 2));
+      const gutterL = Math.max(8, shellLeft * 0.2);
+      const gutterR = shellLeft - 20;
+      const wide = gutterR - gutterL >= 40;
+      const xm = wide ? Math.round(gutterL + (gutterR - gutterL) * 0.3) : Math.max(8, Math.round(shellLeft * 0.45));
+      const lane = wide ? Math.round(Math.min(gutterR, xm + 34)) : xm;
       const padX = Math.round(shellLeft - 14);
-      const withStub = padX - x >= 28;
+      const withStub = padX - xm >= 28;
+      const spread = wide ? 6 : 3.5;
 
-      const branches: Branch[] = [];
-      const owners: HTMLElement[] = [];
-      for (const section of sections) {
-        const anchor = section.querySelector<HTMLElement>(".eyebrow, h1, h2");
-        if (!anchor) continue;
-        const r = anchor.getBoundingClientRect();
-        const y = Math.round(r.top - box.top + Math.min(r.height / 2, 28));
-        if (withStub) {
-          const d = `M ${x} ${y - BEND} L ${x + BEND} ${y} H ${padX}`;
-          branches.push({ y, d, length: Math.SQRT2 * BEND + (padX - x - BEND), padX });
-        } else {
-          branches.push({ y, d: "", length: 0, padX: x });
+      const main: Pt[] = [];
+      const spurs: { pts: Pt[]; at: Pt }[] = [];
+      const roots: { at: Pt; pad: Pt }[] = [];
+      let cx = xm;
+      let cy = 0;
+      const push = (x: number, y: number) => {
+        main.push([x, y]);
+        cx = x;
+        cy = y;
+      };
+
+      // Down the gutter, breaking from lane to lane on long runs; always
+      // arrives on the main lane.
+      const down = (y: number) => {
+        const jog = Math.abs(lane - xm);
+        let step = 0;
+        while (jog >= 14 && y - cy > 300) {
+          const turn = cy + 120 + ((step * 53) % 90);
+          const other = cx === xm ? lane : xm;
+          push(cx, turn);
+          push(other, turn + jog);
+          step += 1;
         }
-        owners.push(section);
-      }
-      if (branches.length === 0) return;
+        if (cx !== xm) {
+          if (y - cy >= jog) {
+            push(cx, y - jog);
+            push(xm, y);
+            return;
+          }
+          push(xm, cy + jog);
+        }
+        if (y > cy) push(xm, y);
+      };
 
-      sectionsRef.current = owners;
-      const top = Math.max(0, branches[0].y - 56);
-      const end = branches[branches.length - 1].y - (withStub ? BEND : 0);
-      setLayout({ width: Math.round(box.width), height: Math.round(box.height), x, top, end, branches });
+      sections.forEach((section, index) => {
+        const anchor = section.querySelector<HTMLElement>(".eyebrow, h1, h2");
+        if (!anchor) return;
+        const a = rel(anchor.getBoundingClientRect());
+        const ay = Math.round(a.top + Math.min((a.bottom - a.top) / 2, 28));
+
+        if (index === 0) {
+          push(xm, Math.max(0, ay - 64));
+        } else {
+          // Cross the page through the empty band above this section's heading.
+          const prevShells = Array.from(sections[index - 1].querySelectorAll<HTMLElement>(":scope > .shell"));
+          const prevBottom = prevShells.length
+            ? Math.max(...prevShells.map((el) => rel(el.getBoundingClientRect()).bottom))
+            : rel(sections[index - 1].getBoundingClientRect()).bottom - 40;
+          const b0 = prevBottom + 22;
+          const b1 = a.top - 26;
+          if (b1 - b0 >= 70 && W >= 320) {
+            const y1 = Math.round(b0 + (b1 - b0) * 0.28);
+            const y2 = Math.round(b0 + (b1 - b0) * 0.78);
+            const h = (y2 - y1) / 2;
+            const d = Math.min(BEND, h);
+            const reach = Math.round(
+              Math.min(W - h - 64, Math.max(xm + 140, W * REACH[index % REACH.length]))
+            );
+            down(y1 - d);
+            push(xm + d, y1);
+            if (reach - xm > 280) {
+              // Step up and back down along the way.
+              const bx = Math.round(xm + (reach - xm) * 0.34);
+              push(bx, y1);
+              push(bx + 14, y1 - 14);
+              const top: Pt = [bx + 42, y1 - 14];
+              push(top[0], top[1]);
+              spurs.push({ pts: [top, [top[0], top[1] - 22]], at: top });
+              push(bx + 70, y1 - 14);
+              push(bx + 84, y1);
+            }
+            push(reach, y1);
+            push(reach + h, y1 + h);
+            const tip: Pt = [reach + h, y1 + h];
+            spurs.push({ pts: [tip, [Math.min(W - 10, tip[0] + 40), tip[1]]], at: tip });
+            push(reach, y2);
+            push(xm + d, y2);
+            push(xm, y2 + d);
+          }
+        }
+
+        const rootY = ay - (withStub ? BEND : 0);
+        down(rootY);
+        roots.push({ at: [xm, rootY], pad: withStub ? [padX, ay] : [xm, ay] });
+      });
+      if (main.length < 2) return;
+
+      const cum = lengths(main);
+      const total = cum[cum.length - 1];
+      const lengthOf = (p: Pt) => {
+        for (let i = main.length - 1; i >= 0; i--) if (main[i][0] === p[0] && main[i][1] === p[1]) return cum[i];
+        return lengthAtY(main, cum, p[1]);
+      };
+
+      setLayout({
+        width: Math.round(W),
+        height: Math.round(box.height),
+        main,
+        cum,
+        total,
+        bundle: [offset(main, -spread), offset(main, spread)],
+        spurs: spurs.map(({ pts, at }) => ({
+          d: toD(pts),
+          root: lengthOf(at),
+          length: Math.hypot(pts[1][0] - pts[0][0], pts[1][1] - pts[0][1]),
+          ring: pts[1],
+        })),
+        contacts: roots.map(({ at, pad }) => {
+          const pts: Pt[] = withStub ? [at, [at[0] + BEND, pad[1]], pad] : [at, pad];
+          const cumC = lengths(pts);
+          return { d: toD(pts), root: lengthOf(at), length: cumC[cumC.length - 1] || 1, pad };
+        }),
+      });
     };
 
     measure();
@@ -74,73 +232,80 @@ export function CircuitTrace() {
     const svg = svgRef.current;
     if (!svg || !layout) return;
 
-    const trunk = svg.querySelector<SVGPathElement>(".circuit-trunk-live");
+    const q = <T extends Element>(sel: string) => Array.from(svg.querySelectorAll<T>(sel));
+    const live = q<SVGPathElement>(".circuit-live-main");
+    const lagging = q<SVGPathElement>(".circuit-live-bundle");
+    const spurPaths = q<SVGPathElement>(".circuit-spur-live");
+    const rings = q<SVGCircleElement>(".circuit-ring");
+    const contactPaths = q<SVGPathElement>(".circuit-contact-live");
+    const pads = q<SVGGElement>(".circuit-pad");
     const head = svg.querySelector<SVGGElement>(".circuit-head");
     const grip = svg.querySelector<SVGCircleElement>(".circuit-grip");
-    const branchPaths = Array.from(svg.querySelectorAll<SVGPathElement>(".circuit-branch-live"));
-    const pads = Array.from(svg.querySelectorAll<SVGGElement>(".circuit-pad"));
-    const trunkLength = Math.max(1, layout.end - layout.top);
+    const { main, cum, total } = layout;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const paint = (probe: number) => {
-      const reached = Math.min(trunkLength, Math.max(0, probe - layout.top));
-      trunk?.style.setProperty("stroke-dashoffset", String(trunkLength - reached));
-      const y = layout.top + reached;
-      head?.setAttribute("transform", `translate(${layout.x} ${y})`);
-      grip?.setAttribute("cy", String(y));
-      layout.branches.forEach((branch, index) => {
-        const start = branch.y - (branch.length ? BEND : 0);
-        const span = Math.max(40, branch.length * 0.6);
-        const t = Math.min(1, Math.max(0, (probe - start) / span));
-        branchPaths[index]?.style.setProperty("stroke-dashoffset", String(branch.length * (1 - t)));
-        pads[index]?.classList.toggle("is-lit", t >= 1);
+    const paint = (drawn: number) => {
+      const len = Math.max(0, Math.min(total, drawn));
+      live.forEach((path) => path.style.setProperty("stroke-dashoffset", String(total - len)));
+      const lag = Math.max(0, len - 36) / total;
+      lagging.forEach((path) => path.style.setProperty("stroke-dashoffset", String(1000 * (1 - lag))));
+      layout.spurs.forEach((spur, i) => {
+        const t = Math.min(1, Math.max(0, (len - spur.root) / (spur.length * 1.4)));
+        spurPaths[i]?.style.setProperty("stroke-dashoffset", String(spur.length * (1 - t)));
+        rings[i]?.classList.toggle("is-lit", t >= 1);
       });
+      layout.contacts.forEach((contact, i) => {
+        const t = Math.min(1, Math.max(0, (len - contact.root) / (contact.length * 1.2)));
+        contactPaths[i]?.style.setProperty("stroke-dashoffset", String(contact.length * (1 - t)));
+        pads[i]?.classList.toggle("is-lit", t >= 1);
+      });
+      const [hx, hy] = pointAt(main, cum, len);
+      head?.setAttribute("transform", `translate(${hx.toFixed(1)} ${hy.toFixed(1)})`);
+      grip?.setAttribute("cx", hx.toFixed(1));
+      grip?.setAttribute("cy", hy.toFixed(1));
     };
 
-    // Pads jump to their section.
+    const scrollFor = (localY: number) =>
+      Math.max(0, localY + svg.getBoundingClientRect().top + window.scrollY - window.innerHeight * PROBE);
+
     const jump = (event: Event) => {
       const index = pads.indexOf(event.currentTarget as SVGGElement);
-      const section = sectionsRef.current[index];
-      if (!section) return;
-      const goal = layout.branches[index].y + svg.getBoundingClientRect().top + window.scrollY - window.innerHeight * PROBE + 24;
-      window.scrollTo({ top: Math.max(0, goal), behavior: reduce ? "auto" : "smooth" });
+      const contact = layout.contacts[index];
+      if (contact) window.scrollTo({ top: scrollFor(contact.pad[1] + 24), behavior: reduce ? "auto" : "smooth" });
     };
     pads.forEach((pad) => pad.addEventListener("click", jump));
 
     if (reduce) {
-      paint(Number.POSITIVE_INFINITY);
+      paint(total);
       svg.classList.add("is-static");
       return () => pads.forEach((pad) => pad.removeEventListener("click", jump));
     }
 
-    // Born on arrival: start at the top of the trunk and flow to the visitor.
-    let current = layout.top;
+    // Born on arrival, then the current chases the visitor: eased when close,
+    // racing at a capped speed across the long crossings.
+    let drawn = 0;
     let frame = 0;
-    let ease = 0.05;
-    const target = () => window.innerHeight * PROBE - svg.getBoundingClientRect().top;
-    const tick = () => {
-      const goal = target();
-      current += (goal - current) * ease;
-      paint(current);
-      if (Math.abs(goal - current) > 0.5) {
+    let last = 0;
+    const target = () => lengthAtY(main, cum, window.innerHeight * PROBE - svg.getBoundingClientRect().top);
+    const tick = (now: number) => {
+      const dt = last ? Math.min(48, now - last) : 16;
+      last = now;
+      const diff = target() - drawn;
+      const cap = 2.6 * dt;
+      drawn += Math.max(-cap, Math.min(cap, diff * 0.12 + Math.sign(diff) * 0.6));
+      paint(drawn);
+      if (Math.abs(target() - drawn) > 0.6) {
         frame = requestAnimationFrame(tick);
       } else {
         frame = 0;
-        ease = 0.14;
+        last = 0;
       }
     };
     const wake = () => {
       if (!frame) frame = requestAnimationFrame(tick);
     };
 
-    // Drag the head to scrub the page.
     let dragging = false;
-    const scrubTo = (clientY: number) => {
-      const localY = clientY - svg.getBoundingClientRect().top;
-      const clamped = Math.min(layout.end, Math.max(layout.top, localY));
-      const goal = clamped + svg.getBoundingClientRect().top + window.scrollY - window.innerHeight * PROBE;
-      window.scrollTo({ top: Math.max(0, goal) });
-    };
     const onDown = (event: PointerEvent) => {
       dragging = true;
       grip?.setPointerCapture(event.pointerId);
@@ -148,7 +313,10 @@ export function CircuitTrace() {
       event.preventDefault();
     };
     const onMove = (event: PointerEvent) => {
-      if (dragging) scrubTo(event.clientY);
+      if (!dragging) return;
+      const localY = event.clientY - svg.getBoundingClientRect().top;
+      const lastY = main[main.length - 1][1];
+      window.scrollTo({ top: scrollFor(Math.min(lastY, Math.max(main[0][1], localY))) });
     };
     const onUp = (event: PointerEvent) => {
       dragging = false;
@@ -156,7 +324,7 @@ export function CircuitTrace() {
       svg.classList.remove("is-dragging");
     };
 
-    paint(current);
+    paint(0);
     const birth = window.setTimeout(wake, 380);
     window.addEventListener("scroll", wake, { passive: true });
     window.addEventListener("resize", wake);
@@ -179,8 +347,8 @@ export function CircuitTrace() {
 
   if (!layout) return <svg ref={svgRef} className="circuit-trace" aria-hidden="true" focusable="false" />;
 
-  const trunkLength = Math.max(1, layout.end - layout.top);
-  const trunkD = `M ${layout.x} ${layout.top} V ${layout.end}`;
+  const mainD = toD(layout.main);
+  const bundleD = layout.bundle.map(toD);
 
   return (
     <svg
@@ -192,32 +360,85 @@ export function CircuitTrace() {
       height={layout.height}
       viewBox={`0 0 ${layout.width} ${layout.height}`}
     >
-      <path className="circuit-base" d={trunkD} />
-      {layout.branches.map((branch) => branch.d && <path key={`b${branch.y}`} className="circuit-base" d={branch.d} />)}
+      <defs>
+        <mask id="circuit-lit" maskUnits="userSpaceOnUse" x="0" y="0" width={layout.width} height={layout.height}>
+          <path
+            className="circuit-live-main circuit-mask"
+            d={mainD}
+            style={{ strokeDasharray: layout.total, strokeDashoffset: layout.total }}
+          />
+        </mask>
+      </defs>
+
+      {/* Etched board: the full route, faint. */}
+      <path className="circuit-base" d={mainD} />
+      {bundleD.map((d, i) => (
+        <path key={`bb${i}`} className="circuit-base circuit-base--thin" d={d} />
+      ))}
+      {layout.spurs.map((spur, i) => (
+        <path key={`sb${i}`} className="circuit-base circuit-base--thin" d={spur.d} />
+      ))}
+      {layout.contacts.map((c, i) => (
+        <path key={`cb${i}`} className="circuit-base" d={c.d} />
+      ))}
+
+      {/* Energised: drawn as the visitor scrolls. */}
       <path
-        className="circuit-live circuit-trunk-live"
-        d={trunkD}
-        style={{ strokeDasharray: trunkLength, strokeDashoffset: trunkLength }}
+        className="circuit-glow circuit-live-main"
+        d={mainD}
+        style={{ strokeDasharray: layout.total, strokeDashoffset: layout.total }}
       />
-      {layout.branches.map((branch) => (
+      {bundleD.map((d, i) => (
         <path
-          key={`l${branch.y}`}
-          className="circuit-live circuit-branch-live"
-          d={branch.d || `M ${layout.x} ${branch.y}`}
-          style={{ strokeDasharray: branch.length || 1, strokeDashoffset: branch.length || 1 }}
+          key={`bl${i}`}
+          className="circuit-live circuit-live--thin circuit-live-bundle"
+          d={d}
+          pathLength={1000}
+          style={{ strokeDasharray: 1000, strokeDashoffset: 1000 }}
         />
       ))}
-      {layout.branches.map((branch) => (
-        <g key={`p${branch.y}`} className="circuit-pad">
-          <circle className="circuit-pad-hit" cx={branch.padX} cy={branch.y} r={16} />
-          <circle className="circuit-pad-ring" cx={branch.padX} cy={branch.y} r={4.5} />
+      <path
+        className="circuit-live circuit-live-main"
+        d={mainD}
+        style={{ strokeDasharray: layout.total, strokeDashoffset: layout.total }}
+      />
+      {layout.spurs.map((spur, i) => (
+        <path
+          key={`sl${i}`}
+          className="circuit-live circuit-live--thin circuit-spur-live"
+          d={spur.d}
+          style={{ strokeDasharray: spur.length, strokeDashoffset: spur.length }}
+        />
+      ))}
+      {layout.contacts.map((c, i) => (
+        <path
+          key={`cl${i}`}
+          className="circuit-live circuit-contact-live"
+          d={c.d}
+          style={{ strokeDasharray: c.length, strokeDashoffset: c.length }}
+        />
+      ))}
+
+      {/* Sparks running along the energised part. */}
+      <g mask="url(#circuit-lit)">
+        <path className="circuit-spark" d={mainD} pathLength={1000} />
+        <path className="circuit-spark circuit-spark--late" d={mainD} pathLength={1000} />
+      </g>
+
+      {layout.spurs.map((spur, i) => (
+        <circle key={`r${i}`} className="circuit-ring" cx={spur.ring[0]} cy={spur.ring[1]} r={3.5} />
+      ))}
+      {layout.contacts.map((c, i) => (
+        <g key={`p${i}`} className="circuit-pad">
+          <circle className="circuit-pad-hit" cx={c.pad[0]} cy={c.pad[1]} r={16} />
+          <circle className="circuit-pad-ring" cx={c.pad[0]} cy={c.pad[1]} r={4.5} />
         </g>
       ))}
-      <g className="circuit-head" transform={`translate(${layout.x} ${layout.top})`}>
+      <g className="circuit-head" transform={`translate(${layout.main[0][0]} ${layout.main[0][1]})`}>
         <circle className="circuit-head-pulse" r={5} />
         <circle className="circuit-head-core" r={4} />
       </g>
-      <circle className="circuit-grip" cx={layout.x} cy={layout.top} r={18} />
+      <circle className="circuit-grip" cx={layout.main[0][0]} cy={layout.main[0][1]} r={18} />
     </svg>
   );
 }
