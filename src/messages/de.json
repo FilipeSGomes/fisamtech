@@ -1040,6 +1040,8 @@
     "situationTitle": "Kommt Ihnen davon etwas bekannt vor?",
     "founderLine": "Backend und verteilte Systeme. Er führt das technische Gespräch.",
     "closingTitle": "Ein System, das nicht stillstehen darf?",
-    "closingLead": "Schildern Sie den Kontext. Das technische Gespräch ist kostenlos."
+    "closingLead": "Schildern Sie den Kontext. Das technische Gespräch ist kostenlos.",
+    "situationLead": "Ausgangspunkt ist immer ein System, das bereits im Einsatz ist.",
+    "servicesLead": "Drei Arbeitsfelder und die Disziplinen, die sie tragen."
   }
 }

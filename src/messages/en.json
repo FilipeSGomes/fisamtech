@@ -1040,6 +1040,8 @@
     "situationTitle": "Does any of this sound familiar?",
     "founderLine": "Backend and distributed systems. He leads the technical conversation.",
     "closingTitle": "Running a system that can't stop?",
-    "closingLead": "Share the context. The technical conversation is free."
+    "closingLead": "Share the context. The technical conversation is free.",
+    "situationLead": "The starting point is always a system already in use.",
+    "servicesLead": "Three practices, and the disciplines that support them."
   }
 }

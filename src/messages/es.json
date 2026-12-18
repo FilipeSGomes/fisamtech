@@ -1040,6 +1040,8 @@
     "situationTitle": "¿Le suena alguno de estos?",
     "founderLine": "Backend y sistemas distribuidos. Es quien conduce la conversación técnica.",
     "closingTitle": "¿Tiene un sistema que no puede parar?",
-    "closingLead": "Cuente el contexto. La conversación técnica es gratuita."
+    "closingLead": "Cuente el contexto. La conversación técnica es gratuita.",
+    "situationLead": "El punto de partida es siempre un sistema que ya está en uso.",
+    "servicesLead": "Tres frentes de trabajo y las disciplinas que los sostienen."
   }
 }

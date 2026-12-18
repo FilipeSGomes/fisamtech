@@ -2204,32 +2204,10 @@ h1,h2,h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: -
   max-width: 22ch;
   text-wrap: balance;
 }
-.home-page .discipline-list--chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  grid-template-columns: none;
-  border: 0;
-}
-.home-page .discipline-list--chips > li { border: 0; padding: 0; }
-.home-page .discipline-chip {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 10px 18px;
-  border: 1px solid var(--ed-rule);
-  border-radius: 999px;
-  color: var(--ed-ink);
-  font-size: 0.92rem;
-  text-decoration: none;
-  transition: border-color 240ms var(--ed-ease), color 240ms var(--ed-ease), background-color 240ms var(--ed-ease);
-}
-.home-page .discipline-chip:hover,
-.home-page .discipline-chip:focus-visible {
-  border-color: var(--ed-gold);
-  background: #fbf7ee;
-  color: var(--ed-bronze);
-}
+.home-page .discipline-list--names .discipline-link { padding: 18px 0; }
+.home-page .discipline-list--names .discipline-link .front-arrow { grid-row: 1; }
+.home-page .discipline-list--names .discipline-link:hover .discipline-name,
+.home-page .discipline-list--names .discipline-link:focus-visible .discipline-name { color: var(--ed-bronze); }
 .home-page .step-row {
   list-style: none;
   margin: 0;
@@ -2251,6 +2229,12 @@ h1,h2,h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: -
   font-weight: 550;
   color: #f8f6f0;
   line-height: 1.1;
+}
+.home-page .step-note {
+  max-width: 26ch;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #a9b6c8;
 }
 .home-page.cine-ready [data-cine] .step-row > li { opacity: 0; transform: translateY(14px); transition: opacity 700ms var(--ed-ease), transform 700ms var(--ed-ease); }
 .home-page.cine-ready [data-cine].is-in .step-row > li { opacity: 1; transform: none; }

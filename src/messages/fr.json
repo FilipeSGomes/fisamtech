@@ -1040,6 +1040,8 @@
     "situationTitle": "L'un de ces cas vous parle ?",
     "founderLine": "Backend et systèmes distribués. C'est lui qui mène la conversation technique.",
     "closingTitle": "Un système qui ne peut pas s'arrêter ?",
-    "closingLead": "Décrivez le contexte. La conversation technique est gratuite."
+    "closingLead": "Décrivez le contexte. La conversation technique est gratuite.",
+    "situationLead": "Le point de départ est toujours un système déjà en service.",
+    "servicesLead": "Trois axes de travail et les disciplines qui les soutiennent."
   }
 }

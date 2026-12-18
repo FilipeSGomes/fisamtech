@@ -76,6 +76,7 @@ export default async function HomePage({
                 {t("hero.ctaWork")} <span aria-hidden="true">→</span>
               </Link>
             </div>
+            <div className="hero-footnote"><span className="hero-line" /> {t("hero.footnote")}</div>
           </div>
         </div>
         <div className="shell hero-bottom"><span>{t("credentials.focusValue")}</span><a href="#process">{t("hero.scroll")} <span aria-hidden="true">↓</span></a></div>
@@ -114,6 +115,7 @@ export default async function HomePage({
               <p className="eyebrow">{t("problems.eyebrow")}</p>
               <h2>{t("home.situationTitle")}</h2>
             </div>
+            <p className="lead">{t("home.situationLead")}</p>
           </header>
           <ol className="editorial-list editorial-list--2 editorial-list--titles">
             {(["scale", "integrations", "legacy", "genai"] as const).map((k, index) => (
@@ -133,6 +135,7 @@ export default async function HomePage({
               <p className="eyebrow">{t("services.eyebrow")}</p>
               <h2>{t("services.title")}</h2>
             </div>
+            <p className="lead">{t("home.servicesLead")}</p>
           </header>
           <ol className="front-list">
             {PRACTICE_KEYS.map((k, index) => (
@@ -153,11 +156,12 @@ export default async function HomePage({
           </ol>
           <div className="disciplines">
             <h3 className="disciplines-title">{t("services.disciplinesTitle")}</h3>
-            <ul className="discipline-list discipline-list--chips">
+            <ul className="discipline-list discipline-list--names">
               {SERVICE_KEYS.map((k) => (
                 <li key={k}>
-                  <Link className="discipline-chip" href={`/services/${t(`services.${k}.slug`)}`}>
-                    {t(`services.${k}.title`)}
+                  <Link className="discipline-link" href={`/services/${t(`services.${k}.slug`)}`}>
+                    <span className="discipline-name">{t(`services.${k}.title`)}</span>
+                    <span className="front-arrow" aria-hidden="true">→</span>
                   </Link>
                 </li>
               ))}
@@ -173,12 +177,14 @@ export default async function HomePage({
               <p className="eyebrow">{t("howWeWork.eyebrow")}</p>
               <h2>{t("howWeWork.title")}</h2>
             </div>
+            <p className="lead">{t("howWeWork.lead")}</p>
           </header>
           <ol className="step-row">
             {(["1", "2", "3", "4"] as const).map((n) => (
               <li key={n}>
                 <span className="process-number">0{n}</span>
                 <span className="step-word">{t(`howWeWork.steps.${n}.title`)}</span>
+                <span className="step-note">{t(`howWeWork.steps.${n}.body`)}</span>
               </li>
             ))}
           </ol>
